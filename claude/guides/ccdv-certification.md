@@ -10,7 +10,7 @@ tags:
 - setup
 - 新機能
 date: '2026-11-18'
-updated: '2026-11-22'
+updated: '2026-11-29'
 sources:
 - url: https://qiita.com/Ray_T/items/78598353ec1df33f899f
   title: 【第4回】ゼロから目指す! CCDV-F合格への道：LLMのしくみ
@@ -18,10 +18,26 @@ sources:
 - url: https://qiita.com/Ray_T/items/8a04fc572d33d614d21a
   title: 【第17回】ゼロから目指す! CCDV-F合格への道：拡張手段の選び方
   date: '2026-11-22'
+- url: https://qiita.com/macha_soda7/items/1d8fef12891ed062eaf3
+  title: 機械工学科の大学生がCCDV-F (Claude公式認定資格) に挑戦してみた
+  date: '2026-11-29'
 ---
 
 
+
 # Ccdv Certification
+
+---
+
+## 2026-11-29
+
+### 機械工学科の大学生がCCDV-F (Claude公式認定資格) に挑戦してみた
+
+機械工学科の大学生がプログラミング未経験ながら、Claude公式認定資格CCDV-Fに一週間の勉強で920点合格した体験記。公式コースの読み込みと問題集の繰り返し、AIを活用した効率的な学習方法を紹介。試験は4択53問120分で、判断力とベストプラクティスの理解が重視される。
+
+- **ソース**: [Qiita claude](https://qiita.com/macha_soda7/items/1d8fef12891ed062eaf3)
+- **重要度**: 6/10
+- **タグ**: claude-api, setup, 新機能
 
 ---
 

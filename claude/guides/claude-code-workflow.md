@@ -17,7 +17,7 @@ tags:
 - windows
 - 新機能
 date: '2026-03-26'
-updated: '2026-11-27'
+updated: '2026-11-29'
 sources:
 - url: https://qiita.com/tatematsu-k/items/ac8a83b09b2aa17416c6
   title: claudecodeを使ってAIドリブン開発をする前に読みたかった
@@ -481,6 +481,9 @@ sources:
 - url: https://qiita.com/abcaaa/items/1dfadd3fa2d11a3f806c
   title: AI に6週間で学習ゲームを200本作らせた：止まらず・壊さず回すための CI と手順書の仕組み
   date: '2026-11-27'
+- url: https://zenn.dev/andyailab/articles/8dd03d9410102f
+  title: Claude Codeで業務ツールを作る進め方：設計→テスト→実行と、AIの安全確認で止まった3つの操作
+  date: '2026-11-29'
 ---
 
 
@@ -599,7 +602,20 @@ sources:
 
 
 
+
 # Claude Code Workflow
+
+---
+
+## 2026-11-29
+
+### Claude Codeで業務ツールを作る進め方：設計→テスト→実行と、AIの安全確認で止まった3つの操作
+
+Claude Codeを使って実務ツール（note原稿生成、画像生成など）を1-2日で構築した実践記録。設計→テスト→実行の順守、AIの安全確認で3回操作が止まった事例（既存ファイル上書き、AI自身の設定変更、パスワード自動ログイン）とその対処法を詳述。外部API実装前の確認の重要性、テスト環境と本番環境の分離など、実務で役立つ失敗回避策を具体的に解説している。
+
+- **ソース**: [Zenn claude](https://zenn.dev/andyailab/articles/8dd03d9410102f)
+- **重要度**: 6/10
+- **タグ**: claude-code, setup, prompt
 
 ---
 

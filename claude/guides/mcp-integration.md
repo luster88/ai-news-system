@@ -11,7 +11,7 @@ tags:
 - setup
 - sonnet
 date: '2026-04-04'
-updated: '2026-10-21'
+updated: '2026-11-29'
 sources:
 - url: https://qiita.com/lovanaut/items/15fb6f0703f114000b78
   title: ChatGPTやClaudeからFORMLOVAを触り始める最短ガイド
@@ -37,6 +37,9 @@ sources:
 - url: https://zenn.dev/zackchew/articles/3479eb603c9cd4
   title: ChatGPT から自分のボットに仕事を頼む ― MCP コネクタでつなぐ手順
   date: '2026-10-21'
+- url: https://zenn.dev/kokemusu/articles/7e8409f0875402
+  title: Blender未経験者がClaude Code×Blender MCPで3DCG制作
+  date: '2026-11-29'
 ---
 
 
@@ -46,7 +49,20 @@ sources:
 
 
 
+
 # Mcp Integration
+
+---
+
+## 2026-11-29
+
+### Blender未経験者がClaude Code×Blender MCPで3DCG制作
+
+Blender未経験者がClaude CodeとBlender MCPを連携し、3DCG制作に成功した事例。Blenderの画面操作なしに、Claudeとの会話だけでゴシック都市のレンダリング画像を作成。MCPを使うことでAIが外部ツールを操作し、モデリングからレンダリングまで自動化できることを実証した実践的なガイド。
+
+- **ソース**: [Zenn claude](https://zenn.dev/kokemusu/articles/7e8409f0875402)
+- **重要度**: 7/10
+- **タグ**: mcp, claude-code, setup
 
 ---
 

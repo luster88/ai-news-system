@@ -7,11 +7,12 @@ tags:
 - claude-code
 - claude-console
 - cowork
+- cursor
 - mcp
 - setup
 - 新機能
 date: '2026-04-21'
-updated: '2026-09-29'
+updated: '2026-11-29'
 sources:
 - url: https://zenn.dev/megaphone_tokyo/articles/9c0cffdf9e176b
   title: Claude Code / Desktop の記憶 OSS「KIOKU」に PDF / URL 取り込みを実装した
@@ -31,6 +32,9 @@ sources:
 - url: https://ai-heartland.com/agent/hindsight-agent-memory
   title: Hindsightとは｜学習するAIエージェント記憶OSSをMCP 39ツールと6.8GBの実測で解説
   date: '2026-09-29'
+- url: https://ai-heartland.com/mcp/recommended-servers
+  title: MCPサーバーおすすめ24選｜開発・業務・デザイン別の選び方と、入れる前に確かめる権限とコンテキストの重さ
+  date: '2026-11-29'
 ---
 
 
@@ -38,7 +42,20 @@ sources:
 
 
 
+
 # Mcp Servers
+
+---
+
+## 2026-11-29
+
+### MCPサーバーおすすめ24選｜開発・業務・デザイン別の選び方と、入れる前に確かめる権限とコンテキストの重さ
+
+Claude CodeやCursorなどのAIエージェントに外部サービスを接続するMCPサーバーの選び方ガイド。24本を用途別（開発・業務・デザイン）に分類し、権限範囲とコンテキストサイズを実測。Serenaのライセンス変更（MIT→GPL-3.0）やChrome DevToolsの--slimオプションによる軽量化など、2026年11月29日時点の保守状況を確認。選定基準は用途・権限・保守の3軸で整理している。
+
+- **ソース**: [AI Heartland](https://ai-heartland.com/mcp/recommended-servers)
+- **重要度**: 7/10
+- **タグ**: mcp, claude-code, cursor
 
 ---
 

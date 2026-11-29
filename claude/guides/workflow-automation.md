@@ -13,7 +13,7 @@ tags:
 - sonnet
 - 新機能
 date: '2026-04-26'
-updated: '2026-11-18'
+updated: '2026-11-29'
 sources:
 - url: https://zenn.dev/saytooy_arch/articles/14-zenn-auto-publish-pipeline
   title: Zenn自動公開パイプラインをclaude -pで構築した話
@@ -54,6 +54,9 @@ sources:
 - url: https://qiita.com/emptybaba/items/ad6ed1ed3ac2f6662bb2
   title: 面倒な作業は、我慢するものだと思っていた｜個人開発したWebサイト校正ツール「fuSen」第二十話
   date: '2026-11-18'
+- url: https://qiita.com/NekoByte/items/91162d82bd0a7523abf6
+  title: Claude Code で実際に自動化したタスク10選
+  date: '2026-11-29'
 ---
 
 
@@ -67,7 +70,20 @@ sources:
 
 
 
+
 # Workflow Automation
+
+---
+
+## 2026-11-29
+
+### Claude Code で実際に自動化したタスク10選
+
+Claude Code を使った実務での自動化事例を10個紹介する記事。コミットメッセージ生成、コードレビュー、テストログ解析、PR テンプレート作成、一括置換、プロジェクト情報管理、カスタムコマンド、ログ要約、ドキュメント整合性チェック、コードベース理解支援など、実際に開発フローに組み込んで効果があったタスクを詰まったポイントとともに解説。毎回同じ作業から順番に自動化し、作業時間を大幅に短縮した実践例。
+
+- **ソース**: [Qiita claudecode](https://qiita.com/NekoByte/items/91162d82bd0a7523abf6)
+- **重要度**: 6/10
+- **タグ**: claude-code
 
 ---
 

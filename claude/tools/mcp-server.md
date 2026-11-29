@@ -14,7 +14,7 @@ tags:
 - windows
 - 新機能
 date: '2026-03-25'
-updated: '2026-11-27'
+updated: '2026-11-29'
 sources:
 - url: https://zenn.dev/rimon/articles/11a680c4b530ab
   title: 【Claude Codeから画像生成】画像生成MCPを作ってnpmに公開した — Gemini / OpenAI / FLUX対応
@@ -192,6 +192,9 @@ sources:
 - url: https://qiita.com/kazuki-aruga@github/items/93a12bf11ea6a051f271
   title: メールをAIにコピペするのに疲れたので、レンタルサーバーのメールをClaudeから直接読めるようにした
   date: '2026-11-27'
+- url: https://ai-heartland.com/agent/research-sources
+  title: research-sources（rsrc）とは｜AIエージェントにX・Reddit・HNを読ませるCLIを実測
+  date: '2026-11-29'
 ---
 
 
@@ -245,7 +248,20 @@ sources:
 
 
 
+
 # Mcp Server
+
+---
+
+## 2026-11-29
+
+### research-sources（rsrc）とは｜AIエージェントにX・Reddit・HNを読ませるCLIを実測
+
+research-sources（rsrc）は、AIエージェントがX・Reddit・Hacker News・YouTube・LinkedInなどを読むための読み取り専用CLIツール。公式APIを使わず、各サイトの公開経路から投稿データを統一JSON形式で取得する。Web検索と組み合わせて使うことを想定しており、Claude Codeへのスキル導入が可能。ログインなしでXの投稿を読み取れることを実測で確認したが、各サイトの利用規約で自動アクセスが制限されている点に注意が必要。
+
+- **ソース**: [AI Heartland](https://ai-heartland.com/agent/research-sources)
+- **重要度**: 6/10
+- **タグ**: mcp, claude-code, setup
 
 ---
 
