@@ -9,7 +9,7 @@ tags:
 - setup
 - vscode
 date: '2026-03-25'
-updated: '2026-10-23'
+updated: '2026-11-30'
 sources:
 - url: https://zenn.dev/fivot/articles/0392437670c826
   title: Claude Code / Claude Desktopで音声対話環境を構築する【Mac】
@@ -20,11 +20,27 @@ sources:
 - url: https://qiita.com/joinclass/items/5558c5fc23788c4c082a
   title: launchdで定期実行するClaude Code — 33ジョブを回して分かったplist設計とログ設計
   date: '2026-10-23'
+- url: https://qiita.com/kusarikakemron/items/9f0d3d461dcccf6a1380
+  title: 【Claude Code】スマホからMacの会話を案件フォルダごとに立てる手順（tmux常駐）
+  date: '2026-11-30'
 ---
 
 
 
+
 # Setup Mac
+
+---
+
+## 2026-11-30
+
+### 【Claude Code】スマホからMacの会話を案件フォルダごとに立てる手順（tmux常駐）
+
+スマホのClaudeアプリからMac上でClaude Codeセッションを案件フォルダごとに起動する手順を解説。claude remote-controlとtmuxを組み合わせ、環境変数の漏洩問題やフォルダ信頼確認画面の対処法を含む実践的なセットアップガイド。スマホから開始した会話を翌朝Macで継続できる構成を実現。
+
+- **ソース**: [Qiita claude](https://qiita.com/kusarikakemron/items/9f0d3d461dcccf6a1380)
+- **重要度**: 6/10
+- **タグ**: claude-code, setup, mac
 
 ---
 

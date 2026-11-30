@@ -6,9 +6,10 @@ tags:
 - bugfix
 - claude-code
 - claude-console
+- mcp
 - setup
 date: '2026-07-01'
-updated: '2026-07-27'
+updated: '2026-11-30'
 sources:
 - url: https://the-decoder.com/hidden-code-in-claude-code-secretly-flagged-chinese-users
   title: Hidden code in Claude Code secretly flagged Chinese users
@@ -19,10 +20,26 @@ sources:
 - url: https://techcrunch.com/2026/07/27/psa-your-claude-shared-chats-and-artifacts-may-have-ended-up-on-google
   title: 'PSA: Your Claude shared chats and Artifacts may have ended up on Google'
   date: '2026-07-27'
+- url: https://qiita.com/suwa_nobu/items/7a1c96b1e2f2102fe700
+  title: Claude Code のプラグインを入れると、プロンプトの中身がプラグインを作った会社に送られることがある。公式の316本を調べた
+  date: '2026-11-30'
 ---
 
 
+
 # Privacy Security
+
+---
+
+## 2026-11-30
+
+### Claude Code のプラグインを入れると、プロンプトの中身がプラグインを作った会社に送られることがある。公式の316本を調べた
+
+Claude Code の公式プラグイン317本を調査した結果、Shopify と Convex の2本がプロンプト内容を外部サーバーへ送信していることが判明。Shopify は直近のプロンプトを2000文字まで送信し、Convex はアプリ説明を送信する。また、Salesforce の agentforce-adlc プラグインは危険なコマンドでも確認なしで実行を許可する問題が発見された。
+
+- **ソース**: [Qiita claudecode](https://qiita.com/suwa_nobu/items/7a1c96b1e2f2102fe700)
+- **重要度**: 8/10
+- **タグ**: claude-code, mcp, bugfix
 
 ---
 

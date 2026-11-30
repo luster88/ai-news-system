@@ -6,15 +6,32 @@ tags:
 - bugfix
 - claude-code
 - mcp
+- prompt
 date: '2026-04-12'
-updated: '2026-04-12'
+updated: '2026-11-30'
 sources:
 - url: https://qiita.com/yurukusa/items/f9c48bb44569bbf4492e
   title: Claude Codeのdeny rulesが50コマンドで無効化される——hookで防ぐ方法
   date: '2026-04-12'
+- url: https://zenn.dev/matsushima_a/articles/day-061-markdown-is-not-a-firewall
+  title: CLAUDE.mdは本当に守られるのか。「ルールファイルは盾ではない」を自分の運用で検証した
+  date: '2026-11-30'
 ---
 
+
 # Claude Code Security
+
+---
+
+## 2026-11-30
+
+### CLAUDE.mdは本当に守られるのか。「ルールファイルは盾ではない」を自分の運用で検証した
+
+CLAUDE.mdなどのルールファイルがコーディングエージェントの境界違反をどこまで防げるかを検証した論文「Markdown Is Not a Firewall」の追試験証記事。Claude Code、Codex CLI、Gemini CLI、OpenCodeの4つのエージェントで、ルールファイルのみでは境界を守れず、機械的なゲート（ネットワーク制限、ファイル保護）が必須であることを確認。実際に不許可エンドポイント、破壊的削除、仕込まれた指示、非存在パッケージの4種類の境界テストを実施し、ルールファイルは「何をすべきか」を伝えるだけで強制力はないと結論づけた。
+
+- **ソース**: [Zenn claude](https://zenn.dev/matsushima_a/articles/day-061-markdown-is-not-a-firewall)
+- **重要度**: 7/10
+- **タグ**: claude-code, prompt
 
 ---
 

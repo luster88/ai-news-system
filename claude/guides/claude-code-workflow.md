@@ -17,7 +17,7 @@ tags:
 - windows
 - 新機能
 date: '2026-03-26'
-updated: '2026-11-29'
+updated: '2026-11-30'
 sources:
 - url: https://qiita.com/tatematsu-k/items/ac8a83b09b2aa17416c6
   title: claudecodeを使ってAIドリブン開発をする前に読みたかった
@@ -484,6 +484,9 @@ sources:
 - url: https://zenn.dev/andyailab/articles/8dd03d9410102f
   title: Claude Codeで業務ツールを作る進め方：設計→テスト→実行と、AIの安全確認で止まった3つの操作
   date: '2026-11-29'
+- url: https://qiita.com/danhigenam/items/c9c109bb8e3d6638f568
+  title: Claude Code × MCPで実現する開発者の1日
+  date: '2026-11-30'
 ---
 
 
@@ -603,7 +606,20 @@ sources:
 
 
 
+
 # Claude Code Workflow
+
+---
+
+## 2026-11-30
+
+### Claude Code × MCPで実現する開発者の1日
+
+Claude CodeとMCPを組み合わせた実践的な開発フローの紹介。Backlogからのチケット取得、実装、Playwrightによるテスト実行、画像レビュー、Git操作まで、AIを開発パートナーとして活用し工程を効率化。人間は妥当性確認や判断に集中できるようになり、実装速度が向上した事例。今後はGitHub、Slackなど他ツールとのMCP連携も計画中。
+
+- **ソース**: [Qiita claudecode](https://qiita.com/danhigenam/items/c9c109bb8e3d6638f568)
+- **重要度**: 7/10
+- **タグ**: claude-code, mcp, cowork
 
 ---
 

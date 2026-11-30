@@ -9,7 +9,7 @@ tags:
 - release
 - sonnet
 date: '2026-05-03'
-updated: '2026-10-17'
+updated: '2026-11-30'
 sources:
 - url: https://qiita.com/tai0921/items/fe20f48cf99d3bd336df
   title: Claude Sonnet 4 / Opus 4が6月15日に終わる — 今すぐ始める移行3ステップ
@@ -24,12 +24,28 @@ sources:
   title: That didn't take long - Claude Haiku 4.5 is leaving the model selector October
     29th
   date: '2026-10-17'
+- url: https://qiita.com/aiapi_radar_news/items/61797ed6fad6af6ebf6e
+  title: 12/15にファインチューニングの新規作成が停止、1/6から3週間前倒し｜今週のAI API変更（11/23-11/29）
+  date: '2026-11-30'
 ---
 
 
 
 
+
 # Model Deprecation
+
+---
+
+## 2026-11-30
+
+### 12/15にファインチューニングの新規作成が停止、1/6から3週間前倒し｜今週のAI API変更（11/23-11/29）
+
+Claude Opus 4.5が2027年1月22日に廃止予定。最短保証期限切れ直後の告知で、日付なしIDも巻き込まれる。OpenAIのファインチューニング新規作成締切が1月6日から12月15日へ3週間前倒し。告知済み期限が変更される初の事例。
+
+- **ソース**: [Qiita claude](https://qiita.com/aiapi_radar_news/items/61797ed6fad6af6ebf6e)
+- **重要度**: 8/10
+- **タグ**: opus, claude-api
 
 ---
 
