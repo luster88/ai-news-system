@@ -1,24 +1,5 @@
 {
   "urls": {
-    "https://www.reddit.com/r/ClaudeAI/comments/1w8b57m/new_1_on_code_arena_astra_and_fable_51_are_in_a": "2026-09-05",
-    "https://www.reddit.com/r/ClaudeAI/comments/1w81w5b/whats_going_on_with_claude_usage": "2026-09-05",
-    "https://www.reddit.com/r/ClaudeAI/comments/1w7bh9p/fable_51_one_shotted_this": "2026-09-05",
-    "https://www.reddit.com/r/ClaudeAI/comments/1w83cl0/those_of_you_with_a_finance_background_how_are": "2026-09-05",
-    "https://www.reddit.com/r/ClaudeAI/comments/1w7tb2v/i_built_a_claude_code_plugin_for_my_adhd_brain_it": "2026-09-05",
-    "https://www.reddit.com/r/ClaudeAI/comments/1w7r3u1/gpt_vs_claude_is_the_extra_intelligence_worth_the": "2026-09-05",
-    "https://www.reddit.com/r/ClaudeAI/comments/1w8651e/unhinged_api_session_astra_vs_fable_51": "2026-09-05",
-    "https://www.reddit.com/r/ClaudeAI/comments/1w7hr8x/claude_got_usage_limit_reset": "2026-09-05",
-    "https://www.reddit.com/r/ClaudeAI/comments/1w8bspg/i_couldnt_remember_what_id_built_in_three_weeks": "2026-09-05",
-    "https://qiita.com/sescore/items/759b40df743961448da4": "2026-09-05",
-    "https://qiita.com/homhom44/items/229e92aba6fc5c17c4b0": "2026-09-05",
-    "https://qiita.com/notfolder/items/c88f1be667a36ec069b7": "2026-09-05",
-    "https://zenn.dev/m0370/articles/cf8aeb3a8154ee": "2026-09-05",
-    "https://zenn.dev/yukkie1114/articles/f13672584add05": "2026-09-05",
-    "https://zenn.dev/firemio/articles/claude-desktop-stealth-update-windows": "2026-09-05",
-    "https://zenn.dev/uedayou/articles/4f81c65b3d08df": "2026-09-05",
-    "https://zenn.dev/kattoai/articles/b6eca8ed52070c": "2026-09-05",
-    "https://zenn.dev/odacchi/articles/claude-code-prompt-cache-ttl": "2026-09-05",
-    "https://the-decoder.com/artificial-analysis-overhauls-its-intelligence-index-after-gpt-6-astra-scoring-drew-skepticism": "2026-09-05",
     "https://www.reddit.com/r/ClaudeAI/comments/1w91i3b/what_happens_if_you_give_ai_agents_a_place_humans": "2026-09-06",
     "https://www.reddit.com/r/ClaudeAI/comments/1w92gbq/astra_vs_fable_51_day_1": "2026-09-06",
     "https://www.reddit.com/r/ClaudeAI/comments/1w98qsj/will_anthropic_bring_back_the_thinkingchain": "2026-09-06",
@@ -2037,10 +2018,27 @@
     "https://qiita.com/shu15511551/items/27a4ff34b69da4ab421a": "2026-12-04",
     "https://ai-heartland.com/security/post-quantum-migration": "2026-12-04",
     "https://ai-heartland.com/mcp/aws-context": "2026-12-04",
-    "https://ai-heartland.com/security/anthropic-formal-math-lattices": "2026-12-04"
+    "https://ai-heartland.com/security/anthropic-formal-math-lattices": "2026-12-04",
+    "https://qiita.com/J777/items/7db4e1984e7f2e0d9883": "2026-12-05",
+    "https://qiita.com/BrainCommunity/items/b1d6b9ae34ee3f948b80": "2026-12-05",
+    "https://qiita.com/NaokiIshimura/items/3a99b6152adca659c4d6": "2026-12-05",
+    "https://qiita.com/NaokiIshimura/items/3f8f1571b8f9e67ea02b": "2026-12-05",
+    "https://zenn.dev/deepgroove_blog/articles/d67de58486dc86": "2026-12-05",
+    "https://zenn.dev/tasukina/articles/claude-code-article-who-did-it-check": "2026-12-05",
+    "https://zenn.dev/c_rista/articles/b09261c950056e": "2026-12-05",
+    "https://zenn.dev/mcp_japan/articles/b5f704aada41df": "2026-12-05",
+    "https://zenn.dev/arumi_works/articles/ai-reviews-ai-code": "2026-12-05",
+    "https://zenn.dev/zunyu/articles/mapping-to-development": "2026-12-05",
+    "https://qiita.com/kamijo-aoto/items/70e440f6b333473d7006": "2026-12-05",
+    "https://qiita.com/FPT_Oshima/items/3bd82780d3479066d51d": "2026-12-05",
+    "https://ai-heartland.com/agent/pi-coding-agent": "2026-12-05",
+    "https://ai-heartland.com/security/ai-agent-honeytokens": "2026-12-05",
+    "https://ai-heartland.com/llm/gemini-system-input": "2026-12-05",
+    "https://the-decoder.com/google-is-forcing-websites-to-upgrade-their-encryption-by-march-2027-or-face-full-screen-chrome-warnings": "2026-12-05",
+    "https://the-decoder.com/confidential-anthropic-and-openai-research-prompted-the-call-to-move-to-post-quantum-cryptography": "2026-12-05",
+    "https://the-decoder.com/openai-falls-nearly-20-percent-short-of-its-own-revenue-forecast-ahead-of-potential-ipo-report-says": "2026-12-05"
   },
   "source_penalties": {
-    "Anthropic News": "2026-12-05",
-    "The Decoder Claude": "2026-12-05"
+    "Anthropic News": "2026-12-06"
   }
 }
