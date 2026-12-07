@@ -1,27 +1,5 @@
 {
   "urls": {
-    "https://www.reddit.com/r/ClaudeAI/comments/1w9xeyl/tried_gpt_astra_today": "2026-09-07",
-    "https://www.reddit.com/r/ClaudeAI/comments/1wa544p/claudes_responses_are_just_word_vomit": "2026-09-07",
-    "https://www.reddit.com/r/ClaudeAI/comments/1w9zz9f/week_6_of_making_my_fishing_game_entirely_with_ai": "2026-09-07",
-    "https://www.reddit.com/r/ClaudeAI/comments/1w9pcjq/inside_anthropic_labs_the_small_team_behind": "2026-09-07",
-    "https://www.reddit.com/r/ClaudeAI/comments/1w9vof4/one_claude_code_feature_i_was_underusing_hooks": "2026-09-07",
-    "https://www.reddit.com/r/ClaudeAI/comments/1w9zp2m/ai_flagged_20_problems_in_a_legal_doc_none_of": "2026-09-07",
-    "https://www.reddit.com/r/ClaudeAI/comments/1w9s6jr/why_applying_anthropics_modellevel_watermark_to": "2026-09-07",
-    "https://www.reddit.com/r/ClaudeAI/comments/1wa2ahx/anthropic_push_to_default_auto_mode_coincide_with": "2026-09-07",
-    "https://www.reddit.com/r/ClaudeAI/comments/1wa4nn1/claude_usage_inexplicably_high_max_20x_ive_never": "2026-09-07",
-    "https://qiita.com/homhom44/items/2b40a1a58505485c8f70": "2026-09-07",
-    "https://qiita.com/yureki_lab/items/e66de6f1cbae21cbd314": "2026-09-07",
-    "https://zenn.dev/kentaro_tak/articles/ai-wishlist-table-to-map": "2026-09-07",
-    "https://zenn.dev/genda_jp/articles/6c9ea779e7dae9": "2026-09-07",
-    "https://zenn.dev/butanokakuni/articles/2935140061b696": "2026-09-07",
-    "https://zenn.dev/web_benriya/articles/claude-code-ga4-event-tracking-gap-detection": "2026-09-07",
-    "https://zenn.dev/erenoa6622/articles/readonly-subagent-not-enforced-by-tools": "2026-09-07",
-    "https://zenn.dev/quintetkit/articles/silently-ignored-config": "2026-09-07",
-    "https://qiita.com/akihidem/items/6e45528c4687f1ae8edf": "2026-09-07",
-    "https://qiita.com/yama3133/items/09b5288b4a661bc9a20a": "2026-09-07",
-    "https://qiita.com/peipeita/items/6cc695e48183bd773779": "2026-09-07",
-    "https://the-decoder.com/anthropic-reportedly-signs-517-billion-in-compute-deals-after-dario-amodei-warned-rivals-about-reckless-risk": "2026-09-07",
-    "https://the-decoder.com/chatgpt-claws-back-web-traffic-share-to-55-5-percent-as-geminis-brief-comeback-fades": "2026-09-07",
     "https://www.reddit.com/r/ClaudeAI/comments/1wanm8p/fable_51_vs_gpt6_astra_for_2d_sprites": "2026-09-08",
     "https://www.reddit.com/r/ClaudeAI/comments/1wawozx/great_idea_claude": "2026-09-08",
     "https://www.reddit.com/r/ClaudeAI/comments/1wazam9/i_built_an_app_where_each_of_my_claude_code": "2026-09-08",
@@ -2034,9 +2012,23 @@
     "https://the-decoder.com/chinese-ai-developers-target-googles-gemini-4-for-distillation-after-anthropic-and-openai-lock-down-their-models": "2026-12-06",
     "https://the-decoder.com/rival-ai-labs-anthropic-and-openai-are-working-together-to-figure-out-when-new-models-become-too-powerful-too-fast": "2026-12-06",
     "https://the-decoder.com/anthropic-refuses-to-give-the-uk-parliament-an-unredacted-metr-safety-report": "2026-12-06",
-    "https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat": "2026-12-06"
+    "https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat": "2026-12-06",
+    "https://qiita.com/sakutto-panda/items/a0ca4baf599cd2c30be2": "2026-12-07",
+    "https://qiita.com/oliver-sensyn/items/adc9756a2eb2ea611bd2": "2026-12-07",
+    "https://qiita.com/hatyibei/items/dfdce29302349a1e4991": "2026-12-07",
+    "https://zenn.dev/koudai0711/articles/3645a21f3feb1c": "2026-12-07",
+    "https://zenn.dev/hataluck/articles/55bd145bd1ca79": "2026-12-07",
+    "https://zenn.dev/asakura_daimaoh/articles/506794a74c9751": "2026-12-07",
+    "https://zenn.dev/akinori901/articles/20261025-plan091": "2026-12-07",
+    "https://zenn.dev/cdxengine/articles/90f72ae4795324": "2026-12-07",
+    "https://zenn.dev/hisaki39/articles/92ee3ddf8c9630": "2026-12-07",
+    "https://ai-heartland.com/agent/antigravity-swarm-skill": "2026-12-07",
+    "https://ai-heartland.com/agent/claude-code-review-loop": "2026-12-07",
+    "https://ai-heartland.com/agent/extract-taste": "2026-12-07",
+    "https://ai-heartland.com/tool/mermaid-er-diagram": "2026-12-07"
   },
   "source_penalties": {
-    "AI Heartland": "2026-12-07"
+    "Anthropic News": "2026-12-08",
+    "The Decoder Claude": "2026-12-08"
   }
 }

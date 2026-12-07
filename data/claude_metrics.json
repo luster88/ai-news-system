@@ -6109,5 +6109,47 @@
       "total_items": 0,
       "active_penalties": 1
     }
+  },
+  "2026-12-07": {
+    "timestamp": "2026-12-07T02:58:42.405278+00:00",
+    "elapsed_seconds": 65.2,
+    "collection": {
+      "total_raw": 32,
+      "total_new": 18,
+      "total_seen": 14,
+      "total_penalized": 3,
+      "by_source": {
+        "Anthropic News": 8,
+        "Anthropic Engineering": 0,
+        "Anthropic Research": 0,
+        "Reddit r/ClaudeAI": 0,
+        "Qiita claude": 3,
+        "Zenn claude": 6,
+        "Qiita claudecode": 2,
+        "AI Heartland": 6,
+        "The Decoder Claude": 6,
+        "TechCrunch Claude": 1
+      },
+      "sources_zero": [
+        "Anthropic Engineering",
+        "Anthropic Research",
+        "Reddit r/ClaudeAI"
+      ]
+    },
+    "body_fetch": {
+      "total": 15,
+      "success": 15,
+      "empty": 0,
+      "skipped": 0,
+      "success_rate": 1.0
+    },
+    "summarization": {
+      "selected": 0,
+      "parse_failure_count": 0
+    },
+    "output": {
+      "total_items": 0,
+      "active_penalties": 2
+    }
   }
 }
