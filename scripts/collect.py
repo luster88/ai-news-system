@@ -161,12 +161,6 @@ CATEGORY_PREFIXES = [
 AI_FILTER_REGIONS = {"techblog"}
 
 SOURCE_SELECTORS = {
-    "Qwen Research": [
-        "a[href*='qwen.ai/blog?id=']",
-        "a[href*='/blog?id=']",
-        "article a",
-        "main a",
-    ],
     "ERNIE Blog": [
         "article",
         "main article",
@@ -177,12 +171,6 @@ SOURCE_SELECTORS = {
         "main a",
         ".news a",
         ".blog a",
-    ],
-    "36Kr English": [
-        "article a",
-        "h2 a",
-        "h3 a",
-        "main a",
     ],
     "KrASIA": [
         "article a",
