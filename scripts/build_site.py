@@ -939,6 +939,54 @@ def _collect_months(files: list[Path]) -> list[str]:
     return seen
 
 
+def _section_headings(md_body: str, section: str, limit: int = 3) -> list[str]:
+    """「## section」の中にある「### 見出し」を先頭から limit 件返す（「1. 」などの番号は外す）。"""
+    m = re.search(rf"^## {re.escape(section)}[ \t]*\n(.*?)(?=^## |\Z)", md_body, flags=re.MULTILINE | re.DOTALL)
+    if not m:
+        return []
+    heads = re.findall(r"^### (?:\d+\.\s+)?(.+)$", m.group(1), flags=re.MULTILINE)
+    return [h.strip() for h in heads[:limit]]
+
+
+def _home_card(title: str, lines: list[str], href: str, link_label: str) -> str:
+    items = "".join(f'<div class="cat-card-desc">・{html.escape(l)}</div>' for l in lines)
+    return f"""
+          <div class="cat-card">
+            <div class="cat-card-name">{html.escape(title)}</div>
+            {items}
+            <a class="cat-card-link" href="{href}">{html.escape(link_label)} →</a>
+          </div>"""
+
+
+def _home_highlights_html(files: list[Path]) -> str:
+    """トップページ最上部の入口: 今日の3件 / 今週のまとめ / Claude の最新。材料がないカードは出さない。"""
+    cards = []
+
+    if files:
+        year, month, filename = files[0].relative_to(NEWS_DIR).parts
+        day = filename.replace(".md", "")
+        _, body = strip_front_matter(files[0].read_text(encoding="utf-8"))
+        top3 = _section_headings(body, "注目3件")
+        if top3:
+            cards.append(_home_card(f"今日の3件（{day}）", top3, f"news/{year}/{month}/{day}/index.html", "日報を読む"))
+
+    weekly_files = sorted(WEEKLY_MD_DIR.glob("*.md")) if WEEKLY_MD_DIR.exists() else []
+    if weekly_files:
+        meta, body = strip_front_matter(weekly_files[-1].read_text(encoding="utf-8"))
+        highlights = _section_headings(body, "今週のハイライト")
+        if highlights:
+            period = f"{meta.get('week_start', '')} 〜 {meta.get('week_end', '')}"
+            cards.append(_home_card(f"今週のまとめ（{period}）", highlights, "weekly/index.html", "週報を読む"))
+
+    daily = _read_claude_daily_entries(_read_claude_articles())
+    if daily:
+        day = max(daily)
+        titles = [e["title"] for e in daily[day][:3]]
+        cards.append(_home_card(f"Claude の最新（{day}・{len(daily[day])}件）", titles, f"claude/daily/{day}/index.html", "Claude 日次を読む"))
+
+    return f'<div class="cat-grid">{"".join(cards)}</div>' if cards else ""
+
+
 def build_index_pages(files: list[Path], prev_files: list[Path] | None = None, test_files: list[Path] | None = None) -> None:
     total_pages = max(1, (len(files) + PAGE_SIZE - 1) // PAGE_SIZE)
 
@@ -1003,6 +1051,7 @@ def build_index_pages(files: list[Path], prev_files: list[Path] | None = None, t
         pagination = _pagination_html(page_num, total_pages, ".")
 
         health_banner = _build_health_banner() if page_num == 1 else ""
+        home_highlights = _home_highlights_html(files) if page_num == 1 else ""
 
         body_html = f"""
   {health_banner}
@@ -1018,6 +1067,7 @@ def build_index_pages(files: list[Path], prev_files: list[Path] | None = None, t
         <div class="content-subtitle">{len(files)} daily reports</div>
         {month_tabs}
       </div>
+      {home_highlights}
       <div class="list-view">
         {''.join(items_html) if items_html else '<div class="empty-state">No reports yet.</div>'}
       </div>
@@ -1576,6 +1626,9 @@ _CLAUDE_CATEGORIES = [
     ("ecosystem",       "エコシステム",            "料金・プラン・コミュニティ動向・競合比較"),
 ]
 
+# カテゴリ別一覧に載せるトピックの最小記事数
+CLAUDE_TOPIC_MIN_ARTICLES = 3
+
 # カテゴリ名の逆引き辞書
 _CLAUDE_CAT_LABELS = {d: l for d, l, _ in _CLAUDE_CATEGORIES}
 
@@ -1997,18 +2050,35 @@ def build_claude_pages() -> None:
     )
 
     # --- カテゴリ別一覧ページ (_site/claude/category/{cat}/index.html) ---
+    # 記事が1〜2本だけのトピックが大半を占めるため、一覧には主要トピックだけを最終更新が新しい順に出す。
+    # 小さいトピックのページ自体は生成され、日次ページと検索から辿れる。
+    topic_dates: dict[tuple[str, str], list[str]] = {}
+    for day, entries in daily.items():
+        for e in entries:
+            topic_dates.setdefault((e["category"], e["slug"]), []).append(day)
+
     for cat_dir, cat_label, _ in _CLAUDE_CATEGORIES:
         cat_articles = [(c, s, p) for c, s, p in articles if c == cat_dir]
         if not cat_articles:
             continue
 
-        items_html = []
+        listed: list[tuple[str, str]] = []  # (最終更新日, item_html)
         for cat, slug, md_file in cat_articles:
+            dates = topic_dates.get((cat, slug), [])
+            # 日付セクションを持たない手書きのガイドは件数に関係なく残す
+            if dates and len(dates) < CLAUDE_TOPIC_MIN_ARTICLES:
+                continue
             raw = md_file.read_text(encoding="utf-8")
             meta, body = strip_front_matter(raw)
             title = article_title_from_body(body, slug)
             summary = _claude_summary_from_body(body)
-            items_html.append(_claude_article_item(cat, slug, meta, title, "../../..", summary=summary))
+            last_updated = max(dates) if dates else str(meta.get("updated", meta.get("date", ""))).strip("'")
+            listed.append((
+                last_updated,
+                _claude_article_item(cat, slug, {**meta, "date": last_updated}, title, "../../..", summary=summary),
+            ))
+        listed.sort(key=lambda x: x[0], reverse=True)
+        items_html = [item for _, item in listed]
 
         cat_body = f"""
   <div class="layout">
@@ -2022,7 +2092,7 @@ def build_claude_pages() -> None:
       <div class="content-header">
         <a class="back-link" href="../../index.html" style="margin-bottom:4px">← Claude Info</a>
         <div class="content-title">{html.escape(cat_label)}</div>
-        <div class="content-subtitle">{len(cat_articles)} articles</div>
+        <div class="content-subtitle">主要トピック {len(items_html)} 件（記事{CLAUDE_TOPIC_MIN_ARTICLES}本以上・更新が新しい順） / 全 {len(cat_articles)} トピック</div>
       </div>
       <div class="list-view">
         {''.join(items_html)}
