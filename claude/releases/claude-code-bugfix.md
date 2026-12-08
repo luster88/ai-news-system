@@ -9,12 +9,13 @@ tags:
 - mac
 - mcp
 - opus
+- performance
 - pricing
 - prompt
 - release
 - 新機能
 date: '2026-07-16'
-updated: '2026-09-12'
+updated: '2026-12-08'
 sources:
 - url: https://qiita.com/moha0918_/items/c8b144e3ba36744b964b
   title: Claude Code v2.1.211｜Bedrock/Vertexのキャッシュ課金バグが直る｜毎日Changelog解説
@@ -55,6 +56,9 @@ sources:
 - url: https://qiita.com/moha0918_/items/6819a679639e6b264310
   title: Claude Code v2.1.270｜読み取り専用の git に許可確認が出るデグレが直る｜毎日Changelog解説
   date: '2026-09-12'
+- url: https://www.anthropic.com/research/april-23-postmortem
+  title: An update on recent Claude Code quality reports
+  date: '2026-12-08'
 ---
 
 
@@ -67,7 +71,20 @@ sources:
 
 
 
+
 # Claude Code Bugfix
+
+---
+
+## 2026-12-08
+
+### An update on recent Claude Code quality reports
+
+Anthropic は、Claude Code・Claude Agent SDK・Claude Cowork で報告されていた品質低下について、3つの独立した変更が原因だったと公表した。原因は、3月4日の既定の推論エフォートを high から medium に下げた変更、3月26日のアイドルセッションの思考クリア処理のバグ（毎ターン実行されてしまう）、4月16日の冗長性を抑えるシステムプロンプト追加の3件。いずれも4月20日（v2.1.116）までに修正済みで、API と推論レイヤーは影響を受けていない。モデルを意図的に劣化させたことはないとし、今後の再発防止策も説明している。
+
+- **ソース**: [Anthropic Engineering](https://www.anthropic.com/research/april-23-postmortem)
+- **重要度**: 8/10
+- **タグ**: claude-code, bugfix, performance
 
 ---
 

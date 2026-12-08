@@ -10,7 +10,7 @@ tags:
 - cowork
 - performance
 date: '2026-03-25'
-updated: '2026-11-13'
+updated: '2026-12-08'
 sources:
 - url: https://www.reddit.com/r/ClaudeAI/comments/1s3b9fi/claude_status_update_elevated_errors_on_claudeai
   title: 'Claude Status Update : Elevated Errors on claude.ai on 2026-03-25T13:45:25.000Z'
@@ -50,6 +50,9 @@ sources:
   title: 'Discussion Hub for new Claude incident: Elevated errors affecting the Microsoft
     365 connector on Nov 12, 2026'
   date: '2026-11-13'
+- url: https://status.claude.com/incidents/ghh37vs48662
+  title: Elevated errors for multiple models
+  date: '2026-12-08'
 ---
 
 
@@ -61,7 +64,20 @@ sources:
 
 
 
+
 # Service Outage
+
+---
+
+## 2026-12-08
+
+### Elevated errors for multiple models
+
+Claude Status による障害報告。2025年12月6日 23:16 PT（12月7日 07:16 UTC）から12月7日 00:09 PT（08:09 UTC）にかけて、複数の Claude モデルへのリクエストでエラー率が上昇した。影響範囲は claude.ai、Claude API、Claude Code、Claude Cowork。原因が特定され、ほとんどのモデルが回復した後、約1時間弱で完全に解決した。
+
+- **ソース**: [Claude Status](https://status.claude.com/incidents/ghh37vs48662)
+- **重要度**: 4/10
+- **タグ**: claude-api, claude-code, cowork
 
 ---
 

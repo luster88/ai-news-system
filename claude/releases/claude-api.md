@@ -14,7 +14,7 @@ tags:
 - sonnet
 - 新機能
 date: '2026-04-08'
-updated: '2026-11-16'
+updated: '2026-12-08'
 sources:
 - url: https://www.reddit.com/r/ClaudeAI/comments/1sfzcyk/official_anthropic_introduces_claude_managed
   title: 'Official: Anthropic introduces Claude Managed Agents, everything you need
@@ -120,6 +120,24 @@ sources:
 - url: https://qiita.com/aiapi_radar_news/items/4d3fb7da5c8c81d7b20d
   title: claude-fable-5-2が登場、Googleが音声5モデルの停止を直前に撤回｜今週のAI API変更（11/9-11/15）
   date: '2026-11-16'
+- url: https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.16.0
+  title: v2.16.0
+  date: '2026-12-08'
+- url: https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.18.0
+  title: v2.18.0
+  date: '2026-12-08'
+- url: https://github.com/anthropics/claude-agent-sdk-typescript/releases/tag/v0.3.339
+  title: v0.3.339
+  date: '2026-12-08'
+- url: https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.17.0
+  title: v2.17.0
+  date: '2026-12-08'
+- url: https://github.com/anthropics/claude-agent-sdk-typescript/releases/tag/v0.3.337
+  title: v0.3.337
+  date: '2026-12-08'
+- url: https://github.com/anthropics/claude-agent-sdk-typescript/releases/tag/v0.3.336
+  title: v0.3.336
+  date: '2026-12-08'
 ---
 
 
@@ -147,7 +165,70 @@ sources:
 
 
 
+
 # Claude Api
+
+---
+
+## 2026-12-08
+
+### v2.16.0
+
+Anthropic Python SDK の v2.16.0 リリースノート。Amazon Bedrock 上の Claude Managed Agents への対応と、新しいエラーコード storage_not_ready が API に追加された。ツール面では、セッションツールランナーと環境ワーカーに max_concurrent_calls が加わり、異なるセッションスレッドの呼び出しを並列実行できる（デフォルトは従来どおり逐次実行）。環境ではワークアイテムを処理前に claim し、リースを失ったアイテムは停止しないようになった。bash ツールはタイムアウトやキャンセル時にシェルと背景ジョブを kill し、実行可能時間は 295 秒に延長され、長い出力はファイルに保存される。
+
+- **ソース**: [Anthropic SDK Python Releases](https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.16.0)
+- **重要度**: 7/10
+- **タグ**: claude-api, release, 新機能
+
+---
+
+### v2.18.0
+
+Anthropic SDK Python v2.18.0 のリリースノート。組織スキル分析（organization skills analytics）に plugin_id が追加された。ベータ版 user profiles リソースには policy_attestations と適格性リスト（list・retrieve・download）、programs、enforcement_status、enforcement_actions が追加され、一覧取得時に enforcement status で絞り込めるようになった。一方で trust_grants、external_id、external_user_onboarded_at は削除されたため、代替の programs や external_user_details.reference_id / onboarded_at への移行が必要となる破壊的変更を含む。
+
+- **ソース**: [Anthropic SDK Python Releases](https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.18.0)
+- **重要度**: 6/10
+- **タグ**: claude-api, release, 新機能
+
+---
+
+### v0.3.339
+
+Claude Agent SDK (TypeScript) v0.3.339 のリリースノート。新オプション askWhenAutoModeCannotCheck が追加され、auto モードの安全チェックが使えない場面でアクションを拒否せず canUseTool に回せるようになった（人が応答する場合のみ設定すること）。接続断で再試行も完了しなかった際に、途中までストリーミングされた返信テキストが失われる問題を修正し、aborted: true を付けた assistant メッセージとして保持する。さらに、ローカル Desktop Code セッション内で起動したアプリがターンごとにバックグラウンドのステータス要求を待つ問題の修正と、未使用の ClaudeDesignInput/ClaudeDesignOutput 型の削除が行われた。Claude Code v2.1.339 と同等の内容に更新されている。
+
+- **ソース**: [Claude Agent SDK TS Releases](https://github.com/anthropics/claude-agent-sdk-typescript/releases/tag/v0.3.339)
+- **重要度**: 6/10
+- **タグ**: claude-api, release, bugfix
+
+---
+
+### v2.17.0
+
+Anthropic Python SDK v2.17.0 のリリースノート。新プロジェクト体験向けのベータ分析プロジェクト一覧 API と、組織の URL 取得無効化を示すエラーコード organization_url_fetch_disabled が追加された。クライアントは x-should-retry: false のレスポンスでボディ読み取り中に接続が切れても再試行せず、1回で例外を送出する。接続エラーメッセージにはホスト・原因・タイムアウトが含まれるようになった。ミドルウェアの APIRequest.headers が認証情報を含むデフォルトヘッダーを保持するようになり、ログ出力時のマスキングやヘッダー上書き順序に注意が必要な挙動変更がある。
+
+- **ソース**: [Anthropic SDK Python Releases](https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.17.0)
+- **重要度**: 6/10
+- **タグ**: claude-api, release, bugfix
+
+---
+
+### v0.3.337
+
+Claude Agent SDK for TypeScript の v0.3.337 リリースノート。task_notification に reason: "unfinished_at_resume" と task_type が追加され、トランスクリプトとセッションストアに API プロバイダーを示す api-request-route エントリが追加された（forkSession でコピーされる）。auto mode が確認できなかった操作は is_error: true で終了して例外を投げる仕様に変わった（CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR=1 でオプトアウト可能）。--replay-user-messages のバグ修正や rewindFiles() のエラーメッセージ変更も含まれ、Claude Code v2.1.337 と同等の内容になっている。
+
+- **ソース**: [Claude Agent SDK TS Releases](https://github.com/anthropics/claude-agent-sdk-typescript/releases/tag/v0.3.337)
+- **重要度**: 6/10
+- **タグ**: claude-api, release, bugfix
+
+---
+
+### v0.3.336
+
+Claude Agent SDK for TypeScript の v0.3.336 リリースノート。PermissionDecisionClassification に config が追加され、ホスト側が誰にも確認せずに行った権限判断を報告できるようになった。SDK がホストする Remote Control セッションで、アップロードが拒否された際にメッセージやツール結果が失われる問題を修正し、より小さな単位で再送し、サイズ超過のコンテンツを除外して送るようにした。background agent が失敗したターンの後に報告した際、query() がエラーテキストなしで終了コードだけを投げる問題も修正された。Claude Code v2.1.336 との parity に更新されている。
+
+- **ソース**: [Claude Agent SDK TS Releases](https://github.com/anthropics/claude-agent-sdk-typescript/releases/tag/v0.3.336)
+- **重要度**: 5/10
+- **タグ**: claude-api, release, bugfix
 
 ---
 

@@ -6,11 +6,12 @@ tags:
 - claude-code
 - cowork
 - opus
+- performance
 - prompt
 - setup
 - 新機能
 date: '2026-05-01'
-updated: '2026-11-08'
+updated: '2026-12-08'
 sources:
 - url: https://zenn.dev/yuzzzn/articles/45626e1ab08e3c
   title: AIコーディングエージェントをセキュアに使うためのハーネス設計
@@ -57,6 +58,9 @@ sources:
 - url: https://zenn.dev/ojisan_ai_lab/articles/claude-code-block-writes-outside-20261108
   title: Claude Codeは作業フォルダの外を書き換える？ 新設定1行で、4つのモードとも Write は止まりました
   date: '2026-11-08'
+- url: https://www.anthropic.com/research/how-we-contain-claude
+  title: How we contain Claude across products
+  date: '2026-12-08'
 ---
 
 
@@ -73,7 +77,20 @@ sources:
 
 
 
+
 # Claude Code Security
+
+---
+
+## 2026-12-08
+
+### How we contain Claude across products
+
+Anthropicのエンジニアリングチームが、Claude Code などのエージェント製品でClaudeの影響範囲（ブラスト半径）を抑える方法を解説した記事。人間による承認は、ユーザーが権限プロンプトの約93%を承認していたため承認疲れで機能しにくいという。そのため、サンドボックス、仮想マシン、egress制御でClaudeができることを制限する「封じ込め」に注力している。この方針は、Claude Code の auto mode にも影響している。記事の本文は途中で切れているが、封じ込めの過程で意外なセキュリティ上の失敗も起きたと述べている。
+
+- **ソース**: [Anthropic Engineering](https://www.anthropic.com/research/how-we-contain-claude)
+- **重要度**: 7/10
+- **タグ**: claude-code, 新機能, performance
 
 ---
 

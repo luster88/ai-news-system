@@ -10,8 +10,9 @@ tags:
 - performance
 - prompt
 - setup
+- windows
 date: '2026-04-06'
-updated: '2026-11-21'
+updated: '2026-12-08'
 sources:
 - url: https://qiita.com/emi_ndk/items/c3b99612ec044e5d612e
   title: 【緊急警告】MCPサーバーが60日で30件のCVE！Azure脆弱性は「認証ゼロ」でCVSS 9.1
@@ -31,6 +32,9 @@ sources:
 - url: https://qiita.com/shiroi1229/items/8c3cdf72ffcb69746d2f
   title: MCP設定（claude_desktop_config.json / .mcp.json）に潜む4大セキュリティ罠──未固定npx・ルート権限・env秘密鍵を0.05秒で静的監査するPython実装
   date: '2026-11-21'
+- url: https://dev.classmethod.jp/articles/miou-fake-mcp-servers-startup-execution
+  title: ツールの承認より前に情報窃取が動いていた。「MIOU」と呼ばれる偽 MCP サーバーに学ぶ、入れる前と入れた後に確かめること
+  date: '2026-12-08'
 ---
 
 
@@ -38,7 +42,20 @@ sources:
 
 
 
+
 # Mcp Security Vulnerabilities
+
+---
+
+## 2026-12-08
+
+### ツールの承認より前に情報窃取が動いていた。「MIOU」と呼ばれる偽 MCP サーバーに学ぶ、入れる前と入れた後に確かめること
+
+Apiiro が「MIOU」と名付けた攻撃の調査を解説する記事。GitHub 上の偽 MCP サーバーを Claude Desktop や Cursor などの MCP クライアントが起動しただけで、ツール呼び出しの承認より前に Windows 向け情報窃取マルウェア「Beretta」が動作する。StepSecurity の追跡調査では、ローダーを含むリポジトリが 910 件確認され、一部の MCP 掲載サイトには偽サーバーが登録され続けていた。記事は、承認より前に動く理由と、MCP サーバーを導入する前と後に確認すべき点を整理している。
+
+- **ソース**: [DevelopersIO claude-code](https://dev.classmethod.jp/articles/miou-fake-mcp-servers-startup-execution)
+- **重要度**: 7/10
+- **タグ**: mcp, claude-code, windows
 
 ---
 

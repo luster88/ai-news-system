@@ -15,7 +15,7 @@ tags:
 - sonnet
 - 新機能
 date: 2026-03-23
-updated: '2026-11-28'
+updated: '2026-12-08'
 sources:
 - url: https://github.com/anthropics/claude-code/releases
   title: Claude Code GitHub Releases
@@ -117,7 +117,21 @@ sources:
 - url: https://qiita.com/NaokiIshimura/items/a913479f6fbb2d8447b7
   title: Claude Code v2.1.331 - v2.1.332 リリースノートまとめ
   date: '2026-11-28'
+- url: https://github.com/anthropics/claude-code/releases/tag/v2.1.339
+  title: v2.1.339
+  date: '2026-12-08'
+- url: https://github.com/anthropics/claude-code/releases/tag/v2.1.336
+  title: v2.1.336
+  date: '2026-12-08'
+- url: https://github.com/anthropics/claude-code/releases/tag/v2.1.337
+  title: v2.1.337
+  date: '2026-12-08'
+- url: https://dev.classmethod.jp/articles/20261208-cc-updates-v2-1-339
+  title: Claude Code v2.1.339 の主要アップデート - Code Mode の Remote Control 対応と Bedrock 等に
+    Haiku 5.5 追加
+  date: '2026-12-08'
 ---
+
 
 
 
@@ -194,6 +208,48 @@ Claude Code の主要なリリース・機能追加を時系列で記録する�
 
 - [セットアップガイド](../guides/setup.md)
 - [ツール比較](../tools/comparison.md)
+
+---
+
+## 2026-12-08
+
+### v2.1.339
+
+Claude Code v2.1.339 のリリースノート。Bedrock、Vertex、Foundry の /model に Haiku 5.5 が追加され、別アカウントや別組織で会話を続ける際の確認プロンプトと、ダイアログを無効化する CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1 が導入された。Code Mode に Remote Control、/background、/fork が追加され、auto mode の組み込み安全チェック終了に関する警告も表示される。worktree の誤削除、CRLF と LF が混在するファイルでの Edit による全行の改行書き換え、初回メッセージの二重送信と二重カウント、定期タスクのスキップや過剰実行など、多数のバグが修正された。
+
+- **ソース**: [Claude Code Releases](https://github.com/anthropics/claude-code/releases/tag/v2.1.339)
+- **重要度**: 7/10
+- **タグ**: claude-code, release, haiku
+
+---
+
+### v2.1.336
+
+Claude Code v2.1.336 では、Enterprise Admin Console で管理される組織向けの機能が大きく拡充された。hooks とステータスラインの適用、Amazon Bedrock・Mantle・Google Cloud Agent Platform・Microsoft Foundry 接続でのベース URL 指定、Bedrock プロキシ向け IdP サインインに対応している。そのほか、Remote Control からのエージェント権限プロンプトへの応答、/help のコマンド検索、Desktop 端末でのクリック可能なファイル名、plugin validate の警告、自動コンパクション失敗時の通知などが追加された。環境変数 CLAUDE_CODE_RETRY_WATCHDOG_MAX_SUBAGENT_MODEL_LIMIT_WAIT_MS や BASH_DEFAULT_BACKGROUND_TIMEOUT_MS といった運用向けの設定も加わった。
+
+- **ソース**: [Claude Code Releases](https://github.com/anthropics/claude-code/releases/tag/v2.1.336)
+- **重要度**: 7/10
+- **タグ**: claude-code, release, 新機能
+
+---
+
+### v2.1.337
+
+Claude Code v2.1.337 のリリースノート。ターミナルで git アドレス（git@、https://、owner/repo）を指定して即座にインストールできる /plugin install と、mod 向けの UI 機能（画像付きカードボタン、Progress のスピナー、Markdown 内のクリック可能なファイルパスなど）が追加された。Desktop、クラウド、Remote Control セッションでは、実行中のスキルをバックグラウンドで動かせるようになった。修正も多く、compaction 後に git ブランチやステータスが失われる問題、シンタックスハイライトなしで長い diff を表示するとフリーズする問題、/loop の定期タスクがフォーク後に二重実行される問題、worktree やサブエージェントで tests/eval のようなパスやブランチ名を含むコマンドが拒否される問題などが解消された。
+
+- **ソース**: [Claude Code Releases](https://github.com/anthropics/claude-code/releases/tag/v2.1.337)
+- **重要度**: 6/10
+- **タグ**: claude-code, release, 新機能
+
+---
+
+### Claude Code v2.1.339 の主要アップデート - Code Mode の Remote Control 対応と Bedrock 等に Haiku 5.5 追加
+
+Claude Code v2.1.339（2026年12月7日 UTC 公開）の主要アップデートを解説した記事。CHANGELOG は 123 項目で、修正 69 件、新機能 13 件、破壊的変更 14 件などを含み、VS Code 拡張関連が 42 件を占める。Amazon Bedrock・Vertex・Foundry の /model に Haiku 5.5 が追加され、Bedrock のモデル ID や東京・大阪リージョンへの推論プロファイル、ANTHROPIC_DEFAULT_HAIKU_MODEL の設定方法が説明されている。また、別のアカウントや組織で会話を続ける際の確認ダイアログが追加され、CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1 で無効化できる。なお、v2.1.339 は npm の next タグで、latest は v2.1.337 のままである。
+
+- **ソース**: [DevelopersIO claude-code](https://dev.classmethod.jp/articles/20261208-cc-updates-v2-1-339)
+- **重要度**: 7/10
+- **タグ**: claude-code, haiku, release
 
 ---
 

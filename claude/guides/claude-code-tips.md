@@ -13,7 +13,7 @@ tags:
 - sonnet
 - 新機能
 date: '2026-03-27'
-updated: '2026-11-20'
+updated: '2026-12-08'
 sources:
 - url: https://zenn.dev/beef_and_rice/articles/482b09980fce23
   title: Claude Code の便利機能 Ctrl+G と Ctrl+S を zsh でも使う
@@ -46,6 +46,9 @@ sources:
 - url: https://zenn.dev/no215/articles/claude-code-one-turn-model-skill
   title: 1ターンだけ Sonnet に任せるスキルを作ったら、Opus のままより高くついていた話
   date: '2026-11-20'
+- url: https://zenn.dev/kamomekun/articles/541ac12d763af0
+  title: Claude Code 簡単なのに実用的な Tips 4選
+  date: '2026-12-08'
 ---
 
 
@@ -57,7 +60,20 @@ sources:
 
 
 
+
 # Claude Code Tips
+
+---
+
+## 2026-12-08
+
+### Claude Code 簡単なのに実用的な Tips 4選
+
+半年間 Claude Code を個人開発で使い込んだ筆者が、CLI と Desktop アプリの両方で使える実用的な Tips を4つ紹介する記事。/copy、/add-dir、/btw、! プレフィックス、音声入力（/voice や settings.json の language 設定）といった小技に加え、親セッション（指示役）から子セッション（作業役）を起動して分業するマルチセッション運用や、Skill の Stop hook で作業のやり残しを仕組みで防ぐ方法を解説している。CLAUDE.md に作業役の立ち上げ手順を書いておくことで、毎回の指示を省ける点が実践的である。
+
+- **ソース**: [Zenn claude](https://zenn.dev/kamomekun/articles/541ac12d763af0)
+- **重要度**: 5/10
+- **タグ**: claude-code, 新機能, prompt
 
 ---
 

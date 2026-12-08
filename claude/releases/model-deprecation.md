@@ -9,7 +9,7 @@ tags:
 - release
 - sonnet
 date: '2026-05-03'
-updated: '2026-11-30'
+updated: '2026-12-08'
 sources:
 - url: https://qiita.com/tai0921/items/fe20f48cf99d3bd336df
   title: Claude Sonnet 4 / Opus 4が6月15日に終わる — 今すぐ始める移行3ステップ
@@ -27,13 +27,29 @@ sources:
 - url: https://qiita.com/aiapi_radar_news/items/61797ed6fad6af6ebf6e
   title: 12/15にファインチューニングの新規作成が停止、1/6から3週間前倒し｜今週のAI API変更（11/23-11/29）
   date: '2026-11-30'
+- url: https://qiita.com/aiapi_radar_news/items/19944cf00309140c6d9c
+  title: 12/11にgpt-5系6モデルが停止、Sonnet 4.5は引退済み｜今週のAI API変更（11/30-12/6）
+  date: '2026-12-08'
 ---
 
 
 
 
 
+
 # Model Deprecation
+
+---
+
+## 2026-12-08
+
+### 12/11にgpt-5系6モデルが停止、Sonnet 4.5は引退済み｜今週のAI API変更（11/30-12/6）
+
+個人運営・非公式の週次まとめ（11/30-12/6）で、主要AI APIの変更点を公式ドキュメントを出典に整理している。Claude関連では、Claude Sonnet 4.5（claude-sonnet-4-5-20250929 と日付なしID claude-sonnet-4-5）が Claude API で引退し、全リクエストがエラーを返すようになった。Amazon Bedrock では deprecated 扱いで引き続き利用できる。そのほか、OpenAI の gpt-5 系6モデルが12/11に停止予定であること、Agent Studio の App Builder が生成する /api-proxy の SSRF・confused deputy 脆弱性が修正され、2026年9月2日より前のアプリは再生成・再デプロイが必要なことが紹介されている。
+
+- **ソース**: [Qiita claude](https://qiita.com/aiapi_radar_news/items/19944cf00309140c6d9c)
+- **重要度**: 7/10
+- **タグ**: claude-api, sonnet, release
 
 ---
 

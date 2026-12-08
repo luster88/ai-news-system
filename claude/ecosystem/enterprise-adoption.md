@@ -10,7 +10,7 @@ tags:
 - pricing
 - 新機能
 date: '2026-07-20'
-updated: '2026-11-26'
+updated: '2026-12-08'
 sources:
 - url: https://www.anthropic.com/news/ust-claude
   title: Jul 9, 2026 Case Study UST is bringing Claude to physical AI
@@ -32,13 +32,29 @@ sources:
   title: Anthropic study shows the hardest part of adopting AI at work has little
     to do with learning the tools
   date: '2026-11-26'
+- url: https://www.anthropic.com/research/redesigning-source-control
+  title: Redesigning source control at Anthropic
+  date: '2026-12-08'
 ---
 
 
 
 
 
+
 # Enterprise Adoption
+
+---
+
+## 2026-12-08
+
+### Redesigning source control at Anthropic
+
+Anthropic は社内で Claude がコードを書く速度が飛躍的に向上した結果、ボトルネックがソース管理・ビルド・CI などの人間規模向け開発基盤に移ったと説明している。1日あたりのマージ数は2026年5月の約2,500件から9月には3万件超へ増加した。これに対応するため、独自のバージョン管理システム Scion を構築し、5か月でモノレポを git から完全移行した。あわせてコードレビュー画面 Antique、コード検索、ソース管理向け IAM なども提供している。本記事では特に Scion の構築過程に焦点を当てており、AI コーディングが普及した組織が将来直面する課題の先行事例として位置づけられている。
+
+- **ソース**: [Anthropic Engineering](https://www.anthropic.com/research/redesigning-source-control)
+- **重要度**: 6/10
+- **タグ**: claude-code, performance, 新機能
 
 ---
 

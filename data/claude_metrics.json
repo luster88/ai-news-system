@@ -6153,44 +6153,49 @@
     }
   },
   "2026-12-08": {
-    "timestamp": "2026-12-08T07:23:04.067468+00:00",
-    "elapsed_seconds": 65.4,
+    "timestamp": "2026-12-08T16:29:21.036213+00:00",
+    "elapsed_seconds": 82.1,
     "collection": {
-      "total_raw": 31,
-      "total_new": 19,
-      "total_seen": 12,
+      "total_raw": 83,
+      "total_new": 69,
+      "total_seen": 14,
       "total_penalized": 3,
       "by_source": {
         "Anthropic News": 8,
-        "Anthropic Engineering": 0,
-        "Anthropic Research": 0,
-        "Reddit r/ClaudeAI": 0,
-        "Qiita claude": 3,
+        "Anthropic Engineering": 5,
+        "Anthropic Research": 5,
+        "Claude Code Releases": 3,
+        "Anthropic SDK Python Releases": 3,
+        "Claude Agent SDK TS Releases": 3,
+        "Claude Status": 3,
+        "Qiita claude": 1,
         "Zenn claude": 6,
-        "Qiita claudecode": 4,
+        "Qiita claudecode": 2,
         "AI Heartland": 6,
-        "The Decoder Claude": 3,
+        "Zenn mcp": 6,
+        "Zenn claudecode": 6,
+        "DevelopersIO claude-code": 6,
+        "Hatena Bookmark Claude": 6,
+        "Hacker News Claude": 6,
+        "Hacker News MCP": 5,
+        "The Decoder Claude": 2,
         "TechCrunch Claude": 1
       },
-      "sources_zero": [
-        "Anthropic Engineering",
-        "Anthropic Research",
-        "Reddit r/ClaudeAI"
-      ]
+      "sources_zero": []
     },
     "body_fetch": {
-      "total": 16,
-      "success": 16,
-      "empty": 0,
+      "total": 66,
+      "success": 60,
+      "empty": 6,
       "skipped": 0,
-      "success_rate": 1.0
+      "success_rate": 0.91
     },
     "summarization": {
-      "selected": 0,
+      "selected": 20,
       "parse_failure_count": 0
     },
     "output": {
-      "total_items": 0,
+      "total_items": 20,
       "active_penalties": 2
     }
   }

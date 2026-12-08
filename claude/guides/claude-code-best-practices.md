@@ -11,7 +11,7 @@ tags:
 - setup
 - 新機能
 date: '2026-04-11'
-updated: '2026-10-24'
+updated: '2026-12-08'
 sources:
 - url: https://ai-heartland.com/explain/claude-code-best-practice-guide-2026
   title: Claude Codeベストプラクティス完全ガイド2026年版｜使い方・Tips・効率化テクニック集
@@ -67,6 +67,9 @@ sources:
 - url: https://zenn.dev/kakushigoto/articles/claude-code-verification-loop
   title: Claude Code にテストを渡しても差はゼロだった。作者の「最重要のコツ」を 72 回試してわかった効く条件
   date: '2026-10-24'
+- url: https://zenn.dev/aoken/articles/177ba4efd94977
+  title: Claude Code の .claude/rules/ をやめて全部 Skills に寄せようと思ったけど、思い直した話
+  date: '2026-12-08'
 ---
 
 
@@ -85,7 +88,20 @@ sources:
 
 
 
+
 # Claude Code Best Practices
+
+---
+
+## 2026-12-08
+
+### Claude Code の .claude/rules/ をやめて全部 Skills に寄せようと思ったけど、思い直した話
+
+Claude Code の .claude/rules/（paths: フロントマター付き）が作業内容の違い（探索・レビュー・実装）を区別せずロードされる点に不満を感じ、全部 Skills へ移行する案を検討した体験記。Anthropic の公式ドキュメントや公式ブログを調べた結果、Rules は「どの役割でも腐らない不変条件」を置く場所で、Skills はタスク固有の手順書やチェックリストを置く場所と役割が分かれていると理解し、Rules を残す方針に再考した。Reddit や GitHub Issue #22505（サブエージェントが rules を継承しない問題）などコミュニティの議論も紹介している。
+
+- **ソース**: [Zenn claudecode](https://zenn.dev/aoken/articles/177ba4efd94977)
+- **重要度**: 5/10
+- **タグ**: claude-code, setup, 新機能
 
 ---
 
