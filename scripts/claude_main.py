@@ -24,6 +24,7 @@ from scripts.claude_summarize import summarize_claude_articles
 from scripts.claude_render import render_claude_articles
 from scripts.fetch_body import fetch_article_bodies
 from scripts.metrics import save_metrics, CLAUDE_METRICS_FILE
+from scripts.model_status import save_model_status_snapshot
 from scripts.seen_urls import (
     load_seen_data,
     filter_seen_articles,
@@ -102,6 +103,9 @@ def main():
     # 0. API キー早期チェック
     if not os.environ.get("ANTHROPIC_API_KEY"):
         raise RuntimeError("ANTHROPIC_API_KEY is not set — aborting before collection")
+
+    # モデル廃止カレンダー用のスナップショットを更新（記事の有無に関係なく毎回）
+    save_model_status_snapshot()
 
     # 1. 収集
     raw_articles, source_stats = collect_claude_articles()

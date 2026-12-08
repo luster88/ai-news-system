@@ -9,13 +9,14 @@ import yaml
 from bs4 import BeautifulSoup
 
 from scripts.metrics import check_health
+from scripts.model_status import MODEL_STATUS_FILE, find_model_row
 
 def _sanitize_dirname(name: str) -> str:
     """ディレクトリ名に使えない文字を除去する（パストラバーサル防止）。"""
     return re.sub(r'[/\\\.\x00]', '_', name).strip('_') or 'unknown'
 
 
-from scripts.config import get as cfg
+from scripts.config import get as cfg, MODEL, CLAUDE_MODEL
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 NEWS_DIR = BASE_DIR / "news"
@@ -1716,6 +1717,140 @@ def _claude_daily_entry_html(entry: dict) -> str:
     return f"<h3>{title}</h3><p>{html.escape(entry['summary'])}</p><ul>{meta_html}</ul>"
 
 
+_MODEL_STATE_LABELS = {"Active": "提供中", "Legacy": "旧世代", "Deprecated": "廃止予定", "Retired": "廃止済み"}
+_MODEL_STATE_ORDER = {"Deprecated": 0, "Active": 1, "Legacy": 1, "Retired": 2}
+
+
+def _parse_english_date(text: str) -> datetime | None:
+    """"January 22, 2027" や "Not sooner than September 28, 2027" から日付を取り出す。"""
+    m = re.search(r"[A-Z][a-z]+ \d{1,2}, \d{4}", text or "")
+    if not m:
+        return None
+    try:
+        return datetime.strptime(m.group(0), "%B %d, %Y").replace(tzinfo=timezone.utc)
+    except ValueError:
+        return None
+
+
+def _sort_model_rows(rows: list[dict]) -> list[dict]:
+    """廃止予定（廃止日が近い順）→ 提供中 → 廃止済み（新しい順）に並べる。"""
+    far = datetime.max.replace(tzinfo=timezone.utc)
+
+    def key(row: dict):
+        order = _MODEL_STATE_ORDER.get(row["state"], 1)
+        date = _parse_english_date(row["retirement"]) or far
+        stamp = date.timestamp() if date is not far else float("inf")
+        return (order, -stamp if order == 2 else stamp, row["model"])
+
+    return sorted(rows, key=key)
+
+
+def _build_claude_model_calendar(out_base: Path) -> bool:
+    """モデル廃止カレンダー (_site/claude/models/index.html) を生成する。スナップショットがなければ何もしない。"""
+    if not MODEL_STATUS_FILE.exists():
+        return False
+    snapshot = json.loads(MODEL_STATUS_FILE.read_text(encoding="utf-8"))
+    rows = snapshot.get("models", [])
+    if not rows:
+        return False
+
+    in_use = {id(find_model_row(rows, m)) for m in (MODEL, CLAUDE_MODEL)}
+    now = datetime.now(timezone.utc)
+    trs = []
+    for row in _sort_model_rows(rows):
+        notes = []
+        if id(row) in in_use:
+            notes.append("<strong>このサイトで使用中</strong>")
+        retire = _parse_english_date(row["retirement"])
+        if row["state"] == "Deprecated" and retire:
+            notes.append(f"あと {max(0, (retire - now).days)} 日")
+        trs.append(
+            f"<tr><td><code>{html.escape(row['model'])}</code></td>"
+            f"<td>{html.escape(_MODEL_STATE_LABELS.get(row['state'], row['state']))}</td>"
+            f"<td>{html.escape(row['deprecated'])}</td>"
+            f"<td>{html.escape(row['retirement'])}</td>"
+            f"<td>{' / '.join(notes)}</td></tr>"
+        )
+
+    body = f"""
+  <div class="layout">
+    <main class="content-area">
+      <div class="article-detail">
+        <a class="back-link" href="../index.html">← Claude Info</a>
+        <div class="article-detail-header">
+          <h1 class="article-detail-title">Claude モデル廃止カレンダー</h1>
+          <div class="article-detail-meta">{len(rows)} models / 取得日: {html.escape(snapshot.get('fetched', ''))}</div>
+        </div>
+        <div class="article-body">
+          <p>Anthropic 公式の <a href="https://platform.claude.com/docs/en/about-claude/model-deprecations">Model deprecations</a> の表を、廃止日が近い順に並べ直したものです。廃止日を過ぎたモデルへの API リクエストは失敗します。</p>
+          <table>
+            <thead><tr><th>モデル ID</th><th>状態</th><th>非推奨化</th><th>廃止日</th><th>備考</th></tr></thead>
+            <tbody>{''.join(trs)}</tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>"""
+    out_dir = out_base / "models"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "index.html").write_text(
+        page_shell(f"Claude モデル廃止カレンダー - {SITE_TITLE}", body, root_rel="../.."),
+        encoding="utf-8",
+    )
+    return True
+
+
+def _claude_release_summary_html(summary: str) -> str:
+    """「変更点: … 影響: … 必要な対応: …」形式の要約を項目ごとのリストにする。形式が違えばそのまま段落にする。"""
+    parts = re.split(r"(変更点|影響|必要な対応)[:：]\s*", summary)
+    if len(parts) < 7:
+        return f"<p>{html.escape(summary)}</p>"
+    items = "".join(
+        f"<li><strong>{parts[i]}</strong>: {html.escape(parts[i + 1].strip())}</li>"
+        for i in range(1, len(parts) - 1, 2)
+    )
+    return f"<ul>{items}</ul>"
+
+
+def _build_claude_code_updates(out_base: Path, daily: dict[str, list[dict]]) -> bool:
+    """Claude Code のリリース記事だけを新しい順に並べたページ (_site/claude/claude-code/index.html) を生成する。"""
+    sections = []
+    count = 0
+    for day in sorted(daily, reverse=True):
+        releases = [e for e in daily[day] if e["source"] == "Claude Code Releases"]
+        for e in releases:
+            title = html.escape(e["title"])
+            if e["link"]:
+                title = f'<a href="{html.escape(e["link"])}">{title}</a>'
+            sections.append(f"<h3>{title} <small>({day})</small></h3>{_claude_release_summary_html(e['summary'])}")
+            count += 1
+    if not sections:
+        return False
+
+    body = f"""
+  <div class="layout">
+    <main class="content-area">
+      <div class="article-detail">
+        <a class="back-link" href="../index.html">← Claude Info</a>
+        <div class="article-detail-header">
+          <h1 class="article-detail-title">Claude Code 更新履歴</h1>
+          <div class="article-detail-meta">{count} releases（新しい順）</div>
+        </div>
+        <div class="article-body">
+          {''.join(sections)}
+        </div>
+      </div>
+    </main>
+  </div>"""
+    out_dir = out_base / "claude-code"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "index.html").write_text(
+        page_shell(f"Claude Code 更新履歴 - {SITE_TITLE}", body, root_rel="../.."),
+        encoding="utf-8",
+    )
+    return True
+
+
 def build_claude_pages() -> None:
     """claude/ 配下の Markdown を _site/claude/ に HTML 化する。"""
     articles = _read_claude_articles()
@@ -1813,13 +1948,27 @@ def build_claude_pages() -> None:
     articles_section = "".join(day_rows) if day_rows else '<p class="preview">記事がありません。</p>'
     total_entries = sum(len(v) for v in daily.values())
 
+    # --- 実務向けの参照ページ（生成できたものだけリンクする） ---
+    reference_links = []
+    if _build_claude_code_updates(out_base, daily):
+        reference_links.append('<a class="side-link" href="claude-code/index.html">Claude Code 更新履歴</a>')
+    if _build_claude_model_calendar(out_base):
+        reference_links.append('<a class="side-link" href="models/index.html">モデル廃止カレンダー</a>')
+    reference_nav_html = ""
+    if reference_links:
+        reference_nav_html = f"""
+      <div class="side-section">
+        <div class="side-heading">Reference</div>
+        {''.join(reference_links)}
+      </div>"""
+
     body_html = f"""
   <div class="layout">
     <aside class="sidebar-left">
       <div class="side-section">
         <div class="side-heading">Categories</div>
         {side_nav_html}
-      </div>
+      </div>{reference_nav_html}
     </aside>
     <main class="content-area">
       <div class="content-header">

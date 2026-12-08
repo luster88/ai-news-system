@@ -9,13 +9,19 @@ metrics.py の --check（CI の健全性チェック）から呼ばれる。
   python -m scripts.model_status     # 設定中のモデルの状態を表示
 """
 
+import json
 import re
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
 
 import requests
 
 from scripts.config import MODEL, CLAUDE_MODEL
 
 DEPRECATIONS_URL = "https://platform.claude.com/docs/en/about-claude/model-deprecations.md"
+# サイトの「モデル廃止カレンダー」用に保存するスナップショット
+MODEL_STATUS_FILE = Path(__file__).resolve().parent.parent / "data" / "model_status.json"
 
 
 def parse_model_status(markdown_text: str) -> list[dict]:
@@ -58,17 +64,36 @@ def model_warnings(rows: list[dict], models: list[str]) -> list[str]:
     return warnings
 
 
-def check_configured_models() -> list[str]:
-    """公式ページを取得して設定中のモデルを確認する。取得できない場合は警告なしで戻る（一時的な通信失敗で Issue を立てない）。"""
+def fetch_model_status() -> list[dict] | None:
+    """公式ページを取得して表の行を返す。取得できなければ None。"""
     try:
         resp = requests.get(DEPRECATIONS_URL, timeout=20, headers={
             "User-Agent": "Mozilla/5.0 (compatible; AiNewsBot/1.0)"
         })
         resp.raise_for_status()
     except requests.RequestException as e:
-        print(f"[warn] モデル廃止予定ページを取得できませんでした: {e}", flush=True)
+        # --check の標準出力は Issue 本文になるため、通信失敗は標準エラーに出す
+        print(f"[warn] モデル廃止予定ページを取得できませんでした: {e}", file=sys.stderr)
+        return None
+    return parse_model_status(resp.text)
+
+
+def check_configured_models() -> list[str]:
+    """設定中のモデルを確認する。ページを取得できない場合は警告なしで戻る（一時的な通信失敗で Issue を立てない）。"""
+    rows = fetch_model_status()
+    if rows is None:
         return []
-    return model_warnings(parse_model_status(resp.text), [MODEL, CLAUDE_MODEL])
+    return model_warnings(rows, [MODEL, CLAUDE_MODEL])
+
+
+def save_model_status_snapshot() -> None:
+    """表を data/model_status.json に保存する。取得・解析できなかった場合は前回のファイルを残す。"""
+    rows = fetch_model_status()
+    if not rows:
+        return
+    snapshot = {"fetched": datetime.now(timezone.utc).strftime("%Y-%m-%d"), "models": rows}
+    MODEL_STATUS_FILE.write_text(json.dumps(snapshot, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"[info] model status saved: {len(rows)} models")
 
 
 if __name__ == "__main__":

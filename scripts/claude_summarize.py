@@ -72,6 +72,10 @@ importance_score の基準:
 - 3-4: コミュニティの議論・マイナーな Tips
 - 1-2: 既知情報の繰り返し・関連性の低い記事
 
+リリースノート（ソース名が Releases で終わる、タイトルがバージョン番号の記事）の summary は、
+次の3項目をこの順・この見出しで書いてください。該当がない項目は「なし」とします。
+「変更点: …」「影響: …」「必要な対応: …」
+
 tags は以下から最大3つ選択:
 """ + ", ".join(CLAUDE_TAG_CANDIDATES)
 
@@ -186,7 +190,7 @@ def _summarize_one_live(client: Anthropic, article: dict, system_prompt: str) ->
     try:
         msg = client.messages.create(
             model=MODEL,
-            max_tokens=1000,
+            max_tokens=2000,
             timeout=120,
             system=system_prompt,
             messages=[{"role": "user", "content": _build_claude_prompt(article)}],
@@ -239,7 +243,7 @@ def summarize_claude_articles(articles: list[dict]) -> list[dict]:
                 "custom_id": f"claude-{i}",
                 "params": {
                     "model": MODEL,
-                    "max_tokens": 1000,
+                    "max_tokens": 2000,
                     "system": system_prompt,
                     "messages": [{"role": "user", "content": _build_claude_prompt(a)}],
                 },
