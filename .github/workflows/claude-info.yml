@@ -12,9 +12,11 @@ permissions:
   id-token: write
   issues: write
 
+# サイトを更新するワークフローは同じグループで直列に実行する
+# （並行すると、古い内容でビルドした側が後からデプロイして上書きすることがある）
 concurrency:
-  group: claude-info-main
-  cancel-in-progress: true
+  group: site-pipeline
+  cancel-in-progress: false
 
 jobs:
   collect-and-deploy:

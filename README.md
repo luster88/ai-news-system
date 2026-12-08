@@ -114,6 +114,15 @@ python -m scripts.build_site
 
 `_site/` に HTML サイトを生成します。日報一覧（月別アーカイブ付き）・記事詳細・タグ・検索・モデルまとめ・Claude 情報ページを含みます。
 
+### 自動テスト
+
+```bash
+pip install -r requirements-dev.txt
+python -m pytest
+```
+
+ネットワークと API キーを使わないテスト（`tests/`）です。push 時に GitHub Actions (`test.yml`) でも実行されます。
+
 ### ソース収集テスト
 
 ```bash
