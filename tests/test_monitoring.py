@@ -47,6 +47,17 @@ def test_zero_summaries_after_fetching_articles_is_reported():
     assert "zero_output" not in _types({_day(0): _entry(body_total=0, selected=0)})
 
 
+def test_zero_streak_ignores_days_before_a_source_was_added():
+    new_source_day = _entry()
+    new_source_day["collection"]["by_source"] = {"A": 5, "New": 0}
+    data = {_day(0): new_source_day, _day(1): _entry(), _day(2): _entry()}
+    assert "zero_streak" not in _types(data)
+
+    for offset in (1, 2):
+        data[_day(offset)]["collection"]["by_source"] = {"A": 5, "New": 0}
+    assert "zero_streak" in _types(data)
+
+
 def test_model_status_table_is_parsed():
     rows = parse_model_status(STATUS_PAGE)
     assert [r["state"] for r in rows] == ["Active", "Deprecated", "Retired"]

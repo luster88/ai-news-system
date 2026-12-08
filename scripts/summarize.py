@@ -15,6 +15,8 @@ MAX_ARTICLES_TO_SUMMARIZE = cfg("max_articles_to_summarize", 25)
 MAX_PER_SOURCE = cfg("max_per_source", 3)
 USE_BATCH_API = cfg("use_batch_api", True)
 BATCH_POLL_TIMEOUT = cfg("batch_poll_timeout", 1200)
+# 思考分のトークンも max_tokens に含まれるため、JSON が途中で切れない余裕を持たせる
+SUMMARY_MAX_TOKENS = 2000
 
 SYSTEM_PROMPT = "あなたはAIニュース要約の専門家です。指示に従い、必ず有効なJSONのみを返してください。JSONの前後に説明文やMarkdownコードブロックを付けないでください。"
 
@@ -226,7 +228,7 @@ def _summarize_one_article(client: Anthropic, article: dict, model: str = "") ->
 
     msg = client.messages.create(
         model=model or MODEL,
-        max_tokens=600,
+        max_tokens=SUMMARY_MAX_TOKENS,
         system=SYSTEM_PROMPT,
         messages=[{"role": "user", "content": prompt}],
     )
@@ -247,7 +249,7 @@ def _summarize_articles_batch(client: Anthropic, articles: list, model: str) -> 
             "custom_id": f"article-{i}",
             "params": {
                 "model": model,
-                "max_tokens": 600,
+                "max_tokens": SUMMARY_MAX_TOKENS,
                 "system": SYSTEM_PROMPT,
                 "messages": [{"role": "user", "content": prompt}],
             },

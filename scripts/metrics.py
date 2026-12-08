@@ -227,7 +227,8 @@ def check_health(data: dict | None = None) -> list[dict]:
             streak = 0
             for k in recent_keys:
                 by_source = data[k].get("collection", {}).get("by_source", {})
-                if by_source.get(source, 0) == 0:
+                # その日の記録に無いソース（追加したばかり）は 0 件として数えない
+                if by_source.get(source) == 0:
                     streak += 1
                 else:
                     break
