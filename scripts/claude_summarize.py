@@ -14,7 +14,7 @@ from dotenv import load_dotenv
 
 from scripts.config import get as cfg, CLAUDE_MODEL as MODEL
 from scripts.claude_render import list_major_topics
-from scripts.utils import extract_text_from_message, clean_json_text, run_message_batch
+from scripts.utils import extract_text_from_message, clean_json_text, run_message_batch, rank_articles
 
 load_dotenv()
 
@@ -74,6 +74,15 @@ importance_score の基準:
 
 tags は以下から最大3つ選択:
 """ + ", ".join(CLAUDE_TAG_CANDIDATES)
+
+
+# 要約前の一括採点（rank_articles）に渡す基準。SYSTEM_PROMPT の importance_score と同じ物差しにする
+TRIAGE_CRITERIA = """採点基準（Claude / Anthropic を使う開発者にとっての重要度）:
+- 9〜10: Claude 公式の重大発表（新モデル・大幅な料金変更・新機能リリース）
+- 7〜8: 公式の機能追加・API変更・重要なアップデート、利用に影響する障害や仕様変更
+- 5〜6: 有用な使い方Tips・ツール連携情報・ガイド
+- 3〜4: コミュニティの議論・マイナーな Tips
+- 1〜2: 既知情報の繰り返し・Claude との関連が薄い記事・宣伝"""
 
 
 def _safe_parse_claude_json(text: str) -> dict:
@@ -212,6 +221,9 @@ def summarize_claude_articles(articles: list[dict]) -> list[dict]:
         raise RuntimeError("ANTHROPIC_API_KEY is not set")
 
     client = Anthropic(api_key=api_key, timeout=120.0)
+
+    # 内容で選ぶため、先に全記事を採点して高得点順に並べる（ソース上限は選択側で維持）
+    articles = rank_articles(client, articles, MODEL, TRIAGE_CRITERIA)
 
     # ソース偏り防止付きの記事選択
     target_articles = _select_articles(articles)

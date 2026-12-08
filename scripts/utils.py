@@ -2,6 +2,7 @@
 utils.py — 複数モジュールで共有するユーティリティ関数
 """
 
+import json
 import time
 
 
@@ -24,6 +25,54 @@ def clean_json_text(text: str) -> str:
     if text.endswith("```"):
         text = text[:-3].strip()
     return text
+
+
+def rank_articles(client, articles: list[dict], model: str, criteria: str) -> list[dict]:
+    """
+    要約対象を選ぶ前に、全記事をタイトルと概要だけで一括採点し、高得点順に並べ替えて返す。
+
+    要約できる件数には上限があるため、フィードの並び順ではなく内容で選べるようにする。
+    採点に失敗した場合は元の並びのまま返す（呼び出し側は従来どおりの選び方になる）。
+    """
+    if len(articles) < 2:
+        return articles
+
+    lines = []
+    for i, a in enumerate(articles, start=1):
+        snippet = " ".join((a.get("summary") or a.get("body") or "").split())[:160]
+        lines.append(f"{i}. [{a.get('source', '')}] {a.get('title', '')} — {snippet}")
+
+    prompt = (
+        "以下は今日収集した記事の一覧です。各記事を 1〜10 の整数で採点してください。\n\n"
+        f"{criteria}\n\n"
+        "同じ出来事を扱う記事が複数ある場合は、最も一次情報に近い1件を高くし、残りは下げてください。\n"
+        "必ず JSON オブジェクトのみを返してください。キーは記事番号、値は点数です（例: {\"1\": 7, \"2\": 3}）。\n\n"
+        "記事一覧:\n" + "\n".join(lines)
+    )
+
+    try:
+        msg = client.messages.create(
+            model=model,
+            # 思考分のトークンも max_tokens に含まれるため、出力量に対して余裕を持たせる
+            max_tokens=len(articles) * 12 + 6000,
+            messages=[{"role": "user", "content": prompt}],
+        )
+        raw = json.loads(clean_json_text(extract_text_from_message(msg)))
+        scores = {int(k): int(v) for k, v in raw.items()}
+    except Exception as e:
+        print(f"[warn] triage failed, falling back to feed order: {e}")
+        return articles
+
+    if len(scores) < len(articles) * 0.8:
+        print(f"[warn] triage returned {len(scores)}/{len(articles)} scores, falling back to feed order")
+        return articles
+
+    for i, a in enumerate(articles, start=1):
+        a["triage_score"] = max(1, min(10, scores.get(i, 1)))
+
+    print(f"[info] triage scored {len(articles)} articles")
+    # sorted は安定ソートなので、同点の記事は元の並び順を保つ
+    return sorted(articles, key=lambda a: a["triage_score"], reverse=True)
 
 
 def run_message_batch(

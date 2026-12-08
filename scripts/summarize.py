@@ -7,7 +7,7 @@ from anthropic import Anthropic
 from dotenv import load_dotenv
 
 from scripts.config import get as cfg, MODEL
-from scripts.utils import extract_text_from_message, clean_json_text, run_message_batch
+from scripts.utils import extract_text_from_message, clean_json_text, run_message_batch, rank_articles
 
 load_dotenv()
 
@@ -55,6 +55,16 @@ def _safe_parse_summary_json(text: str) -> dict:
             "tags": [],
             "topic_id": "",
         }
+
+
+# 要約前の一括採点（rank_articles）に渡す基準。要約プロンプトの importance_score と同じ物差しにする
+TRIAGE_CRITERIA = """採点基準:
+- 9〜10: 業界全体に影響する重大発表（主要モデルの新規リリース、大型買収、重要な規制変更）
+- 7〜8: 特定分野で注目度が高いニュース（新機能発表、重要な研究成果、大手企業の戦略変更）
+- 5〜6: 業界関係者にとって有用な情報（ツール更新、事例紹介、中規模な提携）
+- 3〜4: 限定的な関心にとどまるニュース（マイナーアップデート、地域限定の話題）
+- 1〜2: AI との関連が薄い、情報価値が低い、または宣伝・まとめ記事
+- 研究論文（arXiv等）は、広く注目される実績や重大な結果がない限り5〜6とする"""
 
 
 def _is_low_value_article(article: dict) -> bool:
@@ -338,6 +348,8 @@ def summarize_articles(articles: list, model_override: str | None = None):
 
     client = Anthropic(api_key=api_key, timeout=120.0)
 
+    # 内容で選ぶため、先に全記事を採点して高得点順に並べる（地域バランスとソース上限は選択側で維持）
+    articles = rank_articles(client, articles, use_model, TRIAGE_CRITERIA)
     selected_articles = _select_articles_for_summary(articles)
 
     print(f"[info] selected {len(selected_articles)} articles for summarization")
