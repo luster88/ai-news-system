@@ -11,7 +11,7 @@ from scripts.utils import extract_text_from_message, clean_json_text, run_messag
 
 load_dotenv()
 
-MODEL = cfg("model", "claude-sonnet-4-5")
+MODEL = cfg("model", "claude-sonnet-5-5")
 MAX_ARTICLES_TO_SUMMARIZE = cfg("max_articles_to_summarize", 25)
 MAX_PER_SOURCE = cfg("max_per_source", 3)
 USE_BATCH_API = cfg("use_batch_api", True)
@@ -218,7 +218,6 @@ def _summarize_one_article(client: Anthropic, article: dict, model: str = "") ->
     msg = client.messages.create(
         model=model or MODEL,
         max_tokens=600,
-        temperature=0.2,
         system=SYSTEM_PROMPT,
         messages=[{"role": "user", "content": prompt}],
     )
@@ -240,7 +239,6 @@ def _summarize_articles_batch(client: Anthropic, articles: list, model: str) -> 
             "params": {
                 "model": model,
                 "max_tokens": 600,
-                "temperature": 0.2,
                 "system": SYSTEM_PROMPT,
                 "messages": [{"role": "user", "content": prompt}],
             },
@@ -304,7 +302,6 @@ Markdownの冒頭に置く「今日の総括」を日本語で3〜5行の箇条�
     msg = client.messages.create(
         model=model or MODEL,
         max_tokens=500,
-        temperature=0.2,
         system="あなたはAIニュース要約の専門家です。指示されたフォーマットに正確に従って回答してください。",
         messages=[{"role": "user", "content": prompt}],
     )

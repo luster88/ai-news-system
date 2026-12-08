@@ -26,7 +26,7 @@ from scripts.utils import extract_text_from_message, clean_json_text
 
 load_dotenv()
 
-MODEL = cfg("model", "claude-sonnet-4-5")
+MODEL = cfg("model", "claude-sonnet-5-5")
 
 
 def _safe_parse_json(text: str) -> dict | list:
@@ -147,7 +147,6 @@ def structure_model_info(
     msg = client.messages.create(
         model=MODEL,
         max_tokens=8000,
-        temperature=0.2,
         messages=[{"role": "user", "content": prompt}],
     )
 

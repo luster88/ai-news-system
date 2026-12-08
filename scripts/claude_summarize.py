@@ -17,7 +17,7 @@ from scripts.utils import extract_text_from_message, clean_json_text, run_messag
 
 load_dotenv()
 
-MODEL = cfg("claude_model", cfg("model", "claude-sonnet-4-5"))
+MODEL = cfg("claude_model", cfg("model", "claude-sonnet-5-5"))
 MAX_ARTICLES = cfg("claude_max_articles", 20)
 MAX_PER_SOURCE = cfg("claude_max_per_source", 4)
 MIN_IMPORTANCE = cfg("claude_min_importance", 4)

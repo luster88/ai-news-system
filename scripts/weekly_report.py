@@ -28,7 +28,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 NEWS_DIR = BASE_DIR / "news"
 WEEKLY_DIR = NEWS_DIR / "weekly"
 
-MODEL = cfg("model", "claude-sonnet-4-5")
+MODEL = cfg("model", "claude-sonnet-5-5")
 WEEKLY_LOOKBACK_DAYS = cfg("weekly_lookback_days", 7)
 
 SYSTEM_PROMPT = (
@@ -145,7 +145,6 @@ def generate_weekly_report() -> str:
     msg = client.messages.create(
         model=MODEL,
         max_tokens=3000,
-        temperature=0.3,
         system=SYSTEM_PROMPT,
         messages=[{"role": "user", "content": _build_prompt(daily_data, week_start, week_end)}],
     )

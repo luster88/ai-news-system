@@ -6,7 +6,7 @@ test_pipeline.py — テスト用パイプライン
 
 実行:
   python -m scripts.test_pipeline
-  python -m scripts.test_pipeline --model claude-opus-4-6
+  python -m scripts.test_pipeline --model claude-opus-5-5
 """
 
 import os
@@ -23,9 +23,9 @@ from scripts.config import get as cfg
 
 
 MODEL_SHORT_NAMES = {
-    "claude-sonnet-4-5": "sonnet",
-    "claude-opus-4-6": "opus",
-    "claude-haiku-4-5": "haiku",
+    "claude-sonnet-5-5": "sonnet",
+    "claude-opus-5-5": "opus",
+    "claude-haiku-5-5": "haiku",
 }
 
 
@@ -38,7 +38,7 @@ def main():
         raise RuntimeError("ANTHROPIC_API_KEY is not set")
 
     # --model 引数の解析
-    model = cfg("model", "claude-sonnet-4-5")
+    model = cfg("model", "claude-sonnet-5-5")
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     for i, a in enumerate(sys.argv[1:], 1):
         if a == "--model" and i < len(sys.argv) - 1:

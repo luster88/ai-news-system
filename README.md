@@ -11,7 +11,7 @@
 - **ニュース収集** — 38 ソース / 5 リージョンから RSS + サイトスクレイピングで自動収集（Hacker News・GitHub Releases 含む）
 - **重複排除** — 既出 URL の自動スキップ + ソースペナルティ（同じ記事が繰り返されるソースを一時停止）
 - **本文取得** — 記事 URL から本文を抽出し、キャッシュ。取得失敗時は RSS summary をフォールバック
-- **AI 要約** — Claude API（claude-sonnet-4-5）で日本語要約・重要度スコア（1-10）・タグを付与
+- **AI 要約** — Claude API（claude-sonnet-5-5）で日本語要約・重要度スコア（1-10）・タグを付与
 - **日報生成** — 「今日の総括」「注目3件」「リージョン別記事」を含む Markdown 日報を自動出力
 - **キーワードウォッチ** — `config.yaml` の `watch_keywords` にマッチした記事を日報冒頭でハイライト
 - **週報生成** — 毎週月曜に1週間分の日報から「今週のハイライト・トレンド分析・来週の注目点」を自動生成
@@ -163,7 +163,7 @@ Claude / Claude Code / Console 関連の最新情報を自動収集し、`claude
 
 ```bash
 python -m scripts.test_pipeline                          # sonnet（デフォルト）
-python -m scripts.test_pipeline --model claude-opus-4-6  # opus で比較
+python -m scripts.test_pipeline --model claude-opus-5-5  # opus で比較
 ```
 
 ペナルティなしで全件収集し、`test-{model}-{date}-{HHMM}.md` として出力します。seen_urls は更新されません。

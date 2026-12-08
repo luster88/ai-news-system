@@ -2,7 +2,7 @@
 # このファイルがなくても各モジュールのデフォルト値で動作します
 
 # --- 要約 (summarize.py) ---
-model: "claude-sonnet-4-5"              # 要約に使用する Claude モデル
+model: "claude-sonnet-5-5"              # 要約に使用する Claude モデル
 max_articles_to_summarize: 25           # 1回の実行で要約する最大記事数
 max_per_source: 3                       # 1ソースあたりの最大採用数（偏り防止）
 
