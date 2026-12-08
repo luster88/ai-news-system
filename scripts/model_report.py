@@ -21,12 +21,11 @@ from scripts.collect_models import (
     scrape_leaderboard,
 )
 from scripts.render_model_report import render_model_report
-from scripts.config import get as cfg
+from scripts.config import MODEL
 from scripts.utils import extract_text_from_message, clean_json_text
 
 load_dotenv()
 
-MODEL = cfg("model", "claude-sonnet-5-5")
 
 
 def _safe_parse_json(text: str) -> dict | list:

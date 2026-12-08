@@ -19,18 +19,13 @@ from scripts.fetch_body import fetch_article_bodies
 from scripts.summarize import summarize_articles
 from scripts.cluster_topics import cluster_articles
 from scripts.render_markdown import render_daily_markdown
-from scripts.config import get as cfg
-
-
-MODEL_SHORT_NAMES = {
-    "claude-sonnet-5-5": "sonnet",
-    "claude-opus-5-5": "opus",
-    "claude-haiku-5-5": "haiku",
-}
+from scripts.config import MODEL
 
 
 def _short_model_name(model: str) -> str:
-    return MODEL_SHORT_NAMES.get(model, model.split("-")[-1])
+    """claude-sonnet-5-5 → sonnet（ファイル名用）。"""
+    parts = model.split("-")
+    return parts[1] if len(parts) > 1 else model
 
 
 def main():
@@ -38,7 +33,7 @@ def main():
         raise RuntimeError("ANTHROPIC_API_KEY is not set")
 
     # --model 引数の解析
-    model = cfg("model", "claude-sonnet-5-5")
+    model = MODEL
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     for i, a in enumerate(sys.argv[1:], 1):
         if a == "--model" and i < len(sys.argv) - 1:

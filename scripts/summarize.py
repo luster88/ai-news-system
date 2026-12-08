@@ -6,12 +6,11 @@ from collections import Counter
 from anthropic import Anthropic
 from dotenv import load_dotenv
 
-from scripts.config import get as cfg
+from scripts.config import get as cfg, MODEL
 from scripts.utils import extract_text_from_message, clean_json_text, run_message_batch
 
 load_dotenv()
 
-MODEL = cfg("model", "claude-sonnet-5-5")
 MAX_ARTICLES_TO_SUMMARIZE = cfg("max_articles_to_summarize", 25)
 MAX_PER_SOURCE = cfg("max_per_source", 3)
 USE_BATCH_API = cfg("use_batch_api", True)

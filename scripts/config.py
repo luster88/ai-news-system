@@ -33,3 +33,9 @@ _config = _load()
 def get(key: str, default=None):
     """設定値を取得する。キーがなければ default を返す。"""
     return _config.get(key, default)
+
+
+# 使用する Claude モデル。既定値はここだけに書く（各モジュールはこの定数を import する）
+MODEL = get("model", "claude-sonnet-5-5")
+# Claude エコシステム情報パイプライン用。config.yaml の claude_model で個別に上書きできる
+CLAUDE_MODEL = get("claude_model", MODEL)

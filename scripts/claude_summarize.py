@@ -12,12 +12,11 @@ from collections import Counter
 from anthropic import Anthropic
 from dotenv import load_dotenv
 
-from scripts.config import get as cfg
+from scripts.config import get as cfg, CLAUDE_MODEL as MODEL
 from scripts.utils import extract_text_from_message, clean_json_text, run_message_batch
 
 load_dotenv()
 
-MODEL = cfg("claude_model", cfg("model", "claude-sonnet-5-5"))
 MAX_ARTICLES = cfg("claude_max_articles", 20)
 MAX_PER_SOURCE = cfg("claude_max_per_source", 4)
 MIN_IMPORTANCE = cfg("claude_min_importance", 4)
@@ -235,6 +234,14 @@ def summarize_claude_articles(articles: list[dict]) -> list[dict]:
         results.append(_apply_claude_summary(article, parsed))
 
     print(f"[info] claude_summarize: {len(results)} articles processed")
+
+    # 全件が API エラーなら異常終了する（モデル廃止・キー失効などを「0件の正常終了」にしない。
+    # ここで止めれば seen_urls も更新されず、復旧後に同じ記事を再処理できる）
+    api_failures = sum(1 for a in results if a["summary_ja"].startswith("[要約失敗]"))
+    if results and api_failures == len(results):
+        raise RuntimeError(
+            f"claude_summarize: all {api_failures} API calls failed (model={MODEL})"
+        )
 
     # importance_score でフィルタ
     filtered = [a for a in results if a["importance_score"] >= MIN_IMPORTANCE]

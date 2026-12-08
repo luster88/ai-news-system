@@ -19,7 +19,7 @@ from pathlib import Path
 from anthropic import Anthropic
 from dotenv import load_dotenv
 
-from scripts.config import get as cfg
+from scripts.config import get as cfg, MODEL
 from scripts.utils import extract_text_from_message
 
 load_dotenv()
@@ -28,7 +28,6 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 NEWS_DIR = BASE_DIR / "news"
 WEEKLY_DIR = NEWS_DIR / "weekly"
 
-MODEL = cfg("model", "claude-sonnet-5-5")
 WEEKLY_LOOKBACK_DAYS = cfg("weekly_lookback_days", 7)
 
 SYSTEM_PROMPT = (
