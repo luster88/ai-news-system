@@ -670,6 +670,10 @@ def _collect_one_source(region: str, src: dict) -> list:
         )
 
     normalized = normalize_items(region, src["name"], items)
+    # 情報源の種類（official / media / community / research）を記事に持たせる
+    if src.get("kind"):
+        for a in normalized:
+            a["kind"] = src["kind"]
 
     # ソース定義に filter_keywords がある場合はそれでフィルタ
     source_filter_kw = src.get("filter_keywords")

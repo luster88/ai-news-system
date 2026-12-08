@@ -61,12 +61,24 @@ def _match_watch_keywords(articles: list) -> dict[str, list[dict]]:
     return hits
 
 
+# feeds.yaml の kind → 日報に表示するラベル
+SOURCE_KIND_LABELS = {
+    "official": "公式",
+    "media": "報道",
+    "community": "コミュニティ",
+    "research": "研究",
+}
+
+
 def _render_article_lines(a: dict, show_region: bool = False) -> list[str]:
     """1記事分の Markdown 行リストを返す（共通ヘルパー）。"""
     lines = []
     if show_region:
         lines.append(f"- Region: {a.get('region', '').upper()}")
     lines.append(f"- Source: {a['source']}")
+    kind_label = SOURCE_KIND_LABELS.get(a.get("kind", ""))
+    if kind_label:
+        lines.append(f"- Type: {kind_label}")
     lines.append(f"- Link: [{a['link']}]({a['link']})")
     lines.append(f"- Importance: {a.get('importance_score', 1)}")
 
@@ -88,6 +100,15 @@ def _render_article_lines(a: dict, show_region: bool = False) -> list[str]:
     if related:
         lines.append("- Related:")
         for r in related[:3]:
+            lines.append(
+                f"  - {r.get('source', '').strip()}: "
+                f"[{r.get('title', '').strip()}]({r.get('link', '').strip()})"
+            )
+
+    also = a.get("also_reported", [])
+    if also:
+        lines.append(f"- Also reported by: {len({r.get('source', '') for r in also})} sources")
+        for r in also[:5]:
             lines.append(
                 f"  - {r.get('source', '').strip()}: "
                 f"[{r.get('title', '').strip()}]({r.get('link', '').strip()})"

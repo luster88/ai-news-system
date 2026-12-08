@@ -1,103 +1,123 @@
 us:
   - name: OpenAI News
+    kind: official
     type: rss
     url: "https://openai.com/news/rss.xml"
     max_items: 8
 
   - name: Anthropic News
+    kind: official
     type: site
     url: "https://www.anthropic.com/news"
     max_items: 6
 
   - name: Google DeepMind Blog
+    kind: official
     type: rss
     url: "https://deepmind.google/blog/rss.xml"
     max_items: 6
 
   - name: The Verge AI
+    kind: media
     type: rss
     url: "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml"
     max_items: 6
 
   - name: TechCrunch AI
+    kind: media
     type: rss
     url: "https://techcrunch.com/category/artificial-intelligence/feed/"
     max_items: 8
 
   - name: Google AI Blog
+    kind: official
     type: rss
     url: "https://blog.google/technology/ai/rss/"
     max_items: 6
 
   - name: The Decoder
+    kind: media
     type: rss
     url: "https://the-decoder.com/feed/"
     max_items: 6
 
   - name: Product Hunt
+    kind: community
     type: rss
     url: "https://www.producthunt.com/feed"
     max_items: 6
 
   - name: Simon Willison Blog
+    kind: community
     type: rss
     url: "https://simonwillison.net/atom/everything/"
     max_items: 6
 
   - name: MIT Technology Review AI
+    kind: media
     type: rss
     url: "https://www.technologyreview.com/topic/artificial-intelligence/feed"
     max_items: 6
 
   - name: Ars Technica AI
+    kind: media
     type: rss
     url: "https://arstechnica.com/ai/feed/"
     max_items: 6
 
   - name: Mistral AI
+    kind: official
     type: rss
     url: "https://mistral.ai/rss.xml"
     max_items: 4
 
   - name: Lobsters AI
+    kind: community
     type: rss
     url: "https://lobste.rs/t/ai.rss"
     max_items: 6
 
 jp:
   - name: ITmedia AI+
+    kind: media
     type: rss
     url: "https://rss.itmedia.co.jp/rss/2.0/aiplus.xml"
     max_items: 8
 
   - name: Impress Watch
+    kind: media
     type: rss
     url: "https://www.watch.impress.co.jp/data/rss/1.0/ipw/feed.rdf"
     max_items: 6
 
   - name: Ledge.ai
+    kind: media
     type: site
     url: "https://ledge.ai/"
     max_items: 5
 
   - name: AI Heartland
+    kind: media
     type: rss
     url: "https://ai-heartland.com/feed.xml"
     max_items: 6
 
   - name: GIGAZINE
+    kind: media
     type: rss
     url: "https://gigazine.net/news/rss_atom/"
     max_items: 6
     filter_keywords: [ai, llm, gpt, claude, 生成ai, 機械学習, 人工知能, openai, google, chatgpt]
 
   - name: Publickey
+    kind: media
     type: rss
     url: "https://www.publickey1.jp/atom.xml"
     max_items: 5
     filter_keywords: [ai, llm, gpt, claude, 生成ai, 機械学習, copilot, openai, anthropic]
 
   - name: CNET Japan
+    kind: media
     type: rss
     url: "https://feeds.japan.cnet.com/rss/cnet/all.rdf"
     max_items: 6
@@ -105,38 +125,45 @@ jp:
 
 cn:
   - name: ERNIE Blog
+    kind: official
     type: site
     url: "https://ernie.baidu.com/blog/"
     max_items: 6
 
   - name: MiniMax News
+    kind: official
     type: site
     url: "https://www.minimax.io/news"
     max_items: 6
 
   - name: KrASIA
+    kind: media
     type: site
     url: "https://kr-asia.com/"
     max_items: 6
 
   - name: 量子位 (QbitAI)
+    kind: media
     type: rss
     url: "https://www.qbitai.com/feed"
     max_items: 6
 
   - name: IT之家
+    kind: media
     type: rss
     url: "https://www.ithome.com/rss/"
     max_items: 6
     filter_keywords: [ai, llm, gpt, claude, 人工智能, 大模型, openai, 生成式, deepseek, 智能, 芯片]
 
   - name: GeekPark
+    kind: media
     type: rss
     url: "https://www.geekpark.net/rss"
     max_items: 6
     filter_keywords: [ai, llm, gpt, claude, 人工智能, 大模型, openai, 生成式, deepseek, 智能, 芯片]
 
   - name: Pandaily
+    kind: media
     type: rss
     url: "https://pandaily.com/feed"
     max_items: 6
@@ -144,45 +171,53 @@ cn:
 
 techblog:
   - name: Qiita AI
+    kind: community
     type: rss
     url: "https://qiita.com/tags/ai/feed"
     max_items: 5
 
   - name: Zenn AI
+    kind: community
     type: rss
     url: "https://zenn.dev/topics/ai/feed"
     max_items: 8
 
   - name: nyosegawa blog
+    kind: community
     type: rss
     url: "https://nyosegawa.com/feed.xml"
     max_items: 5
     ai_filter: false
 
   - name: Hacker News
+    kind: community
     type: rss
     url: "https://hnrss.org/frontpage?points=80"
     max_items: 6
 
   - name: Ollama Releases
+    kind: official
     type: rss
     url: "https://github.com/ollama/ollama/releases.atom"
     max_items: 3
     ai_filter: false
 
   - name: vLLM Releases
+    kind: official
     type: rss
     url: "https://github.com/vllm-project/vllm/releases.atom"
     max_items: 3
     ai_filter: false
 
   - name: Transformers Releases
+    kind: official
     type: rss
     url: "https://github.com/huggingface/transformers/releases.atom"
     max_items: 3
     ai_filter: false
 
   - name: Latent Space
+    kind: community
     type: rss
     url: "https://www.latent.space/feed"
     max_items: 4
@@ -190,36 +225,43 @@ techblog:
 
 research:
   - name: arXiv cs.AI
+    kind: research
     type: rss
     url: "https://rss.arxiv.org/rss/cs.AI"
     max_items: 5
 
   - name: arXiv cs.LG
+    kind: research
     type: rss
     url: "https://rss.arxiv.org/rss/cs.LG"
     max_items: 5
 
   - name: Hugging Face Blog
+    kind: official
     type: rss
     url: "https://huggingface.co/blog/feed.xml"
     max_items: 6
 
   - name: Google Research Blog
+    kind: official
     type: rss
     url: "https://research.google/blog/rss/"
     max_items: 5
 
   - name: MIT News AI
+    kind: official
     type: rss
     url: "https://news.mit.edu/topic/mitartificial-intelligence2-rss.xml"
     max_items: 5
 
   - name: Microsoft Research Blog
+    kind: official
     type: rss
     url: "https://www.microsoft.com/en-us/research/feed/"
     max_items: 5
 
   - name: Import AI
+    kind: community
     type: rss
     url: "https://importai.substack.com/feed"
     max_items: 2

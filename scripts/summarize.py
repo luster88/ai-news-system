@@ -7,6 +7,7 @@ from anthropic import Anthropic
 from dotenv import load_dotenv
 
 from scripts.config import get as cfg, MODEL
+from scripts.cluster_topics import load_past_articles
 from scripts.utils import extract_text_from_message, clean_json_text, run_message_batch, rank_articles
 
 load_dotenv()
@@ -145,7 +146,23 @@ def _select_articles_for_summary(articles: list) -> list:
     return selected
 
 
-def _build_article_prompt(article: dict) -> tuple[str, bool]:
+RECENT_TOPICS_MAX = 150  # プロンプトに渡す直近トピックの上限
+
+
+def _recent_topics_block() -> str:
+    """直近の日報に出たトピックを「topic_id: 記事タイトル」の一覧にして返す（新しい順）。
+    続報に同じ topic_id を付けさせ、トピック追跡ページで経過を追えるようにする。"""
+    seen: set[str] = set()
+    lines = []
+    for a in load_past_articles():
+        topic_id = a.get("topic_id", "")
+        if topic_id and topic_id not in seen:
+            seen.add(topic_id)
+            lines.append(f"- {topic_id}: {a.get('title', '')}")
+    return "\n".join(lines[:RECENT_TOPICS_MAX])
+
+
+def _build_article_prompt(article: dict, recent_topics: str = "") -> tuple[str, bool]:
     """記事の要約プロンプトを構築し、(prompt, has_body) を返す。"""
     known_summary = article.get("summary", "").strip()
     body = article.get("body", "").strip()
@@ -161,6 +178,14 @@ def _build_article_prompt(article: dict) -> tuple[str, bool]:
     body_section = f"記事本文（抜粋）:\n{body[:2000]}" if body else "記事本文: 取得できませんでした"
 
     tag_list = "、".join(TAG_CANDIDATES)
+
+    recent_topics_section = ""
+    if recent_topics:
+        recent_topics_section = (
+            "この記事が下記の直近トピックの続報・関連報道（同じ出来事のその後、同じ製品・訴訟・人物の続き）にあたる場合は、"
+            "新しい名前を作らず、その topic_id をそのまま使ってください。該当がなければ新しい topic_id を付けます。\n"
+            f"直近のトピック:\n{recent_topics}"
+        )
 
     prompt = f"""
 次の記事情報を日本語で要約してください。
@@ -191,6 +216,7 @@ URL: {article['link']}
 
 topic_id はこの記事の主題を表す英語のkebab-case識別子です（例: "openai-sora-shutdown", "wikipedia-bans-ai-articles", "claude-code-source-leak"）。
 同じニュースの別ソース報道には同じ topic_id を付けてください。固有名詞+動作で簡潔に。
+{recent_topics_section}
 
 importance_score は 1〜10 の整数で、以下の基準に従って返してください:
 - 9〜10: 業界全体に影響する重大発表（主要モデルの新規リリース、大型買収、重要な規制変更）
@@ -223,8 +249,8 @@ def _apply_summary(article: dict, parsed: dict, has_body: bool) -> dict:
     return article
 
 
-def _summarize_one_article(client: Anthropic, article: dict, model: str = "") -> dict:
-    prompt, has_body = _build_article_prompt(article)
+def _summarize_one_article(client: Anthropic, article: dict, model: str = "", recent_topics: str = "") -> dict:
+    prompt, has_body = _build_article_prompt(article, recent_topics)
 
     msg = client.messages.create(
         model=model or MODEL,
@@ -237,12 +263,12 @@ def _summarize_one_article(client: Anthropic, article: dict, model: str = "") ->
     return _apply_summary(article, parsed, has_body)
 
 
-def _summarize_articles_batch(client: Anthropic, articles: list, model: str) -> list | None:
+def _summarize_articles_batch(client: Anthropic, articles: list, model: str, recent_topics: str = "") -> list | None:
     """
     Batches API で全記事をまとめて要約する。
     失敗・タイムアウト時は None を返す（呼び出し側で逐次実行にフォールバック）。
     """
-    prompts = [_build_article_prompt(a) for a in articles]
+    prompts = [_build_article_prompt(a, recent_topics) for a in articles]
 
     batch_requests = [
         {
@@ -270,7 +296,7 @@ def _summarize_articles_batch(client: Anthropic, articles: list, model: str) -> 
         else:
             # バッチで失敗したエントリのみ個別に再実行
             print(f"[warn] batch entry missing, retrying live: {article['title'][:40]}")
-            summarized.append(_summarize_one_article(client, article, model=model))
+            summarized.append(_summarize_one_article(client, article, model=model, recent_topics=recent_topics))
 
     return summarized
 
@@ -351,21 +377,23 @@ def summarize_articles(articles: list, model_override: str | None = None):
     client = Anthropic(api_key=api_key, timeout=120.0)
 
     # 内容で選ぶため、先に全記事を採点して高得点順に並べる（地域バランスとソース上限は選択側で維持）
-    articles = rank_articles(client, articles, use_model, TRIAGE_CRITERIA)
+    articles = rank_articles(client, articles, use_model, TRIAGE_CRITERIA, group_duplicates=True)
     selected_articles = _select_articles_for_summary(articles)
 
     print(f"[info] selected {len(selected_articles)} articles for summarization")
 
+    recent_topics = _recent_topics_block()
+
     # Batches API（50%コスト）で一括要約し、失敗時は従来の逐次実行にフォールバック
     summarized = None
     if USE_BATCH_API and len(selected_articles) >= 2:
-        summarized = _summarize_articles_batch(client, selected_articles, model=use_model)
+        summarized = _summarize_articles_batch(client, selected_articles, model=use_model, recent_topics=recent_topics)
 
     if summarized is None:
         summarized = []
         for idx, article in enumerate(selected_articles, start=1):
             print(f"[info] summarizing {idx}/{len(selected_articles)}: {article['title']}")
-            summarized.append(_summarize_one_article(client, article, model=use_model))
+            summarized.append(_summarize_one_article(client, article, model=use_model, recent_topics=recent_topics))
 
     # importance順に並べ替え
     summarized.sort(key=lambda x: x.get("importance_score", 1), reverse=True)
