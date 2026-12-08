@@ -15,23 +15,18 @@ official:
     max_items: 8
     filter_keywords: [claude, anthropic, model, api, safety, sonnet, opus, haiku]
 
+  # RSS は提供されていない（404）ため一覧ページをスクレイピングする
   - name: Anthropic Engineering
-    type: rss
-    url: "https://www.anthropic.com/engineering/rss.xml"
+    type: site
+    url: "https://www.anthropic.com/engineering"
     max_items: 6
 
   - name: Anthropic Research
-    type: rss
-    url: "https://www.anthropic.com/research/rss.xml"
+    type: site
+    url: "https://www.anthropic.com/research"
     max_items: 6
 
 community:
-  - name: Reddit r/ClaudeAI
-    type: rss
-    url: "https://www.reddit.com/r/ClaudeAI/.rss"
-    max_items: 10
-    filter_keywords: [claude, code, api, update, release, tip, trick, bug, mcp, cursor, prompt]
-
   - name: Qiita claude
     type: rss
     url: "https://qiita.com/tags/claude/feed"

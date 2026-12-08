@@ -104,11 +104,6 @@ cn:
     url: "https://www.minimax.io/news"
     max_items: 6
 
-  - name: 36Kr AI
-    type: site
-    url: "https://36kr.com/information/AI"
-    max_items: 6
-
   - name: KrASIA
     type: site
     url: "https://kr-asia.com/"
@@ -137,14 +132,10 @@ techblog:
     max_items: 8
 
   - name: nyosegawa blog
-    type: site
-    url: "https://nyosegawa.com/blog/"
-    max_items: 5
-
-  - name: Reddit r/LocalLLaMA
     type: rss
-    url: "https://www.reddit.com/r/LocalLLaMA/.rss"
-    max_items: 6
+    url: "https://nyosegawa.com/feed.xml"
+    max_items: 5
+    ai_filter: false
 
   - name: Hacker News
     type: rss

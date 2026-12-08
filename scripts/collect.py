@@ -56,6 +56,7 @@ BAD_TITLE_CONTAINS = [
 ]
 
 BAD_URL_CONTAINS = [
+    "nyosegawa.com/en/",  # 日本語版と同内容の英訳ページ
     "/login",
     "/signin",
     "/signup",
@@ -160,14 +161,6 @@ CATEGORY_PREFIXES = [
 AI_FILTER_REGIONS = {"techblog"}
 
 SOURCE_SELECTORS = {
-    "nyosegawa blog": [
-        "article a",
-        "h2 a",
-        "h3 a",
-        ".entry-title a",
-        ".post-title a",
-        "main a",
-    ],
     "Qwen Research": [
         "a[href*='qwen.ai/blog?id=']",
         "a[href*='/blog?id=']",
@@ -184,10 +177,6 @@ SOURCE_SELECTORS = {
         "main a",
         ".news a",
         ".blog a",
-    ],
-    "36Kr AI": [
-        "a[href*='/p/']",
-        "a[href*='/information/']",
     ],
     "36Kr English": [
         "article a",
@@ -562,51 +551,12 @@ def extract_ernie_blog_items(soup: BeautifulSoup, base_url: str, max_items: int)
 
     return _extract_links(_iter_a_tags(), base_url, max_items, check_domain=False)
 
-_36KR_TITLE_BLACKLIST = {"AI", "推荐", "最新", "财经", "科技", "查看更多"}
-
-
-def extract_36kr_ai_items(soup: BeautifulSoup, base_url: str, max_items: int):
-    # 36Kr AIページは本文エリアに記事リンクが並ぶ
-    selectors = [
-        "a[href*='/p/']",
-        "a[href*='/information/']",
-    ]
-
-    def _iter_a_tags():
-        for selector in selectors:
-            for a in soup.select(selector):
-                href = a.get("href")
-                if not href:
-                    continue
-
-                # ドメイン制限: 36kr.com のみ
-                resolved = _resolve_href(href, base_url)
-                if not resolved or "36kr.com" not in resolved:
-                    continue
-
-                title = clean_title(a.get_text(" ", strip=True))
-                if not title:
-                    continue
-
-                # 明らかなナビやカテゴリを除外
-                if len(title) < 10:
-                    continue
-                if title in _36KR_TITLE_BLACKLIST:
-                    continue
-
-                yield title, href
-
-    return _extract_links(_iter_a_tags(), base_url, max_items, check_domain=False)
-
 def fetch_site_source_specific(source_name: str, url: str, max_items: int = 20):
     html = _request_html(url)
     soup = BeautifulSoup(html, "lxml")
 
     if source_name == "ERNIE Blog":
         return extract_ernie_blog_items(soup, url, max_items)
-
-    if source_name == "36Kr AI":
-        return extract_36kr_ai_items(soup, url, max_items)
 
     selectors = SOURCE_SELECTORS.get(source_name, [])
     if not selectors:
