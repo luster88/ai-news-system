@@ -7,6 +7,7 @@ permissions:
   contents: write
   pages: write
   id-token: write
+  issues: write
 
 concurrency:
   group: model-report
@@ -79,3 +80,20 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+      # ワークフロー失敗時に Issue で通知する（既存の失敗 Issue があればコメント追記）
+      - name: Report workflow failure as issue
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create pipeline-failure --force --description "パイプライン実行の失敗" --color B60205 2>/dev/null || true
+          EXISTING=$(gh issue list --label pipeline-failure --state open --json number --jq '.[0].number // empty')
+          RUN_URL="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          if [ -n "$EXISTING" ]; then
+            gh issue comment "$EXISTING" --body "再失敗: ${{ github.workflow }} — $RUN_URL"
+          else
+            gh issue create --title "パイプライン失敗: ${{ github.workflow }}" \
+              --label pipeline-failure \
+              --body "ワークフローが失敗しました。ログ: $RUN_URL"
+          fi

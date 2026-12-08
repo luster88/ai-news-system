@@ -74,6 +74,15 @@ jobs:
             git push origin HEAD:main
           fi
 
+      # 健全性警告を Issue で管理する（警告あり: 作成/更新、警告なし: 自動クローズ）
+      # パイプラインが途中で失敗した回も必ず実行する
+      - name: Check pipeline health and manage issue
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: bash .github/scripts/health_issue.sh
+
       - name: Build static site
         run: |
           python -m scripts.build_site

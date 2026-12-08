@@ -180,6 +180,7 @@ def _show_latest_detail(data: dict) -> None:
 ZERO_STREAK_THRESHOLD = 3       # N日連続0件で警告
 BODY_RATE_THRESHOLD = 0.50      # 本文取得成功率がこの値未満で警告
 COUNT_DROP_RATIO = 0.30         # 直近平均の30%以下に落ちたら警告
+STALE_DAYS_THRESHOLD = 2        # 最新の実行記録がこの日数より古ければ警告
 
 
 def check_health(data: dict | None = None) -> list[dict]:
@@ -195,6 +196,26 @@ def check_health(data: dict | None = None) -> list[dict]:
 
     warnings = []
     keys = sorted(data.keys(), reverse=True)
+
+    # --- 実行記録の途絶（パイプラインが途中で落ちるとメトリクスが保存されない） ---
+    days_since = (datetime.now(timezone.utc).date() - datetime.strptime(keys[0], "%Y-%m-%d").date()).days
+    if days_since > STALE_DAYS_THRESHOLD:
+        warnings.append({
+            "level": "warn",
+            "type": "stale",
+            "source": "",
+            "message": f"{days_since}日間、実行記録がありません（最終 {keys[0]}）",
+        })
+
+    # --- 要約0件（本文まで取得した記事があるのに1件も出力されていない） ---
+    latest = data[keys[0]]
+    if latest.get("body_fetch", {}).get("total", 0) > 0 and latest.get("summarization", {}).get("selected", 0) == 0:
+        warnings.append({
+            "level": "warn",
+            "type": "zero_output",
+            "source": "",
+            "message": f"{keys[0]}: 記事を収集したのに要約が0件です",
+        })
 
     # --- 0件連続ソースの検知 ---
     if len(keys) >= ZERO_STREAK_THRESHOLD:
@@ -289,6 +310,9 @@ def check_all_pipelines() -> list[str]:
             continue
         for w in check_health(data):
             lines.append(f"[{label}] {w['message']}")
+
+    from scripts.model_status import check_configured_models
+    lines.extend(f"[model] {m}" for m in check_configured_models())
     return lines
 
 
