@@ -54,6 +54,16 @@ us:
     url: "https://arstechnica.com/ai/feed/"
     max_items: 6
 
+  - name: Mistral AI
+    type: rss
+    url: "https://mistral.ai/rss.xml"
+    max_items: 4
+
+  - name: Lobsters AI
+    type: rss
+    url: "https://lobste.rs/t/ai.rss"
+    max_items: 6
+
 jp:
   - name: ITmedia AI+
     type: rss
@@ -120,6 +130,18 @@ cn:
     max_items: 6
     filter_keywords: [ai, llm, gpt, claude, 人工智能, 大模型, openai, 生成式, deepseek, 智能, 芯片]
 
+  - name: GeekPark
+    type: rss
+    url: "https://www.geekpark.net/rss"
+    max_items: 6
+    filter_keywords: [ai, llm, gpt, claude, 人工智能, 大模型, openai, 生成式, deepseek, 智能, 芯片]
+
+  - name: Pandaily
+    type: rss
+    url: "https://pandaily.com/feed"
+    max_items: 6
+    filter_keywords: [ai, llm, gpt, claude, openai, deepseek, qwen, model, chip, agent, robot]
+
 techblog:
   - name: Qiita AI
     type: rss
@@ -160,6 +182,12 @@ techblog:
     max_items: 3
     ai_filter: false
 
+  - name: Latent Space
+    type: rss
+    url: "https://www.latent.space/feed"
+    max_items: 4
+    ai_filter: false
+
 research:
   - name: arXiv cs.AI
     type: rss
@@ -190,3 +218,8 @@ research:
     type: rss
     url: "https://www.microsoft.com/en-us/research/feed/"
     max_items: 5
+
+  - name: Import AI
+    type: rss
+    url: "https://importai.substack.com/feed"
+    max_items: 2

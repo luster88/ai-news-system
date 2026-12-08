@@ -26,6 +26,26 @@ official:
     url: "https://www.anthropic.com/research"
     max_items: 6
 
+  - name: Claude Code Releases
+    type: rss
+    url: "https://github.com/anthropics/claude-code/releases.atom"
+    max_items: 3
+
+  - name: Anthropic SDK Python Releases
+    type: rss
+    url: "https://github.com/anthropics/anthropic-sdk-python/releases.atom"
+    max_items: 3
+
+  - name: Claude Agent SDK TS Releases
+    type: rss
+    url: "https://github.com/anthropics/claude-agent-sdk-typescript/releases.atom"
+    max_items: 3
+
+  - name: Claude Status
+    type: rss
+    url: "https://status.claude.com/history.atom"
+    max_items: 3
+
 community:
   - name: Qiita claude
     type: rss
@@ -47,6 +67,36 @@ community:
     url: "https://ai-heartland.com/feed.xml"
     max_items: 6
     filter_keywords: [claude, anthropic, mcp, claude-code]
+
+  - name: Zenn mcp
+    type: rss
+    url: "https://zenn.dev/topics/mcp/feed"
+    max_items: 6
+
+  - name: Zenn claudecode
+    type: rss
+    url: "https://zenn.dev/topics/claudecode/feed"
+    max_items: 6
+
+  - name: DevelopersIO claude-code
+    type: rss
+    url: "https://dev.classmethod.jp/tags/claude-code/feed/"
+    max_items: 6
+
+  - name: Hatena Bookmark Claude
+    type: rss
+    url: "https://b.hatena.ne.jp/q/Claude?mode=rss&sort=recent&users=30"
+    max_items: 6
+
+  - name: Hacker News Claude
+    type: rss
+    url: "https://hnrss.org/newest?q=Claude+OR+Anthropic&points=50"
+    max_items: 6
+
+  - name: Hacker News MCP
+    type: rss
+    url: "https://hnrss.org/newest?q=MCP&points=30"
+    max_items: 5
 
 tools:
   - name: The Decoder Claude
