@@ -1,28 +1,5 @@
 {
   "urls": {
-    "https://www.reddit.com/r/ClaudeAI/comments/1wanm8p/fable_51_vs_gpt6_astra_for_2d_sprites": "2026-09-08",
-    "https://www.reddit.com/r/ClaudeAI/comments/1wawozx/great_idea_claude": "2026-09-08",
-    "https://www.reddit.com/r/ClaudeAI/comments/1wazam9/i_built_an_app_where_each_of_my_claude_code": "2026-09-08",
-    "https://www.reddit.com/r/ClaudeAI/comments/1waoo5h/i_ported_toyotas_lean_quality_system_to_claude": "2026-09-08",
-    "https://www.reddit.com/r/ClaudeAI/comments/1waax5s/7_days_of_making_a_cozy_game_with_no_dev": "2026-09-08",
-    "https://www.reddit.com/r/ClaudeAI/comments/1wafqz0/why_using_astra_inside_claude_code_is_the_new": "2026-09-08",
-    "https://www.reddit.com/r/ClaudeAI/comments/1wagymg/is_your_name_claude_or_do_you_know_someone_named": "2026-09-08",
-    "https://www.reddit.com/r/ClaudeAI/comments/1wad61e/claude_style_patch_a_dropin_claudemd_section_to": "2026-09-08",
-    "https://www.reddit.com/r/ClaudeAI/comments/1wax8i2/is_this_dumb_i_talk_to_claude_chat_to_give_me": "2026-09-08",
-    "https://qiita.com/moha0918_/items/51a3235755ea1214e305": "2026-09-08",
-    "https://qiita.com/homhom44/items/d3f152d516e7448e2433": "2026-09-08",
-    "https://qiita.com/yureki_lab/items/71290ff34d4160124d96": "2026-09-08",
-    "https://zenn.dev/lumen/articles/five-minute-vuln-triage": "2026-09-08",
-    "https://zenn.dev/pepabo/articles/claude-ollama-hybrid-review-usage": "2026-09-08",
-    "https://zenn.dev/pakku8914/books/claude_api_genai_app_development": "2026-09-08",
-    "https://zenn.dev/giver/articles/733a8f5ee5c457": "2026-09-08",
-    "https://zenn.dev/aozora_ai_dev/articles/f2bad6d461e4a4": "2026-09-08",
-    "https://zenn.dev/cvl/articles/bf429e22a9be53": "2026-09-08",
-    "https://qiita.com/akihidem/items/8fba54e72f69fd1828a9": "2026-09-08",
-    "https://qiita.com/sion_neko/items/19dd86d357f3b545982d": "2026-09-08",
-    "https://ai-heartland.com/tool/dembrandt": "2026-09-08",
-    "https://ai-heartland.com/tool/teamai-cli": "2026-09-08",
-    "https://the-decoder.com/openai-researcher-allegedly-pressured-mathematician-to-drop-anthropic-co-author-from-math-breakthrough-paper": "2026-09-08",
     "https://www.reddit.com/r/ClaudeAI/comments/1wbmcgw/cut_your_claude_code_cost_by_90_using_the_spotify": "2026-09-09",
     "https://www.reddit.com/r/ClaudeAI/comments/1wbux15/chatgpt_20_plan_vs_claude_20_plan": "2026-09-09",
     "https://www.reddit.com/r/ClaudeAI/comments/1wb7190/i_made_a_virtual_lounge_for_vibecoders_to_hang": "2026-09-09",
@@ -2025,10 +2002,24 @@
     "https://ai-heartland.com/agent/antigravity-swarm-skill": "2026-12-07",
     "https://ai-heartland.com/agent/claude-code-review-loop": "2026-12-07",
     "https://ai-heartland.com/agent/extract-taste": "2026-12-07",
-    "https://ai-heartland.com/tool/mermaid-er-diagram": "2026-12-07"
+    "https://ai-heartland.com/tool/mermaid-er-diagram": "2026-12-07",
+    "https://qiita.com/sakutto-panda/items/9b38d805a8b6ca1804e9": "2026-12-08",
+    "https://qiita.com/sorabcjanne1/items/e7ffab5569f9045bdf38": "2026-12-08",
+    "https://qiita.com/fww1989/items/e6a863bfc2875d3aaecc": "2026-12-08",
+    "https://zenn.dev/nami_unveil/books/ohayo-ai-office": "2026-12-08",
+    "https://zenn.dev/port_inc/articles/b3d69c119a9b11": "2026-12-08",
+    "https://zenn.dev/menmen_ailab/articles/3c92bea09382f1": "2026-12-08",
+    "https://zenn.dev/sn1893_1/articles/df620806e8ef04": "2026-12-08",
+    "https://zenn.dev/genda_jp/articles/c33d7fb9336f8b": "2026-12-08",
+    "https://zenn.dev/mediba/articles/f9fff4dc052717": "2026-12-08",
+    "https://qiita.com/akariinc_talent_success/items/606fed1b302ca83387fc": "2026-12-08",
+    "https://qiita.com/alvinxiao2/items/ba6ee2f21c387e28c62c": "2026-12-08",
+    "https://the-decoder.com/anthropic-ceo-amodei-says-an-investor-used-mafia-style-threats-to-fight-state-safety-rules": "2026-12-08",
+    "https://the-decoder.com/us-intelligence-wants-new-limits-on-ai-research-that-could-one-day-help-crack-the-internets-encryption": "2026-12-08",
+    "https://the-decoder.com/less-news-coverage-pushed-claude-users-to-seek-more-voting-guidance": "2026-12-08"
   },
   "source_penalties": {
-    "Anthropic News": "2026-12-08",
-    "The Decoder Claude": "2026-12-08"
+    "Anthropic News": "2026-12-09",
+    "AI Heartland": "2026-12-09"
   }
 }
