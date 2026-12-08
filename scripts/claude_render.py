@@ -38,21 +38,28 @@ def _find_existing_file(category: str, subcategory: str) -> Path | None:
     if not cat_dir.exists():
         return None
 
-    slug = _slugify(subcategory)
+    # 完全一致のみ（部分一致だと claude-code が無関係な claude-code-* に混ざる）
+    candidate = cat_dir / f"{_slugify(subcategory)}.md"
+    return candidate if candidate.exists() else None
 
-    # まず完全一致
-    candidate = cat_dir / f"{slug}.md"
-    if candidate.exists():
-        return candidate
 
-    # slug を含むファイルを探す（例: claude-code → claude-code-updates.md）
-    for md_file in cat_dir.glob("*.md"):
-        if md_file.name.startswith("_"):
-            continue
-        if slug in md_file.stem:
-            return md_file
-
-    return None
+def list_major_topics(min_articles: int = 3) -> dict[str, list[str]]:
+    """記事数が min_articles 以上の既存トピック（ファイル名）をカテゴリ別に返す。
+    要約時に既存トピックを再利用させ、1記事だけのファイルが増え続けるのを抑える。"""
+    topics: dict[str, list[str]] = {}
+    if not CLAUDE_DIR.exists():
+        return topics
+    for cat_dir in sorted(p for p in CLAUDE_DIR.iterdir() if p.is_dir()):
+        counted = []
+        for md_file in cat_dir.glob("*.md"):
+            if md_file.name.startswith("_"):
+                continue
+            count = len(re.findall(r"^### ", md_file.read_text(encoding="utf-8"), flags=re.MULTILINE))
+            if count >= min_articles:
+                counted.append((count, md_file.stem))
+        if counted:
+            topics[cat_dir.name] = [stem for _, stem in sorted(counted, reverse=True)]
+    return topics
 
 
 def _parse_frontmatter(text: str) -> tuple[dict, str]:

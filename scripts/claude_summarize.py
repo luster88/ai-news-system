@@ -13,6 +13,7 @@ from anthropic import Anthropic
 from dotenv import load_dotenv
 
 from scripts.config import get as cfg, CLAUDE_MODEL as MODEL
+from scripts.claude_render import list_major_topics
 from scripts.utils import extract_text_from_message, clean_json_text, run_message_batch
 
 load_dotenv()
@@ -157,14 +158,28 @@ _FALLBACK_PARSED = {
 }
 
 
-def _summarize_one_live(client: Anthropic, article: dict) -> dict:
+def _build_system_prompt() -> str:
+    """SYSTEM_PROMPT に既存トピック一覧を付けて返す。"""
+    topics = list_major_topics()
+    if not topics:
+        return SYSTEM_PROMPT
+    lines = [f"- {cat}: {', '.join(slugs)}" for cat, slugs in topics.items()]
+    return (
+        SYSTEM_PROMPT
+        + "\n\nsubcategory は、選んだ category の下記の既存トピックに内容が合うものがあれば、"
+        + "必ずその名前をそのまま使ってください。どれにも合わない場合だけ新しい名前を付けてください。\n"
+        + "既存トピック:\n" + "\n".join(lines)
+    )
+
+
+def _summarize_one_live(client: Anthropic, article: dict, system_prompt: str) -> dict:
     """1記事を通常のAPI呼び出しで要約する。失敗時はフォールバック値を返す。"""
     try:
         msg = client.messages.create(
             model=MODEL,
             max_tokens=1000,
             timeout=120,
-            system=SYSTEM_PROMPT,
+            system=system_prompt,
             messages=[{"role": "user", "content": _build_claude_prompt(article)}],
         )
         return _safe_parse_claude_json(extract_text_from_message(msg))
@@ -202,6 +217,8 @@ def summarize_claude_articles(articles: list[dict]) -> list[dict]:
     target_articles = _select_articles(articles)
     print(f"[info] claude_summarize: {len(target_articles)}/{len(articles)} articles selected (model={MODEL})")
 
+    system_prompt = _build_system_prompt()
+
     # Batches API（50%コスト）で一括要約し、失敗時は従来の逐次実行にフォールバック
     batch_results = None
     if USE_BATCH_API and len(target_articles) >= 2:
@@ -211,7 +228,7 @@ def summarize_claude_articles(articles: list[dict]) -> list[dict]:
                 "params": {
                     "model": MODEL,
                     "max_tokens": 1000,
-                    "system": SYSTEM_PROMPT,
+                    "system": system_prompt,
                     "messages": [{"role": "user", "content": _build_claude_prompt(a)}],
                 },
             }
@@ -227,9 +244,9 @@ def summarize_claude_articles(articles: list[dict]) -> list[dict]:
                 parsed = _safe_parse_claude_json(extract_text_from_message(msg))
             else:
                 # バッチで失敗したエントリのみ個別に再実行
-                parsed = _summarize_one_live(client, article)
+                parsed = _summarize_one_live(client, article, system_prompt)
         else:
-            parsed = _summarize_one_live(client, article)
+            parsed = _summarize_one_live(client, article, system_prompt)
 
         results.append(_apply_claude_summary(article, parsed))
 

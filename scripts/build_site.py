@@ -1664,6 +1664,58 @@ def _rewrite_claude_md_links(html_text: str) -> str:
     return html_text
 
 
+def _read_claude_daily_entries(articles: list[tuple[str, str, Path]]) -> dict[str, list[dict]]:
+    """トピック別ファイルの日付セクション（## YYYY-MM-DD）を読み、{日付: [記事]} に組み直す。
+
+    記事はトピック別ファイルに追記されていくため、ファイル単位では
+    「その日に増えた記事」が分からない。日次ページ用に記事単位へ分解する。
+    """
+    by_date: dict[str, list[dict]] = {}
+    for cat, slug, md_file in articles:
+        _, body = strip_front_matter(md_file.read_text(encoding="utf-8"))
+        parts = re.split(r"^## (\d{4}-\d{2}-\d{2})[ \t]*$", body, flags=re.MULTILINE)
+        for i in range(1, len(parts), 2):
+            # 次の日付以外の見出し（関連リンク・更新履歴など）より後ろは記事ではない
+            section = re.split(r"^## ", parts[i + 1], maxsplit=1, flags=re.MULTILINE)[0]
+            for block in re.split(r"^### ", section, flags=re.MULTILINE)[1:]:
+                lines = block.splitlines()
+                rest = "\n".join(lines[1:])
+                src = re.search(r"\*\*ソース\*\*: \[([^\]]*)\]\(([^)\s]*)\)", rest)
+                score = re.search(r"\*\*重要度\*\*: (\d+)", rest)
+                summary = " ".join(
+                    l.strip() for l in lines[1:]
+                    if l.strip() and not l.strip().startswith(("- **", "---"))
+                )
+                by_date.setdefault(parts[i], []).append({
+                    "title": lines[0].strip(),
+                    "summary": summary,
+                    "source": src.group(1) if src else "",
+                    "link": src.group(2) if src else "",
+                    "score": int(score.group(1)) if score else 0,
+                    "category": cat,
+                    "slug": slug,
+                })
+
+    for entries in by_date.values():
+        entries.sort(key=lambda e: e["score"], reverse=True)
+    return by_date
+
+
+def _claude_daily_entry_html(entry: dict) -> str:
+    """日次ページの1記事分の HTML を返す（article-body 内に置く）。"""
+    title = html.escape(entry["title"])
+    if entry["link"]:
+        title = f'<a href="{html.escape(entry["link"])}">{title}</a>'
+    cat_label = html.escape(_CLAUDE_CAT_LABELS.get(entry["category"], entry["category"]))
+    topic_href = f'../../{entry["category"]}/{entry["slug"]}/index.html'
+    meta = [f"重要度: {entry['score']}/10", f"カテゴリ: {cat_label}"]
+    if entry["source"]:
+        meta.append(f"ソース: {html.escape(entry['source'])}")
+    meta.append(f'トピック: <a href="{topic_href}">{html.escape(entry["slug"])}</a>')
+    meta_html = "".join(f"<li>{m}</li>" for m in meta)
+    return f"<h3>{title}</h3><p>{html.escape(entry['summary'])}</p><ul>{meta_html}</ul>"
+
+
 def build_claude_pages() -> None:
     """claude/ 配下の Markdown を _site/claude/ に HTML 化する。"""
     articles = _read_claude_articles()
@@ -1708,31 +1760,58 @@ def build_claude_pages() -> None:
             )
     side_nav_html = "".join(side_links)
 
-    # --- インデックスページ (_site/claude/index.html) ---
-    # 記事データを収集し日付でグループ化
-    article_entries: list[tuple[str, str]] = []  # (date, item_html)
-    for cat, slug, md_file in articles:
-        raw = md_file.read_text(encoding="utf-8")
-        meta, body = strip_front_matter(raw)
-        title = article_title_from_body(body, slug)
-        summary = _claude_summary_from_body(body)
-        date_str = str(meta.get("date", "")).strip("'")
-        item_html = _claude_article_item(cat, slug, meta, title, "..", summary=summary)
-        article_entries.append((date_str, item_html))
+    # --- 日次ページ (_site/claude/daily/{date}/index.html) ---
+    daily = _read_claude_daily_entries(articles)
+    days = sorted(daily, reverse=True)
+    for idx, day in enumerate(days):
+        entries = daily[day]
+        prev_link = f'<a href="../{days[idx + 1]}/index.html">← {days[idx + 1]}</a>' if idx + 1 < len(days) else ""
+        next_link = f'<a href="../{days[idx - 1]}/index.html">{days[idx - 1]} →</a>' if idx > 0 else ""
+        daily_body = f"""
+  <div class="layout">
+    <main class="content-area">
+      <div class="article-detail">
+        <a class="back-link" href="../../index.html">← Claude Info</a>
+        <div class="article-detail-header">
+          <h1 class="article-detail-title">Claude Info Daily - {day}</h1>
+          <div class="article-detail-meta">{day} / {len(entries)} items（重要度順）</div>
+        </div>
+        <div class="article-body">
+          {''.join(_claude_daily_entry_html(e) for e in entries)}
+        </div>
+        <div class="day-nav">
+          {prev_link or '<span class="nav-placeholder"></span>'}
+          {next_link or '<span class="nav-placeholder"></span>'}
+        </div>
+      </div>
+    </main>
+  </div>"""
+        day_out = out_base / "daily" / day
+        day_out.mkdir(parents=True, exist_ok=True)
+        (day_out / "index.html").write_text(
+            page_shell(f"Claude Info Daily - {day} - {SITE_TITLE}", daily_body, root_rel="../../.."),
+            encoding="utf-8",
+        )
 
-    # 日付降順でソート → グループ化
-    article_entries.sort(key=lambda x: x[0], reverse=True)
-    grouped_html_parts: list[str] = []
-    current_date = ""
-    for date_str, item_html in article_entries:
-        if date_str != current_date:
-            current_date = date_str
-            count = sum(1 for d, _ in article_entries if d == date_str)
-            grouped_html_parts.append(
-                f'<div class="date-group-heading">{html.escape(date_str)}（{count}件）</div>'
-            )
-        grouped_html_parts.append(item_html)
-    articles_section = "".join(grouped_html_parts) if grouped_html_parts else '<p class="preview">記事がありません。</p>'
+    # --- インデックスページ (_site/claude/index.html): 日次ページの一覧（新しい順） ---
+    day_rows: list[str] = []
+    for day in days:
+        entries = daily[day]
+        top_titles = " / ".join(e["title"] for e in entries[:3])
+        present = {e["category"] for e in entries}
+        cat_tags = "".join(
+            f'<span class="tag">{html.escape(cat_label)}</span>'
+            for cat_dir, cat_label, _ in _CLAUDE_CATEGORIES if cat_dir in present
+        )
+        day_rows.append(f"""<a class="list-row" href="daily/{day}/index.html">
+      <div class="list-row-title">{day}（{len(entries)}件）</div>
+      <div class="list-row-summary">{html.escape(top_titles)}</div>
+      <div class="list-row-meta">
+        <div class="tag-row">{cat_tags}</div>
+      </div>
+    </a>""")
+    articles_section = "".join(day_rows) if day_rows else '<p class="preview">記事がありません。</p>'
+    total_entries = sum(len(v) for v in daily.values())
 
     body_html = f"""
   <div class="layout">
@@ -1745,7 +1824,7 @@ def build_claude_pages() -> None:
     <main class="content-area">
       <div class="content-header">
         <div class="content-title">Claude Ecosystem</div>
-        <div class="content-subtitle">{len(articles)} articles</div>
+        <div class="content-subtitle">{total_entries} articles / {len(days)} days / {len(articles)} topics</div>
       </div>
       <div class="cat-grid">
         {''.join(cat_cards_html)}
