@@ -3,9 +3,11 @@ title: Claude Code Workflow
 category: guides
 subcategory: claude-code-workflow
 tags:
+- claude-api
 - claude-code
 - claude-console
 - cowork
+- haiku
 - mac
 - mcp
 - opus
@@ -17,7 +19,7 @@ tags:
 - windows
 - 新機能
 date: '2026-03-26'
-updated: '2026-11-30'
+updated: '2026-12-09'
 sources:
 - url: https://qiita.com/tatematsu-k/items/ac8a83b09b2aa17416c6
   title: claudecodeを使ってAIドリブン開発をする前に読みたかった
@@ -487,6 +489,15 @@ sources:
 - url: https://qiita.com/danhigenam/items/c9c109bb8e3d6638f568
   title: Claude Code × MCPで実現する開発者の1日
   date: '2026-11-30'
+- url: https://qiita.com/m_shinada/items/0d1859b80f68e12af8bb
+  title: スマホ向けの幅でもClaudeに検証してもらいたい！Desktop内蔵ブラウザのすゝめ
+  date: '2026-12-09'
+- url: https://zenn.dev/tyler_ai/articles/7ee77f42a5f92c
+  title: 人間の作業は約 12 時間。キー設定と仕様の決定だけで、Claude にアプリを作らせて App Store 審査に出した
+  date: '2026-12-09'
+- url: https://qiita.com/hiroomi0910/items/43ba7fe5831f5f117de2
+  title: 【Claude Code活用】iCloud写真3.7万枚の全件退避・重複整理・SHA-256検証を安全に任せ切った話
+  date: '2026-12-09'
 ---
 
 
@@ -607,7 +618,40 @@ sources:
 
 
 
+
 # Claude Code Workflow
+
+---
+
+## 2026-12-09
+
+### スマホ向けの幅でもClaudeに検証してもらいたい！Desktop内蔵ブラウザのすゝめ
+
+Chromeなど主要ブラウザはウィンドウ幅を約500px未満に縮められないため、「Claude in Chrome」でスマホ向け表示(375px等)を検証させると、実態に即したチェックができずiframeでの代替確認に逃げられることがあった。筆者は2026年7月ごろClaude Desktopに実装された内蔵ブラウザ機能を使うことでこの問題を解消したと紹介している。内蔵ブラウザはサイドバー表示で約280pxまで縮められ、認証設定が不要でCookieやSessionも通常のブラウザと分離されたサンドボックスとして扱える。タブはClaudeが会話の流れで自動で開閉するため、ストレスなく使えるという実体験ベースのTipsである。
+
+- **ソース**: [Qiita claude](https://qiita.com/m_shinada/items/0d1859b80f68e12af8bb)
+- **重要度**: 5/10
+- **タグ**: claude-code, 新機能, setup
+
+---
+
+### 人間の作業は約 12 時間。キー設定と仕様の決定だけで、Claude にアプリを作らせて App Store 審査に出した
+
+Expo（React Native）と Supabase で作った問題集アプリ「みんなの問題集（QuizPlaza）」を、人間の作業約12時間（API キー入力・ログイン・仕様の回答のみ）で Claude に作らせ、App Store 審査を通過・公開した事例の紹介記事。成功の要因として、未決事項を1ファイルにまとめ CLAUDE.md で確認を促す仕組み、デザインルールを CI で機械的に強制する仕組み、機能ごとに1 PR とし型チェック・lint・テスト・SQL テストを回す運用、機能別に複数の Claude を並列で動かす手法を挙げている。App Store Connect や RevenueCat、AdMob の管理画面設定は Claude in Chrome と Claude デスクトップアプリに任せた。PR は80本、コードは約3.6万行に達した。
+
+- **ソース**: [Zenn claudecode](https://zenn.dev/tyler_ai/articles/7ee77f42a5f92c)
+- **重要度**: 6/10
+- **タグ**: claude-code, claude-api, haiku
+
+---
+
+### 【Claude Code活用】iCloud写真3.7万枚の全件退避・重複整理・SHA-256検証を安全に任せ切った話
+
+iCloud写真142.95GB（37,082項目）をMac上のClaude Codeに任せ、外付けHDDへの全件退避、27,182件の重複整理、Synology NASへの二重バックアップ、SHA-256全件照合（不一致0件）まで完了した事例の記録。ダウンロードにはOSSのicloudpd(v1.34.0)を使い、Claude Codeは計画書レビュー、スクリプト作成、ログ検証を担当した。Apple IDの認証情報は渡さず、削除系オプションの禁止、mkdir前のdiskutil infoによる外付けディスク検証、小規模テスト後に本番へ進むPhase分けなど、安全設計の工夫が具体的に紹介されている。iCloud側のインデックス未完了エラーなど、実行中に踏んだ罠も共有されている。
+
+- **ソース**: [Qiita claudecode](https://qiita.com/hiroomi0910/items/43ba7fe5831f5f117de2)
+- **重要度**: 5/10
+- **タグ**: claude-code, mac, setup
 
 ---
 

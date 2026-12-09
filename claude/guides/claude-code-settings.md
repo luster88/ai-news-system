@@ -9,7 +9,7 @@ tags:
 - vscode
 - 新機能
 date: '2026-03-31'
-updated: '2026-11-08'
+updated: '2026-12-09'
 sources:
 - url: https://qiita.com/makoto-ogata@github/items/641a26f0d5d40aa1c0c4
   title: Claude Codeのsettings.jsonの設定をしよう
@@ -32,6 +32,9 @@ sources:
 - url: https://zenn.dev/zundamon_tools/articles/claude-news-weekly-2026-11-08
   title: Claude Code 週間ニュース（11/1〜11/7）：deny の Grep(パス) は無効・hook が Monitor にも走る
   date: '2026-11-08'
+- url: https://ai-heartland.com/tool/claude-code-feedback-drafts
+  title: Claude-drafted feedback とは｜Claude Code の報告下書きと止め方
+  date: '2026-12-09'
 ---
 
 
@@ -39,7 +42,20 @@ sources:
 
 
 
+
 # Claude Code Settings
+
+---
+
+## 2026-12-09
+
+### Claude-drafted feedback とは｜Claude Code の報告下書きと止め方
+
+Claude Code の「Claude-drafted feedback」は、ツールの失敗が続いた場合などに Claude が SendFeedback ツールで報告の下書きを作り、~/.claude/feedback/drafts/ に保存する機能で、既定でオン（feedbackDrafts の既定値は notify）。送信するまで Anthropic には何も届かないが、/feedback の一覧から送る場合は会話履歴を付ける選択（Send transcript）が yes から始まり、共有した履歴は5年保持される。止めるには /config で off にするか、ユーザー設定に "feedbackDrafts": "off" を指定する（quiet はカードを消すだけで下書きは続く）。業務コードを扱うセッションでは送信前に Send transcript の値を確認する必要がある。
+
+- **ソース**: [AI Heartland](https://ai-heartland.com/tool/claude-code-feedback-drafts)
+- **重要度**: 5/10
+- **タグ**: claude-code, 新機能, setup
 
 ---
 

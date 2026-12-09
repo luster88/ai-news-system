@@ -4,11 +4,12 @@ category: releases
 subcategory: claude-mythos-security
 tags:
 - claude-api
+- opus
 - performance
 - release
 - 新機能
 date: '2026-04-21'
-updated: '2026-08-21'
+updated: '2026-12-09'
 sources:
 - url: https://qiita.com/eri_tech/items/bd59d063d55544b1442e
   title: なぜClaude Mythosはサイバーセキュリティに強いのか？
@@ -28,13 +29,29 @@ sources:
   title: Anthropic puts its most powerful model Claude Mythos 5 to work for cyber
     defense
   date: '2026-08-21'
+- url: https://techcrunch.com/2026/12/08/anthropic-bans-use-of-claude-to-research-vulnerabilities-in-widely-used-encryption
+  title: Anthropic bans use of Claude to research vulnerabilities in widely used encryption
+  date: '2026-12-09'
 ---
 
 
 
 
 
+
 # Claude Mythos Security
+
+---
+
+## 2026-12-09
+
+### Anthropic bans use of Claude to research vulnerabilities in widely used encryption
+
+Anthropicは、広く使われている暗号標準の脆弱性研究にClaudeを使用することを禁止する新たなガードレールを導入した。対象はMythos 5.2、Opus 5.5、Fable 5.2で、Cyber Verification Programに参加する検証済みセキュリティ専門家を含む全ユーザーに適用される。標準アルゴリズムへの攻撃、ポスト量子暗号の代替方式、安全な通信プロトコルの設計などが対象で、暗号に関わる数学研究など一部の正当な作業も誤ってブロックされる可能性があると同社は注意している。背景には、NSAによるポスト量子暗号への移行警告や、AnthropicとOpenAIの共同声明、楕円曲線暗号の脆弱性発見に関する報道がある。
+
+- **ソース**: [TechCrunch Claude](https://techcrunch.com/2026/12/08/anthropic-bans-use-of-claude-to-research-vulnerabilities-in-widely-used-encryption)
+- **重要度**: 8/10
+- **タグ**: claude-api, opus, 新機能
 
 ---
 

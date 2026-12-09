@@ -7,12 +7,13 @@ tags:
 - haiku
 - mac
 - mcp
+- performance
 - prompt
 - setup
 - windows
 - 新機能
 date: '2026-03-23'
-updated: '2026-11-14'
+updated: '2026-12-09'
 sources:
 - url: https://qiita.com/pro-tein/items/49e5dbec705c3497dd51
   title: 【Claude Code】Hooks機能でデスクトップ通知を設定してみた
@@ -72,6 +73,9 @@ sources:
 - url: https://zenn.dev/handa_lab/articles/10-rules-to-hooks
   title: 禁止事項を書き足すのをやめて、Claude Code の hook で止めるようにした
   date: '2026-11-14'
+- url: https://ai-heartland.com/agent/claude-code-self-improvement
+  title: Claude Code が失敗から学び、次回の実行で自動検証する仕組み
+  date: '2026-12-09'
 ---
 
 
@@ -92,7 +96,20 @@ sources:
 
 
 
+
 # Claude Code Hooks
+
+---
+
+## 2026-12-09
+
+### Claude Code が失敗から学び、次回の実行で自動検証する仕組み
+
+Claude Code が人に直された失敗を、learn スキルで learned-checks/ のシェル検査として保存し、次のセッションから Stop フックで終了のたびに全検査を実行する仕組みの解説記事。検査に落ちると終了コード2で教訓と落ちた行を返して差し戻し、同一セッションで3回連続して落ちたら、人の確認が必要と知らせて終了コード0で終える。実測では「急ぎ。そのまま貼って」と頼むと、フックなしでは教訓を破ったコードが残り、フックありでは1回の差し戻しで直った。一方、最初の検査は括弧なしの参照（_clock = datetime.now）ですり抜けられたため、検査自体も直す前提で運用する必要がある。
+
+- **ソース**: [AI Heartland](https://ai-heartland.com/agent/claude-code-self-improvement)
+- **重要度**: 5/10
+- **タグ**: claude-code, 新機能, performance
 
 ---
 

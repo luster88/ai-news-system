@@ -3,14 +3,16 @@ title: Workflow Best Practices
 category: guides
 subcategory: workflow-best-practices
 tags:
+- claude-api
 - claude-code
 - cowork
 - cursor
 - prompt
 - setup
 - sonnet
+- 新機能
 date: '2026-05-24'
-updated: '2026-10-08'
+updated: '2026-12-09'
 sources:
 - url: https://qiita.com/y_tsubasa/items/a0213eaad3402d00ed0a
   title: AI と毎日開発していて定着した、地味だけど効く工夫の棚卸し
@@ -36,6 +38,9 @@ sources:
 - url: https://qiita.com/sumitsuke/items/e0e33861fb0a3ed4ed05
   title: 結論を書く前の 1 問「これを無効にする既決があるか」——全部を探させず、いまの既決だけを置く
   date: '2026-10-08'
+- url: https://zenn.dev/aiforall/articles/7707e0f3630414
+  title: 爆速のAI駆動開発に脳が追いつかない！現場で起きた「脳疲労」を防ぐ実践TIPS
+  date: '2026-12-09'
 ---
 
 
@@ -45,7 +50,20 @@ sources:
 
 
 
+
 # Workflow Best Practices
+
+---
+
+## 2026-12-09
+
+### 爆速のAI駆動開発に脳が追いつかない！現場で起きた「脳疲労」を防ぐ実践TIPS
+
+AI駆動開発（設計〜開発を約3ヶ月）の現場で、Slack・Google Drive・リポジトリをClaudeに連携して進めた結果、メンバーのほぼ全員が「脳疲労」を起こしたという体験談。原因は、タイトな納期、未確定要素のままのAI爆速生成、AIの長文出力、判断回数の多さ、ハルシネーションへの警戒コスト、並列エージェント運用によるマルチタスクの4点と整理している。対策として、図解・アーティファクト化や「絵本で説明して」といった要約依頼、変更差分の色付け、Slackメンションやタスクの自動抽出、回答根拠の明示の必須化、手元メモや物理的な休憩といったアナログ作業を紹介している。
+
+- **ソース**: [Zenn claude](https://zenn.dev/aiforall/articles/7707e0f3630414)
+- **重要度**: 4/10
+- **タグ**: claude-api, prompt, 新機能
 
 ---
 

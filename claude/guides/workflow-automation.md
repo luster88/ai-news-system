@@ -11,9 +11,10 @@ tags:
 - prompt
 - setup
 - sonnet
+- windows
 - 新機能
 date: '2026-04-26'
-updated: '2026-11-29'
+updated: '2026-12-09'
 sources:
 - url: https://zenn.dev/saytooy_arch/articles/14-zenn-auto-publish-pipeline
   title: Zenn自動公開パイプラインをclaude -pで構築した話
@@ -57,6 +58,9 @@ sources:
 - url: https://qiita.com/NekoByte/items/91162d82bd0a7523abf6
   title: Claude Code で実際に自動化したタスク10選
   date: '2026-11-29'
+- url: https://zenn.dev/harieshokunin/articles/voicevox-melt-video-build
+  title: 編集ソフトを触らずに、Claude Code と無料ツールで操作説明動画を作って尺を自動で検品した
+  date: '2026-12-09'
 ---
 
 
@@ -71,7 +75,20 @@ sources:
 
 
 
+
 # Workflow Automation
+
+---
+
+## 2026-12-09
+
+### 編集ソフトを触らずに、Claude Code と無料ツールで操作説明動画を作って尺を自動で検品した
+
+Claude Code と無料ツール（HTML+Chrome、VOICEVOX、ffmpeg、Shotcut の melt）を組み合わせ、動画編集ソフトを手で操作せずに約230秒の操作説明動画をビルドする手順を紹介した記事。原稿・スライド・収録区間をファイル化し、Claude Code に依頼するだけで mp4 が生成され、レビュー指摘に応じて6日間で11版を作り直した。全体の尺±0.5秒、シーン開始18か所±0.2秒をスクリプトで自動検品する仕組みや、CapCut のプロジェクトが暗号化され引き継げなかった事情、Mac での VOICEVOX ENGINE 導入や libass 対応 ffmpeg のハマりどころも解説している。
+
+- **ソース**: [Zenn claudecode](https://zenn.dev/harieshokunin/articles/voicevox-melt-video-build)
+- **重要度**: 5/10
+- **タグ**: claude-code, setup, windows
 
 ---
 

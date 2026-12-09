@@ -16,7 +16,7 @@ tags:
 - sonnet
 - 新機能
 date: '2026-03-31'
-updated: '2026-10-29'
+updated: '2026-12-09'
 sources:
 - url: https://qiita.com/nishiken1118/items/6b16557fcabf784c861e
   title: 過去の session をほしい時に参照する方針で claude-mem のトークン消費を激減させた話
@@ -70,6 +70,9 @@ sources:
 - url: https://zenn.dev/atsushi_apps/articles/claude-code-token-saving
   title: Claude Codeを十数セッション並べて使う人の、トークン節約の工夫
   date: '2026-10-29'
+- url: https://ai-heartland.com/agent/prompt-audit
+  title: prompt-auditとは｜古いCLAUDE.mdとハーネスの「足しすぎ」を見つける監査
+  date: '2026-12-09'
 ---
 
 
@@ -88,7 +91,20 @@ sources:
 
 
 
+
 # Claude Code Optimization
+
+---
+
+## 2026-12-09
+
+### prompt-auditとは｜古いCLAUDE.mdとハーネスの「足しすぎ」を見つける監査
+
+Anthropic公式スキル claude-api に含まれる監査機能 prompt-audit の解説記事。CLAUDE.md、スキル、システムプロンプトに残った古いモデル向けの指示（IMPORTANTの重ねがけ、確認の儀式など）を file:line・型・理由・確度つきで報告し、差分案を出す。ファイルは書き換えない。Anthropic の記事では、古い構造は費用だけを増やしやすいとされ、8つの型を仕込んだ検証で1件あたり費用が約23%下がり、正答率は99.1%から99.9%になった。ただしこれは自社で仕込んだ例示であり、監査の指摘は仮説として、適用前後に評価を走らせて比較する必要がある。
+
+- **ソース**: [AI Heartland](https://ai-heartland.com/agent/prompt-audit)
+- **重要度**: 6/10
+- **タグ**: claude-code, claude-api, prompt
 
 ---
 

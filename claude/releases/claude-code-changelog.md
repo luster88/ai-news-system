@@ -4,6 +4,7 @@ category: releases
 subcategory: claude-code-changelog
 tags:
 - bugfix
+- claude-api
 - claude-code
 - mcp
 - performance
@@ -11,7 +12,7 @@ tags:
 - sonnet
 - 新機能
 date: '2026-06-29'
-updated: '2026-10-18'
+updated: '2026-12-09'
 sources:
 - url: https://qiita.com/moha0918_/items/8bd90fc2c1391c4769a1
   title: Claude Code v0.2.21〜v2.1.195｜CLIからマルチエージェント基盤への全履歴｜毎日Changelog解説
@@ -55,6 +56,9 @@ sources:
 - url: https://qiita.com/moha0918_/items/8075926f722e7cd5fca3
   title: Claude Code v2.1.299〜v2.1.302｜54 分の放置で idle compaction が走る｜週刊Changelog解説
   date: '2026-10-18'
+- url: https://github.com/anthropics/claude-agent-sdk-typescript/releases/tag/v0.3.340
+  title: v0.3.340
+  date: '2026-12-09'
 ---
 
 
@@ -70,7 +74,22 @@ sources:
 
 
 
+
 # Claude Code Changelog
+
+---
+
+## 2026-12-09
+
+### v0.3.340
+
+変更点: Settings型にlockedEffortLevel（ユーザーが変更できない管理設定のeffortレベル）を追加。環境変数CLAUDE_CODE_ENABLE_BG_SHELL_PRESSURE_REAPを追加し、メモリが危機的に不足した際にアイドル状態のヘッドレスセッションがバックグラウンドコマンドを停止できるようにした。フォークされたセッションが、元セッションで実行中のバックグラウンドタスクを停止済みとClaudeに伝えてしまう不具合を修正。acceptEditsパーミッションモードがmvをカバーしなくなった（Bash(mv *)などのルールで許可しない限りcanUseToolに渡される）。ピア依存の@modelcontextprotocol/sdk（MCP SDK v1）、アプリ側で未宣言の同パッケージからのimport、createSdkMcpServer().instanceのv1サーバーが非推奨となった。Claude Code v2.1.340と同等になった。
+影響: acceptEditsモードでmvが自動承認されなくなるため、mvを多用する自動化ワークフローで承認フローや挙動が変わる。MCP SDKはv2へ移行する予定で、本リリースの7日以上後の0.3.xリリースでピア依存が@modelcontextprotocol/server ^2.3.0に置き換わり、instanceの型も新しくなる。createSdkMcpServer({ name, tools })とtool()の引数は変わらない。
+必要な対応: mvを自動許可したい場合はBash(mv *)などの許可ルールを追加する。アプリ内で@modelcontextprotocol/sdkを直接importしている場合は、v2ピア版のリリースで削除されるため、今のうちに自前のdependenciesへ追加する。createSdkMcpServer().instanceを直接利用しているコードはv2の新しい型への対応を準備する。
+
+- **ソース**: [Claude Agent SDK TS Releases](https://github.com/anthropics/claude-agent-sdk-typescript/releases/tag/v0.3.340)
+- **重要度**: 7/10
+- **タグ**: claude-api, release, mcp
 
 ---
 

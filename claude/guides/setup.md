@@ -1,18 +1,27 @@
 ---
-title: "Claude Code セットアップガイド"
+title: Claude Code セットアップガイド
 category: guides
 subcategory: setup
-tags: [claude-code, setup, windows, vscode, installation]
+tags:
+- claude-code
+- installation
+- setup
+- vscode
+- windows
 date: 2026-03-23
-updated: 2026-03-23
+updated: '2026-12-09'
 sources:
-  - url: "https://code.claude.com/docs/en/setup"
-    title: "Claude Code Advanced Setup"
-    date: 2026-03-23
-  - url: "https://interworks.com/blog/2026/01/27/how-to-install-claude-code-on-windows-11/"
-    title: "How to Install Claude Code on Windows 11"
-    date: 2026-01-27
+- url: https://code.claude.com/docs/en/setup
+  title: Claude Code Advanced Setup
+  date: 2026-03-23
+- url: https://interworks.com/blog/2026/01/27/how-to-install-claude-code-on-windows-11/
+  title: How to Install Claude Code on Windows 11
+  date: 2026-01-27
+- url: https://zenn.dev/aicoding_guide/articles/acg-claude-code-vscode-setup
+  title: Claude Code VS Code 拡張のインストールと初期設定【最初に見直したい 5 項目】
+  date: '2026-12-09'
 ---
+
 
 # Claude Code セットアップガイド
 
@@ -134,6 +143,18 @@ pip install -r requirements.txt
 
 - [Claude Code アップデート履歴](../releases/claude-code-updates.md)
 - [ツール比較](../tools/comparison.md)
+
+---
+
+## 2026-12-09
+
+### Claude Code VS Code 拡張のインストールと初期設定【最初に見直したい 5 項目】
+
+Claude Code の VS Code 拡張機能をインストールし、最初のタスクを実行するまでの手順と、導入直後に見直すべき設定をまとめた要約版の記事。拡張機能は発行元が Anthropic のものを選び、利用には Pro 以上のプランか API キーが必要で、無料プランでは使えないと説明している。CLI も併せて入れておくと設定コマンドや非対話モードが使えるとしている。導入直後に権限モード、CLAUDE.md、秘密情報の deny 設定を整えることが、その後の使い勝手を左右するとしている。設定例や手順の全文は外部ページで公開されている。
+
+- **ソース**: [Zenn claudecode](https://zenn.dev/aicoding_guide/articles/acg-claude-code-vscode-setup)
+- **重要度**: 5/10
+- **タグ**: claude-code, vscode, setup
 
 ---
 

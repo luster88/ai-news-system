@@ -15,7 +15,7 @@ tags:
 - sonnet
 - 新機能
 date: 2026-03-23
-updated: '2026-12-08'
+updated: '2026-12-09'
 sources:
 - url: https://github.com/anthropics/claude-code/releases
   title: Claude Code GitHub Releases
@@ -130,7 +130,11 @@ sources:
   title: Claude Code v2.1.339 の主要アップデート - Code Mode の Remote Control 対応と Bedrock 等に
     Haiku 5.5 追加
   date: '2026-12-08'
+- url: https://github.com/anthropics/claude-code/releases/tag/v2.1.340
+  title: v2.1.340
+  date: '2026-12-09'
 ---
+
 
 
 
@@ -208,6 +212,20 @@ Claude Code の主要なリリース・機能追加を時系列で記録する�
 
 - [セットアップガイド](../guides/setup.md)
 - [ツール比較](../tools/comparison.md)
+
+---
+
+## 2026-12-09
+
+### v2.1.340
+
+変更点: 管理設定に lockedEffortLevel を追加し、管理者が組織全体の effort レベルを固定できるようになった。Vertex AI を利用する組織向けに /login で Google サインインが使えるようになり、Gateway には managed.require_loaded_settings や監査イベントの拡充（サインイン、IP アドレス、ユーザーエージェント）が加わった。プラグインのインストール失敗や claude -p のトランスクリプト保存失敗時の警告も追加された。Intel (x64) Linux コンテナでのクラッシュ、git 無応答時のハング、貼り付けテキストの欠落、Code Mode の早期終了、MCP ツールが使えなくなる問題など多数の不具合も修正された。
+影響: 組織管理者はポリシー統制と監査の粒度を高められる。一般ユーザーはセッション再開、貼り付け、MCP 連携、Code Mode、auto mode の安定性向上の恩恵を受ける。
+必要な対応: Claude Desktop が 2026年12月17日に受け付けなくなる設定（chatTabEnabled など）を使っている Gateway 利用組織は、起動時警告を確認して移行すること。それ以外は任意でアップデートすればよい。
+
+- **ソース**: [Claude Code Releases](https://github.com/anthropics/claude-code/releases/tag/v2.1.340)
+- **重要度**: 6/10
+- **タグ**: claude-code, release, bugfix
 
 ---
 

@@ -9,9 +9,10 @@ tags:
 - cursor
 - mcp
 - prompt
+- setup
 - 新機能
 date: '2026-03-29'
-updated: '2026-11-20'
+updated: '2026-12-09'
 sources:
 - url: https://www.reddit.com/r/ClaudeAI/comments/1s6jouf/anthropic_shares_how_to_make_claude_code_better
   title: Anthropic shares how to make Claude code better with a harness
@@ -43,6 +44,9 @@ sources:
 - url: https://qiita.com/BoxBox_JP/items/9e42fb2aeb52f82316d6
   title: AIが書いたコード、レビューで一番困るのは「誰が自分を待っているか分からない」こと
   date: '2026-11-20'
+- url: https://zenn.dev/kinotex/articles/867a569d1c13a1
+  title: ClaudeサブエージェントとCodexの「合議」で進めるAI開発 ～レビュー役から対等な相手へ、実機付き開発での運用記録～
+  date: '2026-12-09'
 ---
 
 
@@ -54,7 +58,20 @@ sources:
 
 
 
+
 # Multi Agent Workflow
+
+---
+
+## 2026-12-09
+
+### ClaudeサブエージェントとCodexの「合議」で進めるAI開発 ～レビュー役から対等な相手へ、実機付き開発での運用記録～
+
+Claude のメインエージェントを司令塔とし、サブエージェントと Codex（読み取り専用）が独立した案を出し合ってから突き合わせる「合議」方式による AI 開発の運用記録。単独運用では設計ミスのまま局所修正を繰り返し、Codex をレビュー役にすると Claude の案に引きずられ、検査の終わりが決まらない弱点があったため、実装前に独立案を比較する方式へ移行した。合議はフェーズ単位で行い、仕様・構造・アルゴリズム・インターフェース・テスト設計など後戻りコストが高い場面に限定する。外部サービスへ送るデータは最小限にし、機密情報は含めず、ユーザーの承認を得る運用も紹介している。
+
+- **ソース**: [Zenn claude](https://zenn.dev/kinotex/articles/867a569d1c13a1)
+- **重要度**: 5/10
+- **タグ**: claude-code, prompt, setup
 
 ---
 

@@ -7,9 +7,10 @@ tags:
 - claude-code
 - release
 - setup
+- windows
 - 新機能
 date: '2026-11-05'
-updated: '2026-11-14'
+updated: '2026-12-09'
 sources:
 - url: https://qiita.com/picnic/items/6984d8e59c0e8b52dfab
   title: Claude Code v2.1.318 破壊的変更まとめ：ランナーログ・IDE拡張・deniedMcpServers
@@ -20,10 +21,28 @@ sources:
 - url: https://qiita.com/NaokiIshimura/items/59520039c1504a84cf89
   title: Claude Code v2.1.321 - v2.1.325 リリースノートまとめ
   date: '2026-11-14'
+- url: https://qiita.com/picnic/items/743e6af250b8f747de8b
+  title: Claude Code v2.1.340 破壊的変更まとめ：mv確認必須化とrunner課金変更
+  date: '2026-12-09'
 ---
 
 
+
 # Claude Code Breaking Changes
+
+---
+
+## 2026-12-09
+
+### Claude Code v2.1.340 破壊的変更まとめ：mv確認必須化とrunner課金変更
+
+変更点: Claude Code v2.1.340 で、accept edits モードの mv コマンドが毎回確認制になり、Self-hosted runner のセッションが managed-settings.json のクラウドプロバイダ設定とサインインコマンドを使うようになった。Windows の Bash ツールではバックスラッシュが Git Bash 準拠で解釈される。auto モードでは安全チェックが問題ありと判定した場合、allow ルールで許可していても MCP のブラウザ・シミュレータ操作がブロックされ得る。--debug-dir に書き出したファイルはオーケストレーター終了時に削除される。Claude Desktop の chatTabEnabled を含む4設定は 2026年12月17日に廃止される。
+影響: claude -p、CI、cron、スケジュール実行などの無人実行で mv を含む処理が確認待ちのまま止まる可能性がある。Self-hosted runner では managed-settings.json に古い設定が残っていると課金先（Bedrock・Vertex など）や認証経路が意図せず変わるおそれがある。Windows で二重バックスラッシュを使う skill やカスタムコマンド、Playwright MCP を auto モードで使う E2E 自動化、Claude Desktop を組織管理している環境にも影響する。
+必要な対応: permissions の allow に Bash(mv *) などのルールを明示的に追加する。更新前に managed-settings.json の不要なプロバイダ設定を削除する。--debug-dir のログは終了前に回収する。Windows のバックスラッシュ記述と auto モードの MCP 操作を見直し、Claude Desktop の廃止対象設定は 2026年12月17日までに対応する。
+
+- **ソース**: [Qiita claudecode](https://qiita.com/picnic/items/743e6af250b8f747de8b)
+- **重要度**: 8/10
+- **タグ**: claude-code, release, windows
 
 ---
 

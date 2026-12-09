@@ -12,7 +12,7 @@ tags:
 - windows
 - 新機能
 date: '2026-04-04'
-updated: '2026-11-24'
+updated: '2026-12-09'
 sources:
 - url: https://qiita.com/taiki_i/items/2d75a882e0f3187f6bb8
   title: あなたの CLAUDE.md、ちゃんと機能してますか？作り方から公式プラグインで採点するまでの道のり
@@ -89,6 +89,9 @@ sources:
 - url: https://qiita.com/FPT_Oshima/items/f911d0e7fc0f67e7b575
   title: 【Day 4】使い始める前に「フォルダ構成」を決めよう。IPアドレス設計と同じ話です
   date: '2026-11-24'
+- url: https://qiita.com/kisozaki/items/c03f9f4c775d6f123679
+  title: Claude Code Self-Hosted EnvironmentsをEKSで試す：安全に使うために気にしたいこと
+  date: '2026-12-09'
 ---
 
 
@@ -111,7 +114,20 @@ sources:
 
 
 
+
 # Claude Code Setup
+
+---
+
+## 2026-12-09
+
+### Claude Code Self-Hosted EnvironmentsをEKSで試す：安全に使うために気にしたいこと
+
+Claude Code の Self-Hosted Environments（Team / Enterprise 向け public beta、既定オフ）を AWS の EKS で検証した体験記。Web 版の画面を使いながら実行場所だけを自社 VPC に移せるため、社内 API やプライベート DB に到達でき、利用者ごとの VM やインバウンド開放が不要で、サブスク枠で動かせる点が利点として挙げられている。一方で会話内容は api.anthropic.com に送られ Anthropic が保存し、Zero Data Retention や HIPAA 構成では使えない。そのため、会話を社外に出せない要件なら Bedrock 経由の CLI 構成が適する。権限の分け方など安全面の注意点も解説している。
+
+- **ソース**: [Qiita claudecode](https://qiita.com/kisozaki/items/c03f9f4c775d6f123679)
+- **重要度**: 6/10
+- **タグ**: claude-code, 新機能, setup
 
 ---
 

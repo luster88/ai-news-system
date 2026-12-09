@@ -4,6 +4,7 @@ category: releases
 subcategory: managed-agents
 tags:
 - claude-api
+- claude-code
 - claude-console
 - cowork
 - mcp
@@ -12,7 +13,7 @@ tags:
 - release
 - 新機能
 date: '2026-04-08'
-updated: '2026-09-10'
+updated: '2026-12-09'
 sources:
 - url: https://www.reddit.com/r/ClaudeAI/comments/1sfz7a5/introducing_claude_managed_agents_now_in_public
   title: Introducing Claude Managed Agents, now in public beta.
@@ -57,6 +58,10 @@ sources:
 - url: https://qiita.com/picnic/items/85222ea4e7e845e4523f
   title: Claude Managed Agentsに権限自動判定「auto」追加、ant CLIでセッション接続も可能に
   date: '2026-09-10'
+- url: https://qiita.com/himana_ITman/items/981eeff9e5403cb72c84
+  title: 【AWS re:Invent】Claude Managed Agents for Amazon Bedrock を整理する。Claude のエージェントを
+    AWS の中で「任せきり」で動かせるようになった
+  date: '2026-12-09'
 ---
 
 
@@ -68,7 +73,20 @@ sources:
 
 
 
+
 # Managed Agents
+
+---
+
+## 2026-12-09
+
+### 【AWS re:Invent】Claude Managed Agents for Amazon Bedrock を整理する。Claude のエージェントを AWS の中で「任せきり」で動かせるようになった
+
+AWS re:Invent 2026 で 2026年12月1日にプレビュー発表された「Claude Managed Agents for Amazon Bedrock」の整理記事。Anthropic が Claude 向けに調整したエージェント基盤を AWS が運用し、「考える→道具を使う→結果を見る」の反復を自前で構築せずに任せきりで動かせる。EventBridge Scheduler による定時実行やツール使用ごとの許可制御に対応し、コンソールにはディープリサーチャー、バグハンター、データアナリスト、構造化エクストラクタ、コードレビュアー、テクニカルライターの6つのスターターテンプレートがある。人がターミナルや IDE で使う Claude Code と異なり、アプリから依頼して AWS 上で動かす用途だと整理している。
+
+- **ソース**: [Qiita claude](https://qiita.com/himana_ITman/items/981eeff9e5403cb72c84)
+- **重要度**: 7/10
+- **タグ**: claude-api, 新機能, claude-code
 
 ---
 

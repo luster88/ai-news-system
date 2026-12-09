@@ -3,15 +3,17 @@ title: Claude Code Security
 category: guides
 subcategory: claude-code-security
 tags:
+- claude-api
 - claude-code
 - cowork
+- mcp
 - opus
 - performance
 - prompt
 - setup
 - 新機能
 date: '2026-05-01'
-updated: '2026-12-08'
+updated: '2026-12-09'
 sources:
 - url: https://zenn.dev/yuzzzn/articles/45626e1ab08e3c
   title: AIコーディングエージェントをセキュアに使うためのハーネス設計
@@ -61,6 +63,9 @@ sources:
 - url: https://www.anthropic.com/research/how-we-contain-claude
   title: How we contain Claude across products
   date: '2026-12-08'
+- url: https://zenn.dev/aishigoto/articles/cert-claude-agent-sdk-permission-order
+  title: Claude Agent SDKの権限はどの順に判定されるか：hooks・deny・ask・モード・allow・canUseTool
+  date: '2026-12-09'
 ---
 
 
@@ -78,7 +83,20 @@ sources:
 
 
 
+
 # Claude Code Security
+
+---
+
+## 2026-12-09
+
+### Claude Agent SDKの権限はどの順に判定されるか：hooks・deny・ask・モード・allow・canUseTool
+
+Claude Agent SDKでツール実行の可否が判定される順序（hooks → deny → ask → モード → allow → canUseTool の6段階）を、公式ドキュメントに沿って整理した解説記事。denyルールは bypassPermissions やフックの allow でも止められること、allow・acceptEdits・bypassPermissions で先に承認された呼び出しは canUseTool に届かないことなど、よくある誤解を説明している。承認済みの呼び出しも確認したい場合は PreToolUse フックを使うこと、サブエージェントがメインのモードを引き継ぐ点にも触れている。
+
+- **ソース**: [Zenn claude](https://zenn.dev/aishigoto/articles/cert-claude-agent-sdk-permission-order)
+- **重要度**: 5/10
+- **タグ**: claude-api, claude-code, mcp
 
 ---
 

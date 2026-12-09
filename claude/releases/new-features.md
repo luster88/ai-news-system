@@ -3,14 +3,16 @@ title: New Features
 category: releases
 subcategory: new-features
 tags:
+- claude-api
 - claude-code
 - claude-console
 - cowork
 - mcp
+- opus
 - release
 - 新機能
 date: '2026-07-21'
-updated: '2026-12-08'
+updated: '2026-12-09'
 sources:
 - url: https://www.reddit.com/r/ClaudeAI/comments/1v2qdct/new_teach_claude_a_skill
   title: 'New: Teach Claude a skill'
@@ -25,12 +27,29 @@ sources:
 - url: https://www.anthropic.com/research/claude-code-auto-mode
   title: 'How we built Claude Code auto mode: a safer way to skip permissions'
   date: '2026-12-08'
+- url: https://the-decoder.com/anthropic-bans-cryptanalysis-with-claude-as-its-own-mathematician-claims-breakthroughs-in-number-theory
+  title: Anthropic bans cryptanalysis with Claude as its own mathematician claims
+    breakthroughs in number theory
+  date: '2026-12-09'
 ---
 
 
 
 
+
 # New Features
+
+---
+
+## 2026-12-09
+
+### Anthropic bans cryptanalysis with Claude as its own mathematician claims breakthroughs in number theory
+
+Anthropic は利用ポリシーを改定し、広く使われている暗号を破る手法の開発や、その安全性を支える数学的問題を解くための Claude の利用を禁止した。背景には、Anthropic と OpenAI のモデルが楕円曲線暗号の弱点を見つけたとする NYT の報道がある。変更履歴によると、拡張フィルターは Claude Opus 5.5、Fable 5.2、Mythos 5.2 ですでに有効で、Opus セッションの 0.006% 未満に影響する見込み。Cyber Verification Program の参加者を含む全顧客が対象で、検知された依頼は「cryptanalysis」カテゴリで表示される。アプリへの暗号の実装、暗号に関わらない量子アルゴリズムの研究、既存の暗号コードのバグ修正は引き続き許可されるが、新しい暗号手法の開発や数論・計算量理論の研究が誤ってブロックされる可能性は Anthropic も認めている。同時期に Anthropic の数学者 Levent Alpöge が、Claude を使った数論の複数の未解決問題への成果と、AI 支援による新たな証明の公開予定を発表した。
+
+- **ソース**: [The Decoder Claude](https://the-decoder.com/anthropic-bans-cryptanalysis-with-claude-as-its-own-mathematician-claims-breakthroughs-in-number-theory)
+- **重要度**: 7/10
+- **タグ**: claude-api, opus, 新機能
 
 ---
 

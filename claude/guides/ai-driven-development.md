@@ -8,10 +8,11 @@ tags:
 - cowork
 - cursor
 - prompt
+- setup
 - sonnet
 - 新機能
 date: '2026-04-23'
-updated: '2026-11-13'
+updated: '2026-12-09'
 sources:
 - url: https://qiita.com/tuvy22686/items/efd5e3ba573abb9914d6
   title: 【個人開発】AI（Claude / Gemini）に設計を任せて、AWS 上に完全自動の競馬予測システムを構築した話【AIDD】
@@ -37,6 +38,9 @@ sources:
 - url: https://zenn.dev/utengo/articles/ai-yosegaki-feature-overnight
   title: 「1月中旬に公開」の予定だった機能を、オーナーの一言からAIが一晩で作った話
   date: '2026-11-13'
+- url: https://zenn.dev/tildesleep/articles/cc-sdd-reading-notes
+  title: cc-sdd を使ってみる - 読書記録サービスを題材として設計から実装まで
+  date: '2026-12-09'
 ---
 
 
@@ -46,7 +50,20 @@ sources:
 
 
 
+
 # Ai Driven Development
+
+---
+
+## 2026-12-09
+
+### cc-sdd を使ってみる - 読書記録サービスを題材として設計から実装まで
+
+仕様駆動開発ツール cc-sdd を Claude Code で使い、読書記録サービスを題材に、アイデアから仕様作成・実装・最終検証までを実践した Zenn の記事。要件・設計・タスクの 3 文書からなる spec を、アカウント・ノート・公開閲覧の 3 機能について作成し、ローカルの Supabase で実装している。要件は EARS 記法で書かれ、各段階の成果物は .kiro/ 配下の Markdown と spec.json に残り、人間の承認を挟んで次の段階へ進む。/kiro-steering（プロジェクトの前提情報の整備）や /kiro-discovery（進め方の判定）といった 5 つのコマンドの挙動を順に紹介している。導入手順は扱わず、公式リポジトリ gotalab/cc-sdd を参照する形になっている。
+
+- **ソース**: [Zenn claudecode](https://zenn.dev/tildesleep/articles/cc-sdd-reading-notes)
+- **重要度**: 5/10
+- **タグ**: claude-code, setup, prompt
 
 ---
 
