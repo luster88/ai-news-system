@@ -14,7 +14,7 @@ tags:
 - windows
 - 新機能
 date: '2026-03-25'
-updated: '2026-11-29'
+updated: '2026-12-10'
 sources:
 - url: https://zenn.dev/rimon/articles/11a680c4b530ab
   title: 【Claude Codeから画像生成】画像生成MCPを作ってnpmに公開した — Gemini / OpenAI / FLUX対応
@@ -195,6 +195,9 @@ sources:
 - url: https://ai-heartland.com/agent/research-sources
   title: research-sources（rsrc）とは｜AIエージェントにX・Reddit・HNを読ませるCLIを実測
   date: '2026-11-29'
+- url: https://qiita.com/skravtsov/items/d8875cd8f1727681c589
+  title: Wikiをgit cloneできる形にして、Claude Codeに書き込ませてみた（Folioのセットアップ手順）
+  date: '2026-12-10'
 ---
 
 
@@ -249,7 +252,20 @@ sources:
 
 
 
+
 # Mcp Server
+
+---
+
+## 2026-12-10
+
+### Wikiをgit cloneできる形にして、Claude Codeに書き込ませてみた（Folioのセットアップ手順）
+
+オープンソース（MITライセンス）のWiki「Folio」を自前サーバーでDocker Composeにより起動し、Claude CodeからMCP経由でページの検索・読み取り・更新を行えるようにするセットアップ手順の紹介記事。ページはGitリポジトリ上のMarkdownファイルとして保存され、個人アクセストークン（folio_pat_…）で認証する。エージェントの編集はトークン所有者名でGitにコミットされ、「編集をレビューに送る」モードに切り替えれば提案として保存され、編集者や管理者の承認後に反映される。claude.aiやChatGPTからはOAuthのカスタムコネクタとしても利用できる。
+
+- **ソース**: [Qiita claudecode](https://qiita.com/skravtsov/items/d8875cd8f1727681c589)
+- **重要度**: 5/10
+- **タグ**: claude-code, mcp, setup
 
 ---
 

@@ -6,11 +6,12 @@ tags:
 - bugfix
 - claude-code
 - cowork
+- mcp
 - opus
 - setup
 - vscode
 date: '2026-06-05'
-updated: '2026-11-09'
+updated: '2026-12-10'
 sources:
 - url: https://qiita.com/natume_nat/items/76fe608d570caebb4f4c
   title: Claude Codeで「The model's tool call could not be parsed」エラーを回避する方法
@@ -53,6 +54,10 @@ sources:
   title: Claude Code で "Claude's response exceeded the 32000 output token maximum"
     が出たときの直し方(CLAUDE_CODE_MAX_OUTPUT_TOKENS と分割指示)
   date: '2026-11-09'
+- url: https://qiita.com/oaoage/items/994f720e3db272f88c3b
+  title: Claude Code の MCP が「Failed to connect」になるとき、切り分ける順番（claude mcp get から curl・MCP_TIMEOUT
+    まで）
+  date: '2026-12-10'
 ---
 
 
@@ -67,7 +72,20 @@ sources:
 
 
 
+
 # Claude Code Errors
+
+---
+
+## 2026-12-10
+
+### Claude Code の MCP が「Failed to connect」になるとき、切り分ける順番（claude mcp get から curl・MCP_TIMEOUT まで）
+
+Claude Code で MCP サーバーが「Failed to connect」と表示されたときの切り分け手順を、公式のトラブルシューティングを元に順番を並べ直して解説した記事。claude mcp get で失敗の詳細を確認し、一覧の警告（設定値の前後の空白）を見て、HTTP サーバーは curl（PowerShell では curl.exe）で応答を確認し、stdio サーバーは設定コマンドを端末で直接実行する流れを示す。起動が遅い場合は MCP_TIMEOUT（ミリ秒）で待ち時間を延ばし、404 の場合は URL のパスを確認して remove して追加し直す。筆者は自環境での再現は行っていないと明記している。
+
+- **ソース**: [Qiita claudecode](https://qiita.com/oaoage/items/994f720e3db272f88c3b)
+- **重要度**: 5/10
+- **タグ**: claude-code, mcp, setup
 
 ---
 

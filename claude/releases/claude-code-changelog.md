@@ -12,7 +12,7 @@ tags:
 - sonnet
 - 新機能
 date: '2026-06-29'
-updated: '2026-12-09'
+updated: '2026-12-10'
 sources:
 - url: https://qiita.com/moha0918_/items/8bd90fc2c1391c4769a1
   title: Claude Code v0.2.21〜v2.1.195｜CLIからマルチエージェント基盤への全履歴｜毎日Changelog解説
@@ -59,6 +59,9 @@ sources:
 - url: https://github.com/anthropics/claude-agent-sdk-typescript/releases/tag/v0.3.340
   title: v0.3.340
   date: '2026-12-09'
+- url: https://github.com/anthropics/claude-code/releases/tag/v2.1.341
+  title: v2.1.341
+  date: '2026-12-10'
 ---
 
 
@@ -75,7 +78,22 @@ sources:
 
 
 
+
 # Claude Code Changelog
+
+---
+
+## 2026-12-10
+
+### v2.1.341
+
+変更点: モデルへのリクエストにHTTPヘッダーを追加するコマンドを指定できる設定 customHeadersHelper が追加された（短期トークンが必要なゲートウェイ向け）。あわせて多数の不具合が修正された。auto モードの誤起動（トップレベルの "defaultMode": "default" 指定時）、テレメトリー無効時の claude.ai プラグイン／スキル同期失敗、リモートMCPサーバーの再サインイン問題、画像の欠落、コンパクション失敗や "Autocompact is thrashing"、スケジュールタスクの多重実行、バックグラウンドセッションの再起動時の挙動、macOS ログアウト後のサインイン喪失、Sonnet 5.5／Haiku 5.5 での auto モード拒否、"Always allow" ルールの再確認、claude -p の再開セッションやエラー表示、/model と /fast の fast mode 表示、大きなファイルを何度も編集した際のメモリ肥大化などが対象。
+影響: 認証付きゲートウェイ環境での運用性が上がる。auto モードやバックグラウンドセッション、MCP 連携、長い会話や画像を多用するワークフロー、claude -p を使う自動化の安定性が向上する。managed／user 設定で defaultMode を default にしていた環境では、手動モードで起動するようになる。
+必要な対応: 必須の対応はなし。ゲートウェイで短期トークンを使う場合は customHeadersHelper を設定する。macOS のバックグラウンドセッションはログアウト後、次に claude agents を開くと再起動される。
+
+- **ソース**: [Claude Code Releases](https://github.com/anthropics/claude-code/releases/tag/v2.1.341)
+- **重要度**: 6/10
+- **タグ**: claude-code, release, bugfix
 
 ---
 

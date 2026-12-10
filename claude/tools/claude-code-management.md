@@ -3,6 +3,7 @@ title: Claude Code Management
 category: tools
 subcategory: claude-code-management
 tags:
+- claude-api
 - claude-code
 - mac
 - opus
@@ -11,7 +12,7 @@ tags:
 - vscode
 - 新機能
 date: '2026-10-08'
-updated: '2026-11-11'
+updated: '2026-12-10'
 sources:
 - url: https://zenn.dev/massan3477/articles/woodlot-intro
   title: ターミナルで Claude Code を何本も走らせるのやめませんか？
@@ -28,13 +29,29 @@ sources:
 - url: https://ai-heartland.com/tool/unslop
   title: unslopとは｜AIっぽいUIをデザイナーの目で直すClaude Codeスキルを実際に動かした
   date: '2026-11-11'
+- url: https://qiita.com/sakutto-panda/items/50366334f69f8fba5aa2
+  title: Claude PlatformのTerraform providerが公開ベータに——削除保護・stateの中身・認証の順番を確認する
+  date: '2026-12-10'
 ---
 
 
 
 
 
+
 # Claude Code Management
+
+---
+
+## 2026-12-10
+
+### Claude PlatformのTerraform providerが公開ベータに——削除保護・stateの中身・認証の順番を確認する
+
+Anthropic公式のTerraform provider（anthropics/anthropic v0.1.0）が公開ベータになった。ワークスペース、サービスアカウント、WIFフェデレーションルールに加え、Managed Agentsのエージェント・環境・Vault・Skillなどをコードで管理でき、リソースは33種類、データソースは69種類ある。deletion_protectionは既定でtrueで、1回のapplyで保護解除と削除を同時に行うことはできない。stateにはシステムプロンプトやメモリ内容、content指定のSkillファイルが平文で保存される点や、ANTHROPIC_API_KEY / ANTHROPIC_AUTH_TOKENがant auth loginより警告なしに優先される点にも注意が必要だ。筆者は公式ドキュメントとGitHubリポジトリを読んで導入前の挙動をまとめており、実環境ではまだapplyしていない。
+
+- **ソース**: [Qiita claude](https://qiita.com/sakutto-panda/items/50366334f69f8fba5aa2)
+- **重要度**: 6/10
+- **タグ**: claude-api, 新機能, setup
 
 ---
 

@@ -11,7 +11,7 @@ tags:
 - setup
 - sonnet
 date: '2026-04-04'
-updated: '2026-11-29'
+updated: '2026-12-10'
 sources:
 - url: https://qiita.com/lovanaut/items/15fb6f0703f114000b78
   title: ChatGPTやClaudeからFORMLOVAを触り始める最短ガイド
@@ -40,6 +40,9 @@ sources:
 - url: https://zenn.dev/kokemusu/articles/7e8409f0875402
   title: Blender未経験者がClaude Code×Blender MCPで3DCG制作
   date: '2026-11-29'
+- url: https://zenn.dev/gobrowz/articles/5f2c7d2e63b7f2
+  title: Playwright MCPにログイン状態を覚えさせる：AIエージェントごとに専用のブラウザプロファイルを持たせる
+  date: '2026-12-10'
 ---
 
 
@@ -50,7 +53,20 @@ sources:
 
 
 
+
 # Mcp Integration
+
+---
+
+## 2026-12-10
+
+### Playwright MCPにログイン状態を覚えさせる：AIエージェントごとに専用のブラウザプロファイルを持たせる
+
+Playwright MCPはクライアント接続ごとに新しいブラウザを起動し切断時に破棄するため、ログイン状態が消えたり、複数エージェントがブラウザを共有してCookieやアカウント履歴が混ざったりする問題がある。本記事は、Browzのブラウザプロファイルをエージェントごとに1つ割り当てる解決策を紹介している。ラッパースクリプト(browz-playwright-mcp.mjs)がBrowzのLocal APIでプロファイルを起動し、そのDevTools エンドポイントを --cdp-endpoint としてPlaywright MCPに渡す。切断時にはプロファイルを停止してCookieとストレージを保存し、使い捨てプロファイルは削除する。Playwright MCP 0.0.86とClaude Codeで動作確認した手順で、Cookie・ストレージ・フィンガープリント・プロキシをエージェントごとに分離できる。なお本文は途中で切れており、「起動せず…」というルールの詳細は不明。
+
+- **ソース**: [Zenn mcp](https://zenn.dev/gobrowz/articles/5f2c7d2e63b7f2)
+- **重要度**: 5/10
+- **タグ**: mcp, claude-code, setup
 
 ---
 

@@ -14,7 +14,7 @@ tags:
 - sonnet
 - 新機能
 date: '2026-04-08'
-updated: '2026-12-08'
+updated: '2026-12-10'
 sources:
 - url: https://www.reddit.com/r/ClaudeAI/comments/1sfzcyk/official_anthropic_introduces_claude_managed
   title: 'Official: Anthropic introduces Claude Managed Agents, everything you need
@@ -138,6 +138,9 @@ sources:
 - url: https://github.com/anthropics/claude-agent-sdk-typescript/releases/tag/v0.3.336
   title: v0.3.336
   date: '2026-12-08'
+- url: https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.19.0
+  title: v2.19.0
+  date: '2026-12-10'
 ---
 
 
@@ -166,7 +169,22 @@ sources:
 
 
 
+
 # Claude Api
+
+---
+
+## 2026-12-10
+
+### v2.19.0
+
+変更点: Anthropic SDK Python v2.19.0 で、非同期ツール（ツール結果の status、wait_20261101 ツール、capabilities.async_tools）が追加された。Managed Agents では、セッションとデプロイメントに async_tools、カスタムツールに permission_policy が追加された。あわせて Claude Tag Bundle の repositories/plugins エンドポイント、Admin API の Connectors・Connector Requests・Connector Request Blocks、IP allowlist の読み取りと置換、cryptanalysis refusal カテゴリ、各種エラーコード（compliance_api_in_use、baa_confirmation_required、inference_geo_required、linked_billing_required、media_download_failed、media_processing_failed など）も追加された。
+影響: 非同期ツールにより、長時間ツール実行を扱うエージェント実装の幅が広がる。Managed Agents のツール権限制御も細かく設定できる。管理系 API とエラー型が増えるため、エラーハンドリングや型定義にも影響しうる。
+必要な対応: 新機能を使う場合は SDK を v2.19.0 へ更新する。エラーコードの網羅的な処理や IP allowlist・Admin API の利用有無を確認する。使わない場合は必須の対応なし。
+
+- **ソース**: [Anthropic SDK Python Releases](https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.19.0)
+- **重要度**: 7/10
+- **タグ**: claude-api, release, 新機能
 
 ---
 

@@ -12,7 +12,7 @@ tags:
 - release
 - 新機能
 date: '2026-07-21'
-updated: '2026-12-09'
+updated: '2026-12-10'
 sources:
 - url: https://www.reddit.com/r/ClaudeAI/comments/1v2qdct/new_teach_claude_a_skill
   title: 'New: Teach Claude a skill'
@@ -31,13 +31,42 @@ sources:
   title: Anthropic bans cryptanalysis with Claude as its own mathematician claims
     breakthroughs in number theory
   date: '2026-12-09'
+- url: https://claude.com/resources/articles/explore-artifacts
+  title: Anthropic announces Explore, a Claude artifacts app store
+  date: '2026-12-10'
+- url: https://techcrunch.com/2026/12/09/claudes-new-explore-page-will-let-you-find-artifacts-created-by-your-colleagues
+  title: Claude’s new explore page will let you find artifacts created by your colleagues
+  date: '2026-12-10'
 ---
 
 
 
 
 
+
 # New Features
+
+---
+
+## 2026-12-10
+
+### Anthropic announces Explore, a Claude artifacts app store
+
+Anthropicは、Claudeのアーティファクトを共有・発見できる「Explore」ページをベータ版として発表した。同僚が作ったダッシュボードや計算ツールなどを、そのまま利用することも、「Make your own」で非公開コピーを作って改変することもできる。TeamおよびEnterpriseの組織には専用のExploreページが提供され、誰でも閲覧できる公開ページもある。管理者が有用なアーティファクトをページ上部に固定することも可能。Webとデスクトップで提供され、Enterpriseでは既定でオフ、公開ページはEU・英国では利用できない。派生版には元のファイルや保存データが含まれる場合があるため、共有前の確認が推奨されている。
+
+- **ソース**: [Hacker News Claude](https://claude.com/resources/articles/explore-artifacts)
+- **重要度**: 7/10
+- **タグ**: 新機能, claude-console, release
+
+---
+
+### Claude’s new explore page will let you find artifacts created by your colleagues
+
+Anthropicは、同僚が作成したアーティファクト（文書、ダッシュボード、小型アプリなど）を探して自分の業務向けに調整できる新しい「Explore」ページを公開した。あわせて、Anthropicの社員やその他のクリエイターがClaudeで作った作品を誰でも閲覧できる公開ページも提供する。会社ページはTeamおよびEnterpriseプランの顧客限定で、Teamではデフォルトで有効、Enterpriseでは所有者が有効化する必要がある。モバイルアプリとHIPAA対応組織では利用できない。OpenAIが終了させるカスタムGPTの公開マーケットプレイスとは異なり、社内に閉じたコレクションで重複作業を防ぐ設計となっている。
+
+- **ソース**: [TechCrunch Claude](https://techcrunch.com/2026/12/09/claudes-new-explore-page-will-let-you-find-artifacts-created-by-your-colleagues)
+- **重要度**: 7/10
+- **タグ**: 新機能, claude-console, release
 
 ---
 

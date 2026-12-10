@@ -3,6 +3,7 @@ title: Claude Code Integration
 category: guides
 subcategory: claude-code-integration
 tags:
+- claude-api
 - claude-code
 - cowork
 - mac
@@ -11,7 +12,7 @@ tags:
 - setup
 - 新機能
 date: '2026-04-02'
-updated: '2026-09-17'
+updated: '2026-12-10'
 sources:
 - url: https://zenn.dev/caphtech/articles/feed-curator-ai-rss-with-claude-code
   title: Claude CodeでAI RSSリーダーを作ったら、その日にInoreaderを解約した
@@ -34,6 +35,9 @@ sources:
 - url: https://qiita.com/NOAH_412/items/8bf948f5f149bb322483
   title: Claude CodeにローカルStable Diffusion(ComfyUI)を繋いで、チャットだけで画像生成する
   date: '2026-09-17'
+- url: https://zenn.dev/zundamon_tools/articles/a2ui-claude-app-components
+  title: A2UI で Claude にアプリの部品で画面を組ませる：押した値で予約まで進み、テーマ変更にもついてくる
+  date: '2026-12-10'
 ---
 
 
@@ -42,7 +46,20 @@ sources:
 
 
 
+
 # Claude Code Integration
+
+---
+
+## 2026-12-10
+
+### A2UI で Claude にアプリの部品で画面を組ませる：押した値で予約まで進み、テーマ変更にもついてくる
+
+A2UI は、AI が HTML を書く代わりに、アプリが持つ部品のどれを・どう組み・どのデータを表示し・押したら何を送るかを JSON で返す仕組み。この記事では Claude Code（claude -p）を使ったお店予約サンプルで、店カードから予約番号つきの確定まで、押した値で往復できることを確認している。ボタンの context には値でなく @path（JSON Pointer）を書かせ、押した瞬間にアプリが dataModel の現在値を入れて /api/action に送る。テーマ CSS を青から緑に差し替えても JSON は1文字も変わらず、AI が組んだ部品の色と角丸もそろって変わった。検証は各操作1回で、再現性や Claude 以外のモデルは未確認である。
+
+- **ソース**: [Zenn claude](https://zenn.dev/zundamon_tools/articles/a2ui-claude-app-components)
+- **重要度**: 5/10
+- **タグ**: claude-code, claude-api, setup
 
 ---
 

@@ -12,7 +12,7 @@ tags:
 - setup
 - 新機能
 date: '2026-03-29'
-updated: '2026-12-09'
+updated: '2026-12-10'
 sources:
 - url: https://www.reddit.com/r/ClaudeAI/comments/1s6jouf/anthropic_shares_how_to_make_claude_code_better
   title: Anthropic shares how to make Claude code better with a harness
@@ -47,6 +47,9 @@ sources:
 - url: https://zenn.dev/kinotex/articles/867a569d1c13a1
   title: ClaudeサブエージェントとCodexの「合議」で進めるAI開発 ～レビュー役から対等な相手へ、実機付き開発での運用記録～
   date: '2026-12-09'
+- url: https://qiita.com/Gaakuu/items/f36e5e8ffc4eb92bf348
+  title: 並列実行しているエージェントの管理がしんどいので、AIに任せる
+  date: '2026-12-10'
 ---
 
 
@@ -59,7 +62,20 @@ sources:
 
 
 
+
 # Multi Agent Workflow
+
+---
+
+## 2026-12-10
+
+### 並列実行しているエージェントの管理がしんどいので、AIに任せる
+
+Claude Codeのセッションを6つ以上並列で動かすと、承認待ちの仕事が溜まり人間がボトルネックになる問題に対する工夫をまとめた記事。リーン開発の「7つの無駄」（タスク切り替え・作りかけの仕事）に当てはめて原因を分析し、自分で管理していることと戻るたびに背景を思い出す手間を挙げている。対策として、全セッションを管理する「窓口」セッションを1つ立てて子セッションを起動させる構成にし、タスクはObsidianで管理する。進捗はmodsで画面右側にパネル表示し、子セッションの報告は「合格」「自分にしか決められない確認」「止まった」の3種類に絞って、「裏方」エージェントに受けさせる。
+
+- **ソース**: [Qiita claudecode](https://qiita.com/Gaakuu/items/f36e5e8ffc4eb92bf348)
+- **重要度**: 5/10
+- **タグ**: claude-code, 新機能, mcp
 
 ---
 

@@ -13,7 +13,7 @@ tags:
 - setup
 - 新機能
 date: '2026-05-01'
-updated: '2026-12-09'
+updated: '2026-12-10'
 sources:
 - url: https://zenn.dev/yuzzzn/articles/45626e1ab08e3c
   title: AIコーディングエージェントをセキュアに使うためのハーネス設計
@@ -66,6 +66,10 @@ sources:
 - url: https://zenn.dev/aishigoto/articles/cert-claude-agent-sdk-permission-order
   title: Claude Agent SDKの権限はどの順に判定されるか：hooks・deny・ask・モード・allow・canUseTool
   date: '2026-12-09'
+- url: https://qiita.com/oaoage/items/39f992bf35aa59bbb271
+  title: Claude Code のサブエージェントに権限をどこまで渡すか。settings.json の allow・ask・deny と、サブエージェント側の
+    tools の分け方
+  date: '2026-12-10'
 ---
 
 
@@ -84,7 +88,20 @@ sources:
 
 
 
+
 # Claude Code Security
+
+---
+
+## 2026-12-10
+
+### Claude Code のサブエージェントに権限をどこまで渡すか。settings.json の allow・ask・deny と、サブエージェント側の tools の分け方
+
+Claude Code の公式ドキュメントを読み解き、settings.json の permissions（deny → ask → allow の順に評価され、最初に一致したルールが優先。具体性では順序が変わらず、allow で deny の例外は作れない）と、サブエージェント frontmatter の tools／disallowedTools の使い分けを整理した記事。disallowedTools に Bash(git push *) のような指定付きエントリを書くと Bash ツール全体が外れるため、特定コマンドだけ止めたい場合は permissions.deny を使うべきと説明している。また permissionMode は親が bypassPermissions／acceptEdits／auto／plan のとき無視されたり引き継がれたりし、プラグイン由来のサブエージェントでは permissionMode・hooks・mcpServers が無視されるため、確実に止めたい操作は permissions.deny に置くのが妥当とする。著者の運用（tools に許可リスト方式）は効果検証をしておらず、公式文書の読み取り中心で版により変わる可能性がある点も明記されている。
+
+- **ソース**: [Qiita claudecode](https://qiita.com/oaoage/items/39f992bf35aa59bbb271)
+- **重要度**: 6/10
+- **タグ**: claude-code, setup, 新機能
 
 ---
 

@@ -13,7 +13,7 @@ tags:
 - setup
 - 新機能
 date: '2026-03-28'
-updated: '2026-11-27'
+updated: '2026-12-10'
 sources:
 - url: https://qiita.com/kenji_harada/items/58b8dbb395199bbe9f1e
   title: Claude Codeで「AI同士の会話」によるブログ自動生成システムを作ってみた
@@ -154,6 +154,9 @@ sources:
 - url: https://qiita.com/abcaaa/items/826200afc1624438f8d4
   title: AI エージェントを定期実行で毎日回す：プロンプトは1行、状態は GitHub、毎回新しい会話で
   date: '2026-11-27'
+- url: https://zenn.dev/activecore/articles/38d3754ba22fa5
+  title: 「脆弱性の Issue は上がるのに直す時間がない」を仕組みで解決する ── Trivy と Claude Code による自動修正
+  date: '2026-12-10'
 ---
 
 
@@ -195,7 +198,20 @@ sources:
 
 
 
+
 # Claude Code Automation
+
+---
+
+## 2026-12-10
+
+### 「脆弱性の Issue は上がるのに直す時間がない」を仕組みで解決する ── Trivy と Claude Code による自動修正
+
+Trivy を GitHub Actions で毎日実行して脆弱性ごとに Issue を同期し、Claude Code のスケジュール済みタスクで Issue を 1 件ずつ修正してドラフト PR にする自動化の事例紹介です。公開から検知までの遅れ、検出結果が作業単位になっていない問題、修正が人の空き時間に依存する問題、AI の修正を確かめられない問題の 4 つを課題として整理しています。対象は重大度が一定以上で直る版がある脆弱性に絞り、「脆弱性 ID とパッケージ名」を 1 Issue のキーとし、スキャンで消えた Issue は自動クローズします。PR には Fixes ではなく Refs を使い、AI の修正を検証できる形で受け取るため修正スキル sec-fix-dependencies を用意しています。
+
+- **ソース**: [Zenn claudecode](https://zenn.dev/activecore/articles/38d3754ba22fa5)
+- **重要度**: 6/10
+- **タグ**: claude-code, 新機能, setup
 
 ---
 

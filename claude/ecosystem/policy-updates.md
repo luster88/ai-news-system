@@ -4,12 +4,13 @@ category: ecosystem
 subcategory: policy-updates
 tags:
 - claude-api
+- claude-code
 - claude-console
 - cowork
 - pricing
 - 新機能
 date: '2026-06-16'
-updated: '2026-10-16'
+updated: '2026-12-10'
 sources:
 - url: https://www.reddit.com/r/ClaudeAI/comments/1u7hoxg/policy_updates
   title: Policy Updates
@@ -23,11 +24,27 @@ sources:
 - url: https://zenn.dev/nocodesolutions/articles/562538ccb14dfd
   title: 【11月改定】Claude利用ポリシーは何が変わったのか？実際に検証して徹底解説！
   date: '2026-10-16'
+- url: https://www.anthropic.com/legal/aup
+  title: Our policy now prohibits using Claude to research ways to break cryptography
+  date: '2026-12-10'
 ---
 
 
 
+
 # Policy Updates
+
+---
+
+## 2026-12-10
+
+### Our policy now prohibits using Claude to research ways to break cryptography
+
+Anthropic の利用ポリシー（AUP）に、暗号を破る方法の調査に Claude を使うことを禁止する旨が盛り込まれたとして、Hacker News で話題になっている。AUP は Claude.ai や Claude Code、API 利用者、クラウド経由の顧客、連携製品のエンドユーザーまで広く適用される。構成は「全ユーザー共通の利用基準」「高リスク用途の要件」「追加の用途別ガイドライン」の3層。違反が疑われる場合は、警告、スロットリング、制限、停止、アカウント終了などの措置が取られる可能性がある。出力をブロックまたは制限するリアルタイムのセーフガードも設けられている。なお、取得できた本文には暗号関連の具体的な条文が含まれておらず、禁止内容の詳細は確認できていない。
+
+- **ソース**: [Hacker News Claude](https://www.anthropic.com/legal/aup)
+- **重要度**: 6/10
+- **タグ**: claude-code, claude-api
 
 ---
 

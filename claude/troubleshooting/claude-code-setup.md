@@ -8,7 +8,7 @@ tags:
 - mac
 - setup
 date: '2026-03-23'
-updated: '2026-09-27'
+updated: '2026-12-10'
 sources:
 - url: https://qiita.com/juliuse/items/981cee0228c394ffc28f
   title: Claude Codeさいしょのつまずき【claudeコマンドが使えない】
@@ -22,12 +22,28 @@ sources:
 - url: https://qiita.com/homhom44/items/df28cc82f3ecb64ee947
   title: 起動直後に資格情報の取得に失敗する原因と対処まとめ！Claude Code でつまずいたときの切り分けメモ（2026-09-27）
   date: '2026-09-27'
+- url: https://zenn.dev/litalico/articles/7bd7f64a29c7ae
+  title: 大切なClaudeのセッションを、テナント移行で失う前に
+  date: '2026-12-10'
 ---
 
 
 
 
+
 # Claude Code Setup
+
+---
+
+## 2026-12-10
+
+### 大切なClaudeのセッションを、テナント移行で失う前に
+
+Claudeのテナント移行時に、デスクトップアプリの「Code」タブのサイドバーが ~/.claude/projects/ を直接参照せず、アカウント・組織ごとのインデックスを見ているため、バックアップを戻しても過去セッションが表示されない問題を解説した記事。対処として、旧テナントでセッションごとに「決定事項」と「未解決の論点」を分けた引き継ぎメモ(md)を作成し、新テナントで読み込ませる方法を紹介している。さらにCLIの claude --resume を使えば、バックアップした .jsonl セッションをそのまま復元できることも示す。cleanupPeriodDays の設定により30日超のトランスクリプトが起動時に自動削除される点や、cp /. で projects を入れ子にせずコピーする注意点も触れている。
+
+- **ソース**: [Zenn claude](https://zenn.dev/litalico/articles/7bd7f64a29c7ae)
+- **重要度**: 5/10
+- **タグ**: claude-code, setup, mac
 
 ---
 

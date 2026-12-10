@@ -3,6 +3,7 @@ title: Claude Code Hooks
 category: guides
 subcategory: claude-code-hooks
 tags:
+- bugfix
 - claude-code
 - haiku
 - mac
@@ -13,7 +14,7 @@ tags:
 - windows
 - 新機能
 date: '2026-03-23'
-updated: '2026-12-09'
+updated: '2026-12-10'
 sources:
 - url: https://qiita.com/pro-tein/items/49e5dbec705c3497dd51
   title: 【Claude Code】Hooks機能でデスクトップ通知を設定してみた
@@ -76,6 +77,9 @@ sources:
 - url: https://ai-heartland.com/agent/claude-code-self-improvement
   title: Claude Code が失敗から学び、次回の実行で自動検証する仕組み
   date: '2026-12-09'
+- url: https://zenn.dev/r_iguchi/articles/claude-code-hooks-enforce-rules
+  title: CLAUDE.md に書いた「禁止」を hook で強制する — Claude Code のガードレール設計
+  date: '2026-12-10'
 ---
 
 
@@ -97,7 +101,20 @@ sources:
 
 
 
+
 # Claude Code Hooks
+
+---
+
+## 2026-12-10
+
+### CLAUDE.md に書いた「禁止」を hook で強制する — Claude Code のガードレール設計
+
+CLAUDE.md の「禁止」ルールは文章だけではモデルに破られうるため、Claude Code の hook で機械的に止める設計を紹介した記事。PreToolUse で git commit や作業ツリーを戻す操作、開発DBへの書き込みSQLを実行前にブロックし、PostToolUse で空白だけが変わった差分を知らせる。permissions.deny と hook を併用し、ガード故障時は通す fail-open、止める際のメッセージに「迂回せず人に頼む」と書く、といった設計方針を示す。正規表現の誤検知（merge-base など）や、docker exec 経由で実行する PHP スクリプトの中身を検査する工夫など、運用で直し続けた経緯も具体的に解説している。
+
+- **ソース**: [Zenn claudecode](https://zenn.dev/r_iguchi/articles/claude-code-hooks-enforce-rules)
+- **重要度**: 6/10
+- **タグ**: claude-code, prompt, bugfix
 
 ---
 

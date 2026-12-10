@@ -4,11 +4,13 @@ category: ecosystem
 subcategory: ai-safety-policy
 tags:
 - cowork
+- opus
 - performance
 - pricing
 - release
+- 新機能
 date: '2026-04-08'
-updated: '2026-09-15'
+updated: '2026-12-10'
 sources:
 - url: https://the-decoder.com/from-gpt-2-to-claude-mythos-the-return-of-ai-models-deemed-too-dangerous-to-release
   title: 'From GPT-2 to Claude Mythos: The return of AI models deemed ''too dangerous
@@ -25,12 +27,28 @@ sources:
 - url: https://techcrunch.com/2026/09/12/anthropic-ceo-outlines-plan-to-pace-the-frontier
   title: Anthropic CEO outlines plan to slow AI development
   date: '2026-09-15'
+- url: https://www.bbc.com/news/articles/cmg46px4gee7o
+  title: Anthropic tries to block Claude from being used to crack security systems
+  date: '2026-12-10'
 ---
 
 
 
 
+
 # Ai Safety Policy
+
+---
+
+## 2026-12-10
+
+### Anthropic tries to block Claude from being used to crack security systems
+
+Anthropic は、Claude モデルが重要なデジタルセキュリティシステムの突破、特に暗号の解読手法の発展に悪用されるのを防ぐため、サイバーセキュリティ上の保護策を拡充した。チーフアーキテクトの Sam McCandlish 氏が X で、Claude Fable 5.2、Claude Opus 5.5、Claude Mythos 5.2 を対象に安全対策を拡大し、利用ポリシーも更新したと発表した。同氏は数学と暗号分野での AI の能力が急速に向上しており、安全対策もそれに歩調を合わせる必要があると述べている。英国のデジタル政府・データ担当大臣 Ian Murray 氏はこの発表を歓迎し、すべての AI 企業に同様の対応を促した。背景には、AI による新たな脆弱性の悪用への Anthropic と OpenAI の警告や、米 NSA の警告がある。
+
+- **ソース**: [Hacker News Claude](https://www.bbc.com/news/articles/cmg46px4gee7o)
+- **重要度**: 7/10
+- **タグ**: opus, 新機能
 
 ---
 

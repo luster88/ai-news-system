@@ -14,7 +14,7 @@ tags:
 - windows
 - 新機能
 date: '2026-04-26'
-updated: '2026-12-09'
+updated: '2026-12-10'
 sources:
 - url: https://zenn.dev/saytooy_arch/articles/14-zenn-auto-publish-pipeline
   title: Zenn自動公開パイプラインをclaude -pで構築した話
@@ -61,6 +61,9 @@ sources:
 - url: https://zenn.dev/harieshokunin/articles/voicevox-melt-video-build
   title: 編集ソフトを触らずに、Claude Code と無料ツールで操作説明動画を作って尺を自動で検品した
   date: '2026-12-09'
+- url: https://zenn.dev/genda_jp/articles/9fc84b211ed00b
+  title: 判断は人に、実行はAIに。Agent SkillsとMagicPod MCPサーバーで実現するバッチ分析の自動化
+  date: '2026-12-10'
 ---
 
 
@@ -76,7 +79,20 @@ sources:
 
 
 
+
 # Workflow Automation
+
+---
+
+## 2026-12-10
+
+### 判断は人に、実行はAIに。Agent SkillsとMagicPod MCPサーバーで実現するバッチ分析の自動化
+
+GENDAのQA担当者が、ClaudeのAgent SkillsとMagicPod MCPサーバーを使ったバッチ実行結果レビューを、スケジュール済みタスクによる定期実行へ発展させた事例を紹介している。実行は自動化しつつ、最終判断は人が行う設計を維持している。刷新されたMagicPod MCPサーバーから実行ログ・失敗時画面・過去履歴などを読み取り専用で取得し、失敗ケースごとに4種類のラベルと見解を付与する。AIが「分からない」と言える「判断保留」ラベルを設け、誤判定を防ぐ設計にも触れている。
+
+- **ソース**: [Zenn mcp](https://zenn.dev/genda_jp/articles/9fc84b211ed00b)
+- **重要度**: 5/10
+- **タグ**: mcp, claude-code, 新機能
 
 ---
 

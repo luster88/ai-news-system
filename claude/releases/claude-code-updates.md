@@ -15,7 +15,7 @@ tags:
 - sonnet
 - 新機能
 date: 2026-03-23
-updated: '2026-12-09'
+updated: '2026-12-10'
 sources:
 - url: https://github.com/anthropics/claude-code/releases
   title: Claude Code GitHub Releases
@@ -133,7 +133,11 @@ sources:
 - url: https://github.com/anthropics/claude-code/releases/tag/v2.1.340
   title: v2.1.340
   date: '2026-12-09'
+- url: https://github.com/anthropics/claude-agent-sdk-typescript/releases/tag/v0.3.341
+  title: v0.3.341
+  date: '2026-12-10'
 ---
+
 
 
 
@@ -212,6 +216,20 @@ Claude Code の主要なリリース・機能追加を時系列で記録する�
 
 - [セットアップガイド](../guides/setup.md)
 - [ツール比較](../tools/comparison.md)
+
+---
+
+## 2026-12-10
+
+### v0.3.341
+
+変更点: Claude Agent SDK TypeScript v0.3.341 では、モデルリクエストや Claude apps ゲートウェイへのリクエストに HTTP ヘッダーを追加する customHeadersHelper 設定（JSON でヘッダーを出力するコマンド）が加わりました。Linux/WSL でサンドボックスが有効なのに起動できない場合の警告も追加されました（stream-json 出力では会話内メッセージ、それ以外では stderr）。managed settings のマーケットプレイスやプラグインをインストールできない場合も stderr に出力されます。agents オプション内に無効な定義が1つあると全エージェントが読み込まれなくなる不具合は修正され、有効なものは読み込まれて警告に問題点が一覧表示されます。forkSession 付きの resumeSessionAt が圧縮（compaction）前のメッセージで失敗する問題も修正されました。init メッセージの plugin_errors は、未インストールのため欠けている managed プラグインも列挙するようになりました。Claude Code v2.1.341 と同等になりました。
+影響: plugin_errors の対象拡大により、これを使ったチェックが新たに失敗する場合があります。stderr を stdout に統合しているアプリには、新しい警告行が表示されます。agents の読み込みと、圧縮後のセッションのフォーク再開は、より安定して動作するようになります。
+必要な対応: plugin_errors を判定に使っている場合は、managed プラグインやマーケットプレイスが正しくインストールされているか確認し、チェックロジックを見直してください。stderr を stdout に統合している場合は、新しい警告出力が処理を妨げないか確認してください。それ以外の変更に必須の対応はありません。
+
+- **ソース**: [Claude Agent SDK TS Releases](https://github.com/anthropics/claude-agent-sdk-typescript/releases/tag/v0.3.341)
+- **重要度**: 6/10
+- **タグ**: claude-code, release, 新機能
 
 ---
 
