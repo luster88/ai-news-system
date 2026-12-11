@@ -6,12 +6,13 @@ tags:
 - claude-code
 - claude-console
 - cowork
+- opus
 - performance
 - prompt
 - setup
 - 新機能
 date: '2026-04-11'
-updated: '2026-12-08'
+updated: '2026-12-11'
 sources:
 - url: https://ai-heartland.com/explain/claude-code-best-practice-guide-2026
   title: Claude Codeベストプラクティス完全ガイド2026年版｜使い方・Tips・効率化テクニック集
@@ -70,6 +71,9 @@ sources:
 - url: https://zenn.dev/aoken/articles/177ba4efd94977
   title: Claude Code の .claude/rules/ をやめて全部 Skills に寄せようと思ったけど、思い直した話
   date: '2026-12-08'
+- url: https://qiita.com/sc-nakamura/items/0534fa6da8b7b8292cd7
+  title: Claude公式ブログに従えば最強の開発環境ができる説
+  date: '2026-12-11'
 ---
 
 
@@ -89,7 +93,20 @@ sources:
 
 
 
+
 # Claude Code Best Practices
+
+---
+
+## 2026-12-11
+
+### Claude公式ブログに従えば最強の開発環境ができる説
+
+Claude公式ブログ（claude.dev）の2026年内の記事から、開発環境の構築に使える5本を選んで整理した記事です。対象は、Claude Codeチームによるコードレビューの自動化、モデル選択（基本はOpus 5.5のmedium）、検証（verification）の仕組み、Claude Approvalsによるリスクベースの承認、不要になったエージェントハーネス構造の見直しです。いずれも「何をしているか」は詳しい一方、CLAUDE.md・REVIEW.md・hooksといった設定ファイルの中身はほとんど載っていないため、筆者が架空の請求管理Webアプリ（TypeScript/Next.js/PostgreSQL）を題材に具体例を用意する予定です。設定ファイルの書式は公式ドキュメントで確認済みですが、ルールの文面やスクリプトは筆者の作成例で動作は未検証です。Code Review for Claude CodeとClaude ApprovalsはTeam/Enterprise向けで、Approvalsは2026年12月時点でパブリックベータです。
+
+- **ソース**: [Qiita claudecode](https://qiita.com/sc-nakamura/items/0534fa6da8b7b8292cd7)
+- **重要度**: 5/10
+- **タグ**: claude-code, opus, prompt
 
 ---
 

@@ -12,7 +12,7 @@ tags:
 - sonnet
 - 新機能
 date: '2026-06-29'
-updated: '2026-12-10'
+updated: '2026-12-11'
 sources:
 - url: https://qiita.com/moha0918_/items/8bd90fc2c1391c4769a1
   title: Claude Code v0.2.21〜v2.1.195｜CLIからマルチエージェント基盤への全履歴｜毎日Changelog解説
@@ -62,6 +62,9 @@ sources:
 - url: https://github.com/anthropics/claude-code/releases/tag/v2.1.341
   title: v2.1.341
   date: '2026-12-10'
+- url: https://github.com/anthropics/claude-code/releases/tag/v2.1.345
+  title: v2.1.345
+  date: '2026-12-11'
 ---
 
 
@@ -79,7 +82,22 @@ sources:
 
 
 
+
 # Claude Code Changelog
+
+---
+
+## 2026-12-11
+
+### v2.1.345
+
+変更点: ワークフローの失敗・中断後の再開（/workflows で p キー）、フルスクリーンでの Shift-click テキスト選択、fast モードの利用クレジット消費通知、暗号解析と判定されたメッセージでの自動モデル切替（Fable 5.2→5.1、Opus 5.5→5）を追加。Vertex AI の Workforce Identity と Foundry の Microsoft Entra ID による /login、管理設定 permissions.webFetchAllowRulesSkipAsk と sandbox.allowManagedExcludedCommandsOnly、フックへの model と context_window_size の追加、OpenTelemetry の canonical_model などの拡張も含まれる。Bedrock/Vertex でリージョンや [1m] 設定の不整合に対する警告も追加された。修正では、Node.js 18/20 で npm install すると古い 2.1.197 が入る問題、MCP ツールが大きすぎて「Prompt is too long」から抜け出せない問題、MCP サーバーの設定修正後に最大15分スキップされる問題やスリープ復帰時のタイムアウト、Claude Code 停止時に無関係なプログラムが終了される問題が解消された。
+影響: 企業管理環境での認証や権限管理が柔軟になり、監視・テレメトリの精度が向上する。MCP 利用時の安定性とインストールの信頼性も改善される。暗号解析と判定された場合は、より低いバージョンのモデルへ自動で切り替わる。
+必要な対応: 特になし。Node.js 18/20 で古い版が入っていた場合は再インストールで最新版を取得する。fast モード利用者は利用クレジットを消費する点に注意する。
+
+- **ソース**: [Claude Code Releases](https://github.com/anthropics/claude-code/releases/tag/v2.1.345)
+- **重要度**: 7/10
+- **タグ**: claude-code, release, mcp
 
 ---
 

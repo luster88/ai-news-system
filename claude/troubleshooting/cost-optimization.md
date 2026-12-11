@@ -3,12 +3,13 @@ title: Cost Optimization
 category: troubleshooting
 subcategory: cost-optimization
 tags:
+- claude-api
 - claude-code
 - haiku
 - performance
 - pricing
 date: '2026-06-03'
-updated: '2026-10-07'
+updated: '2026-12-11'
 sources:
 - url: https://qiita.com/yurukusa/items/fb434ab7d0cb72bc3af2
   title: Claude Codeのスキルを95個入れていたのに、実際に動いていたのは数個だった——使われないスキルの見つけ方
@@ -19,11 +20,27 @@ sources:
 - url: https://qiita.com/suwa_nobu/items/be41c19295ef0e58e7f2
   title: Claude Code の Explore は、いつの間にか Haiku から本体と同じモデルに変わっていた。戻すと費用は21〜35%減
   date: '2026-10-07'
+- url: https://zenn.dev/hiroyamayu/articles/workflow-loop-api-balance
+  title: 書類 1 枚で、AI の API 残高 5 ドルを使い切った（ワークフローのループ）
+  date: '2026-12-11'
 ---
 
 
 
+
 # Cost Optimization
+
+---
+
+## 2026-12-11
+
+### 書類 1 枚で、AI の API 残高 5 ドルを使い切った（ワークフローのループ）
+
+Paperless-ngx と AI（Gemini・Claude）で書類のタイトルやタグを自動付与する仕組みで、「更新時」トリガーのワークフローがループし、書類1枚で Claude API の残高5ドルを使い切った事例の報告。AI 自身がタグを書き換えて書類が更新され、それがまたトリガーになることが原因だった。対策として、1回しか動かない「追加時」トリガーへの一本化、通信せずに収束を確かめる自己テスト、見張りスクリプトによる停止と通知を導入した。最終的に効いたのは API の自動チャージをオフにしていたことで、月の支出上限やプリペイドカードの利用も勧めている。
+
+- **ソース**: [Zenn claude](https://zenn.dev/hiroyamayu/articles/workflow-loop-api-balance)
+- **重要度**: 4/10
+- **タグ**: claude-api, pricing
 
 ---
 

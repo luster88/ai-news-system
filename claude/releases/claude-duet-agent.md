@@ -4,12 +4,13 @@ category: releases
 subcategory: claude-duet-agent
 tags:
 - claude-api
+- claude-code
 - cowork
 - opus
 - release
 - 新機能
 date: '2026-10-22'
-updated: '2026-11-15'
+updated: '2026-12-11'
 sources:
 - url: https://www.reddit.com/r/ClaudeAI/comments/1xbwkgf/claude_duet_anthropic_just_casually_dropped_the
   title: 'Claude Duet: Anthropic just casually dropped the personal assistant calling
@@ -28,12 +29,42 @@ sources:
 - url: https://ai-heartland.com/explain/claude-duet
   title: Claude Duetとは｜日本で使える？始め方・料金・できること・安全性・Claude Codeとの違い
   date: '2026-11-15'
+- url: https://the-decoder.com/anthropic-officially-launches-claude-duet-in-more-than-150-countries-without-a-waitlist
+  title: Anthropic officially launches Claude Duet in more than 150 countries without
+    a waitlist
+  date: '2026-12-11'
+- url: https://zenn.dev/peoplex_blog/articles/claude-duet-overview
+  title: Claude Duet 提供開始！Claude Code との連携と /loop との違いを調べてみた
+  date: '2026-12-11'
 ---
 
 
 
 
+
 # Claude Duet Agent
+
+---
+
+## 2026-12-11
+
+### Anthropic officially launches Claude Duet in more than 150 countries without a waitlist
+
+Anthropicは、ワークエージェント「Claude Duet」のリサーチプレビューを終了し、待機リストなしで150以上の国に正式提供を開始した。Claude Opus 5.5を標準モデルとし、クラウド上に専用のブラウザとコンピュータを備えるため、ユーザーが不在でも作業を続けられる。メール・カレンダー・チャットを監視して自律的にタスクを開始し、毎朝のブリーフィングや緊急依頼の検知、承認用ドラフトの作成を行う。iOS、Android、Mac、Webで利用でき、対象はPro、Max、Ultra、Teamの購読者。EEA、英国、スイスは未提供で時期も未定であり、Enterpriseはプライベートベータを申請する形となる。
+
+- **ソース**: [The Decoder Claude](https://the-decoder.com/anthropic-officially-launches-claude-duet-in-more-than-150-countries-without-a-waitlist)
+- **重要度**: 9/10
+- **タグ**: 新機能, opus, release
+
+---
+
+### Claude Duet 提供開始！Claude Code との連携と /loop との違いを調べてみた
+
+Anthropic の Claude Duet が2026年12月10日（米国時間）にウェイトリストなしで正式提供され、日本でも Pro、Max、Ultra、Team プランで追加料金なしで使える。Duet は頼まれる前に自分から動くエージェントで、クラウド上の専用 PC とブラウザで作業するため、アプリを閉じても処理が続く。Gmail、Slack、Notion など 15,000 以上のコネクタに対応し、自分の Claude Code セッション、Projects、Cowork のタスクにメッセージを送れる。メール送信・支払い・削除のような外部に影響する操作は承認カードで確認を求め、証券取引や口座間送金などは承認しても実行しない。モデルの外で動くチェックなどの安全設計も解説している。著者は公式情報をもとに機能を整理し、Claude Code との連携と /loop との違いも調べている。
+
+- **ソース**: [Zenn claude](https://zenn.dev/peoplex_blog/articles/claude-duet-overview)
+- **重要度**: 8/10
+- **タグ**: 新機能, claude-code, cowork
 
 ---
 

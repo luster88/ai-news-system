@@ -11,7 +11,7 @@ tags:
 - setup
 - 新機能
 date: '2026-04-02'
-updated: '2026-11-13'
+updated: '2026-12-11'
 sources:
 - url: https://ai-heartland.com/news/cursor-firecrawl-mcp-aiagent
   title: Cursor × Firecrawl MCPで任意ウェブサイト複製が可能に。AIAgent強化
@@ -35,6 +35,9 @@ sources:
 - url: https://ai-heartland.com/tool/yogurt
   title: Yogurtとは｜Granolaの代わりになる無料OSS、会議の文字起こしと要約をローカルだけで完結させる
   date: '2026-11-13'
+- url: https://qiita.com/na-tamura/items/59c5206f24de24ab3bd5
+  title: 【本気で学ぶOCI】Autonomous AI DatabaseのMCPサーバーをClaude Codeで使ってみた
+  date: '2026-12-11'
 ---
 
 
@@ -43,7 +46,20 @@ sources:
 
 
 
+
 # Mcp Integration
+
+---
+
+## 2026-12-11
+
+### 【本気で学ぶOCI】Autonomous AI DatabaseのMCPサーバーをClaude Codeで使ってみた
+
+Oracle Autonomous AI Database に組み込まれた MCP サーバーを Claude Code から接続して試した Qiita の記事。フリーフォーム・タグ adb$feature で MCP サーバーを有効化し、DBMS_CLOUD_AI_AGENT.CREATE_TOOL で RUN_QUERY と RUN_STATEMENT のツールを登録して、OAuth（DCR）でログインする流れを説明している。料金の集計は SQL の結果と一致した。一方、表の削除を確認なしで依頼すると DROP 文まで投げられたが、DB 側の権限（ORA-01031）で拒否された。AI に DB を触らせる際は、サインインするユーザーの権限を最小限に絞ることが重要だと結論づけている。
+
+- **ソース**: [Qiita claudecode](https://qiita.com/na-tamura/items/59c5206f24de24ab3bd5)
+- **重要度**: 5/10
+- **タグ**: claude-code, mcp, claude-api
 
 ---
 

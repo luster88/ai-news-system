@@ -7,10 +7,11 @@ tags:
 - cowork
 - opus
 - performance
+- pricing
 - sonnet
 - 新機能
 date: '2026-04-18'
-updated: '2026-09-24'
+updated: '2026-12-11'
 sources:
 - url: https://www.reddit.com/r/ClaudeAI/comments/1sp1mzs/look_how_they_massacred_my_boy
   title: Look how they massacred my boy
@@ -37,6 +38,9 @@ sources:
 - url: https://www.reddit.com/r/ClaudeAI/comments/1wo9lbs/opus_55_is_the_new_46
   title: OPUS 5.5 IS THE NEW 4.6!
   date: '2026-09-24'
+- url: https://institute.anthropic.com/your-thoughts-on-ai
+  title: What 490k people told Anthropic they want from AI
+  date: '2026-12-11'
 ---
 
 
@@ -46,7 +50,20 @@ sources:
 
 
 
+
 # Community Feedback
+
+---
+
+## 2026-12-11
+
+### What 490k people told Anthropic they want from AI
+
+Anthropic Institute が、約49万人の回答者に「Anthropic は何を変えるべきか」を尋ねた調査の結果を公開した。回答は大きく「AIをより安全にする」と「AIへのアクセスを広げる」の2つに分かれた。世界全体では安全性向上が最多の要望で、北米・欧州・東アジアでも同様だった。一方、アフリカやラテンアメリカでは「アクセス改善」が最多で、サハラ以南アフリカでは北米の4倍の人が「AIは高すぎる」と回答した。
+
+- **ソース**: [Hacker News Claude](https://institute.anthropic.com/your-thoughts-on-ai)
+- **重要度**: 4/10
+- **タグ**: pricing
 
 ---
 

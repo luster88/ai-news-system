@@ -5,12 +5,13 @@ subcategory: claude-code-breaking-changes
 tags:
 - bugfix
 - claude-code
+- mcp
 - release
 - setup
 - windows
 - 新機能
 date: '2026-11-05'
-updated: '2026-12-09'
+updated: '2026-12-11'
 sources:
 - url: https://qiita.com/picnic/items/6984d8e59c0e8b52dfab
   title: Claude Code v2.1.318 破壊的変更まとめ：ランナーログ・IDE拡張・deniedMcpServers
@@ -24,11 +25,47 @@ sources:
 - url: https://qiita.com/picnic/items/743e6af250b8f747de8b
   title: Claude Code v2.1.340 破壊的変更まとめ：mv確認必須化とrunner課金変更
   date: '2026-12-09'
+- url: https://dev.classmethod.jp/articles/20261210-cc-updates-v2-1-341
+  title: Claude Code v2.1.341 の主要アップデート - sandbox が保存済みログイン情報を既定で読まない変更と customHeadersHelper
+    の追加
+  date: '2026-12-11'
+- url: https://dev.classmethod.jp/articles/20261209-cc-updates-v2-1-340
+  title: Claude Code v2.1.340 の主要アップデート - accept edits モードの mv 確認と lockedEffortLevel
+    追加
+  date: '2026-12-11'
 ---
 
 
 
+
 # Claude Code Breaking Changes
+
+---
+
+## 2026-12-11
+
+### Claude Code v2.1.341 の主要アップデート - sandbox が保存済みログイン情報を既定で読まない変更と customHeadersHelper の追加
+
+変更点: Claude Code v2.1.341（2026-12-09公開）は90件の変更を含み、新設定 customHeadersHelper が追加された。これはモデルへのリクエストに HTTP ヘッダーを付与するコマンドを指定する設定で、短時間有効なトークンを要求するゲートウェイ向け。ヘッダーは5分または JWT 期限の30秒前に再取得される。また sandbox 化されたコマンドが保存済みの SSH やクラウドのログイン情報を既定で読まなくなり、claude -p は別アカウントや別 API キーで始めたセッションを続ける前に停止する（段階的に展開中）。
+影響: sandbox を有効にして aws や ssh を使っている環境では、アップデート後に資格情報が見つからず失敗する可能性がある。claude -p を使う自動化も、別アカウントのセッション再開時に止まる場合がある。CHANGELOG に breaking の明記はないが、既存の設定や自動化の見直しが必要になりうる変更が9件ある。
+必要な対応: sandbox 内で資格情報が必要な場合は、sandbox.filesystem.allowRead に対象パスを追加するか、sandbox.credentials.preset を "none" に設定する。claude -p で別アカウントのセッションを続けるには --allow-account-switch か CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1 を指定する。短時間有効なトークンを使うゲートウェイの管理者は、customHeadersHelper の導入を検討する。
+
+- **ソース**: [DevelopersIO claude-code](https://dev.classmethod.jp/articles/20261210-cc-updates-v2-1-341)
+- **重要度**: 8/10
+- **タグ**: claude-code, release, 新機能
+
+---
+
+### Claude Code v2.1.340 の主要アップデート - accept edits モードの mv 確認と lockedEffortLevel 追加
+
+変更点: Claude Code v2.1.340 では計75件の変更が入った（追加8件、修正44件、改善9件、変更14件）。管理設定に lockedEffortLevel が追加され、Gateway には managed.require_loaded_settings と、サインイン・IPアドレス・User-Agent の監査イベントが加わった。accept edits モードでは mv の実行ごとに確認が入るようになり、auto モードでは安全チェックが問題を検出した場合、許可ルールがあっても MCP サーバーのブラウザ操作（Playwright のクリックなど）をブロックする。
+影響: accept edits モードのヘッドレス・バックグラウンド・スケジュール実行では、許可ルールがないと mv が実行されなくなる。Playwright などの MCP でブラウザ操作を自動化している場合、auto モードでブロックされる場面が出る。自動化の利用者への影響が大きい。
+必要な対応: ヘッドレス実行などで mv を使う場合は Bash(mv *) などの許可ルールを追加する。auto モードで MCP のブラウザ操作を自動化している場合は挙動を確認する。組織管理者は lockedEffortLevel と managed.require_loaded_settings の導入を検討する。
+（補足: Claude Managed Agents と Claude Tag がベータ版で Workload Authorization Grants に対応した。）
+
+- **ソース**: [DevelopersIO claude-code](https://dev.classmethod.jp/articles/20261209-cc-updates-v2-1-340)
+- **重要度**: 7/10
+- **タグ**: claude-code, release, mcp
 
 ---
 

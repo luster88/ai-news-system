@@ -14,7 +14,7 @@ tags:
 - windows
 - 新機能
 date: '2026-03-23'
-updated: '2026-12-10'
+updated: '2026-12-11'
 sources:
 - url: https://qiita.com/pro-tein/items/49e5dbec705c3497dd51
   title: 【Claude Code】Hooks機能でデスクトップ通知を設定してみた
@@ -80,6 +80,12 @@ sources:
 - url: https://zenn.dev/r_iguchi/articles/claude-code-hooks-enforce-rules
   title: CLAUDE.md に書いた「禁止」を hook で強制する — Claude Code のガードレール設計
   date: '2026-12-10'
+- url: https://zenn.dev/ai_ops_memo/articles/3df2b0fe2e69ae
+  title: Claude Codeの rm -rf・git push の前で「許可しますか？」を出すフック（PreToolUse）
+  date: '2026-12-11'
+- url: https://zenn.dev/ai_ops_memo/articles/cb5dd3e0710e14
+  title: Claude Codeに証拠なしの「やりました」を言わせないStopフック
+  date: '2026-12-11'
 ---
 
 
@@ -102,7 +108,30 @@ sources:
 
 
 
+
 # Claude Code Hooks
+
+---
+
+## 2026-12-11
+
+### Claude Codeの rm -rf・git push の前で「許可しますか？」を出すフック（PreToolUse）
+
+Claude Code の PreToolUse フックで、rm -rf・git push・外部への curl -X POST といった「消す・送る」コマンドの直前に、人へ「許可しますか？」を出させる方法を紹介する記事。最初の版は exit 2 でコマンドを止めていたが、人が会話で許可しても同じコマンドが再度ブロックされる問題があった。そこで JSON で permissionDecision に "ask" を返す方式に作り直し、人が OK すればそのまま実行される形にした。検証では --allowedTools "Bash" を指定していても、フックの "ask" が優先されてコマンドが実行されないことを確認している。なお、止まるのは OUTGOING に列挙した書き方のみで、find -delete などは通る。auto mode 使用時は許可画面の出方が変わる可能性がある。
+
+- **ソース**: [Zenn claudecode](https://zenn.dev/ai_ops_memo/articles/3df2b0fe2e69ae)
+- **重要度**: 5/10
+- **タグ**: claude-code, bugfix, setup
+
+---
+
+### Claude Codeに証拠なしの「やりました」を言わせないStopフック
+
+Claude Codeが実際には何も作業していないのに「保存しました」「完了しました」と返答する問題を、Stopフックで防ぐ実装例を紹介した記事。そのターンで一度もツール（ファイル編集やコマンド）を使っていないのに完了を示す語が最後の返事に含まれる場合のみ、返事を止めて言い直させる。transcript_pathのJSONLからは最後の返事が読めず素通りしたため、入力の last_assistant_message を使うよう修正した点が主なハマりどころ。なお、関係ないツールを使った場合や「保存済みです」など未登録の言い回しは検知できず、stop_hook_activeによる無限ループ防止とのトレードオフもある。
+
+- **ソース**: [Zenn claudecode](https://zenn.dev/ai_ops_memo/articles/cb5dd3e0710e14)
+- **重要度**: 5/10
+- **タグ**: claude-code, prompt, mac
 
 ---
 

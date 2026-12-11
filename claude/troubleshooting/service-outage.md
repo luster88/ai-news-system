@@ -8,9 +8,10 @@ tags:
 - claude-code
 - claude-console
 - cowork
+- opus
 - performance
 date: '2026-03-25'
-updated: '2026-12-08'
+updated: '2026-12-11'
 sources:
 - url: https://www.reddit.com/r/ClaudeAI/comments/1s3b9fi/claude_status_update_elevated_errors_on_claudeai
   title: 'Claude Status Update : Elevated Errors on claude.ai on 2026-03-25T13:45:25.000Z'
@@ -53,6 +54,10 @@ sources:
 - url: https://status.claude.com/incidents/ghh37vs48662
   title: Elevated errors for multiple models
   date: '2026-12-08'
+- url: https://status.claude.com/incidents/ny2cxjf1b0hr
+  title: Elevated errors for Claude Fable 5.2, Claude Mythos 5.2 and Claude Opus 5.5
+    fast mode
+  date: '2026-12-11'
 ---
 
 
@@ -65,7 +70,20 @@ sources:
 
 
 
+
 # Service Outage
+
+---
+
+## 2026-12-11
+
+### Elevated errors for Claude Fable 5.2, Claude Mythos 5.2 and Claude Opus 5.5 fast mode
+
+Claude Status にて、Claude Fable 5.2、Claude Mythos 5.2、Claude Opus 5.5 の高速モード（fast mode）でエラー率が上昇するインシデントが報告されました。本文にはタイトル以外の詳細情報（原因、影響範囲、発生時間、復旧状況）が含まれておらず、具体的な内容は確認できません。これらのモデルを利用中のユーザーは、API 呼び出しの失敗やリトライの増加が起こる可能性があるため、公式ステータスページで最新の状況を確認する必要があります。
+
+- **ソース**: [Claude Status](https://status.claude.com/incidents/ny2cxjf1b0hr)
+- **重要度**: 4/10
+- **タグ**: claude-api, opus, bugfix
 
 ---
 

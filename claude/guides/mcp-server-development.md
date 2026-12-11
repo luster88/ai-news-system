@@ -7,8 +7,9 @@ tags:
 - mcp
 - performance
 - setup
+- 新機能
 date: '2026-04-07'
-updated: '2026-09-09'
+updated: '2026-12-11'
 sources:
 - url: https://ai-heartland.com/explain/mcp-server-build-guide
   title: MCPサーバーの作り方2026年完全ガイド：TypeScript・Python両対応チュートリアル
@@ -28,6 +29,9 @@ sources:
 - url: https://qiita.com/iswk/items/51c1db23cef26b83fdd5
   title: MCPって何？状態からClaudeCodeと一緒にMCPサーバーを実装してみた
   date: '2026-09-09'
+- url: https://zenn.dev/tranxision_miku/articles/mcp-oauth-dcr-to-cimd
+  title: MCP の OAuth は DCR から CIMD へ——2026 年改定で実装がどう変わるか
+  date: '2026-12-11'
 ---
 
 
@@ -35,7 +39,20 @@ sources:
 
 
 
+
 # Mcp Server Development
+
+---
+
+## 2026-12-11
+
+### MCP の OAuth は DCR から CIMD へ——2026 年改定で実装がどう変わるか
+
+MCP の認可仕様の 2026-07-28 改定で、従来のクライアント登録方式 DCR（RFC 7591）が非推奨となり、CIMD（Client ID Metadata Documents）が推奨方式になったことを解説する記事。CIMD ではクライアントが自分のドメインの HTTPS URL にメタデータ JSON を公開し、その URL が client_id となる。認可サーバーが任意の URL をフェッチするため SSRF 経路になりやすく、https 限定、プライベート IP・リンクローカル・ループバックの拒否（リダイレクト先でも再判定）、client_id の完全一致検証、有効期限つきキャッシュなどの対策が必要と述べている。実装面では当面「CIMD 優先、DCR フォールバック」の二段構えが現実的としている。著者の自作 MCP ゲートウェイ MCP Forge の実装経験に基づくが、末尾には自社製品の宣伝も含まれる。
+
+- **ソース**: [Zenn mcp](https://zenn.dev/tranxision_miku/articles/mcp-oauth-dcr-to-cimd)
+- **重要度**: 6/10
+- **タグ**: mcp, 新機能, setup
 
 ---
 

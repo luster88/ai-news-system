@@ -13,9 +13,10 @@ tags:
 - release
 - setup
 - sonnet
+- vscode
 - 新機能
 date: 2026-03-23
-updated: '2026-12-10'
+updated: '2026-12-11'
 sources:
 - url: https://github.com/anthropics/claude-code/releases
   title: Claude Code GitHub Releases
@@ -136,7 +137,11 @@ sources:
 - url: https://github.com/anthropics/claude-agent-sdk-typescript/releases/tag/v0.3.341
   title: v0.3.341
   date: '2026-12-10'
+- url: https://dev.classmethod.jp/articles/20261211-cc-updates-v2-1-345
+  title: Claude Code v2.1.345 の主要アップデート - Claude Duet と Claude Code の連携
+  date: '2026-12-11'
 ---
+
 
 
 
@@ -216,6 +221,20 @@ Claude Code の主要なリリース・機能追加を時系列で記録する�
 
 - [セットアップガイド](../guides/setup.md)
 - [ツール比較](../tools/comparison.md)
+
+---
+
+## 2026-12-11
+
+### Claude Code v2.1.345 の主要アップデート - Claude Duet と Claude Code の連携
+
+変更点: Claude Code v2.1.345（2026-12-10公開）は105件の変更（追加16、修正52、改善11、変更26）。/workflows で失敗・停止したワークフローを p キーで再開でき、完了済みエージェントは再実行されない。VS Code拡張にターミナルコマンド出力と開いているタブを参照するツールが追加された。/login で Workforce Identity（Vertex AI）と Microsoft Entra ID（Foundry）のサインインに対応し、gcloud や az によるサインインを置き換える。同日、Claude Duet がリサーチプレビューを終了し、Pro・Max・Ultra・Team プランで利用可能になった。Duet から Claude Code のセッションを開始でき、Auto mode がメッセージをチェックする。
+影響: CHANGELOG に breaking と明記された変更が6件あり、そのうち5件はセルフホストランナー向け。v2.1.342〜344 は存在せず、2026-12-11 時点で v2.1.345 は dist-tag next で、latest は v2.1.341。ターミナル出力の参照ツールは秘密情報が含まれる可能性がある。Duet は EEA・英国・スイスでは対象外。
+必要な対応: Workforce Identity を使う組織の管理者は、利用者が更新する前にリダイレクトアドレスを ID プロバイダーに登録すること。VS Code 拡張のターミナル・タブ参照ツールは、許可ルールで確認を求めるか無効にするかを事前に決める。セルフホストランナー利用者は破壊的変更を確認すること。
+
+- **ソース**: [DevelopersIO claude-code](https://dev.classmethod.jp/articles/20261211-cc-updates-v2-1-345)
+- **重要度**: 7/10
+- **タグ**: claude-code, release, vscode
 
 ---
 

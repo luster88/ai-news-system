@@ -10,7 +10,7 @@ tags:
 - setup
 - windows
 date: '2026-03-29'
-updated: '2026-11-09'
+updated: '2026-12-11'
 sources:
 - url: https://qiita.com/kan2530/items/fbac7254b3375a9fe690
   title: 【実体験】Claude Cowork（Windows）セットアップ時に仮想化が有効にできなかった話とBIOS設定での解決方法
@@ -30,6 +30,9 @@ sources:
 - url: https://qiita.com/takamatt_ai/items/d745c1c432add1d63590
   title: Mac で使っている Claude Code のフックを Windows に持っていくと動かない所(python3・matcher の PowerShell・試しの入力はファイル経由・BOM)
   date: '2026-11-09'
+- url: https://zenn.dev/charge0315/articles/windows-claude-code-ship-watch
+  title: Windows の Claude Code で /ship を打つと、PR の見守り（ウォッチ）が始まらない
+  date: '2026-12-11'
 ---
 
 
@@ -37,7 +40,20 @@ sources:
 
 
 
+
 # Setup Windows
+
+---
+
+## 2026-12-11
+
+### Windows の Claude Code で /ship を打つと、PR の見守り（ウォッチ）が始まらない
+
+Windows 11 の Claude Code 2.1.336 で /ship low を実行すると、PR は作成されるものの、その後の PR 見守り（ウォッチ）が開始されない現象を報告した記事。公式ドキュメントにも「On native Windows, no watch starts.」と記載されており、native Windows ではレビューのみ実行できる仕様とされている。ウォッチが始まらないと、レビューで見つかった欠陥は手元の作業ツリーでのみ修正され、push 済みの PR には反映されないため、気づかずにマージすると修正前のコードが入る危険がある。詳細な画面キャプチャや点検表は note の記事に掲載されている。
+
+- **ソース**: [Zenn claudecode](https://zenn.dev/charge0315/articles/windows-claude-code-ship-watch)
+- **重要度**: 5/10
+- **タグ**: claude-code, windows, bugfix
 
 ---
 

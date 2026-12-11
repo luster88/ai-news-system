@@ -14,7 +14,7 @@ tags:
 - sonnet
 - 新機能
 date: '2026-04-08'
-updated: '2026-12-10'
+updated: '2026-12-11'
 sources:
 - url: https://www.reddit.com/r/ClaudeAI/comments/1sfzcyk/official_anthropic_introduces_claude_managed
   title: 'Official: Anthropic introduces Claude Managed Agents, everything you need
@@ -141,6 +141,12 @@ sources:
 - url: https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.19.0
   title: v2.19.0
   date: '2026-12-10'
+- url: https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.20.0
+  title: v2.20.0
+  date: '2026-12-11'
+- url: https://github.com/anthropics/claude-agent-sdk-typescript/releases/tag/v0.3.345
+  title: v0.3.345
+  date: '2026-12-11'
 ---
 
 
@@ -170,7 +176,34 @@ sources:
 
 
 
+
 # Claude Api
+
+---
+
+## 2026-12-11
+
+### v2.20.0
+
+変更点: Anthropic Python SDK v2.20.0 では、使用量・コストレポートに claude.ai Project と Project タグによる絞り込み・グルーピングが追加された。Admin API が Project タグに対応し、ベータのテレメトリ送信先に delivery_health.traces が加わった。クライアントは union レスポンスで作成されたリソースの ID をスパンに記録するようになった。ドキュメントでは、プラグインの警告と reach の説明の修正、使用量レポートの遡及上限 456 日の明記、分析カウントの説明の簡素化が行われた。linked_billing_required が返される条件の説明も明確化された。内部ではテストの不安定性の解消などの改善も入った。
+影響: Admin API や使用量・コストレポートを使う利用者は、Project 単位やタグ単位でコストを集計・分析できる。既存コードの動作に影響する破壊的変更の記載はない。
+必要な対応: 必須の対応はなし。Project タグによる絞り込みやテレメトリの delivery_health.traces を使いたい場合は、v2.20.0 へアップデートする。また、使用量レポートは開始日を最大 456 日前までしか指定できない点に注意する。
+
+- **ソース**: [Anthropic SDK Python Releases](https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.20.0)
+- **重要度**: 6/10
+- **タグ**: claude-api, release, 新機能
+
+---
+
+### v0.3.345
+
+変更点: Claude Agent SDK TypeScript v0.3.345 では、settingsDelivery: 'initialize'（インライン設定と sandbox を Claude Code 起動後に送信。Claude Code 2.1.327 以降が必要）、テスト用の alpha モジュール @anthropic-ai/claude-agent-sdk/testing（runSessionStoreConformance）、BaseHookInput への model と context_window フィールド、Settings 型への permissions.webFetchAllowRulesSkipAsk と sandbox.allowManagedExcludedCommandsOnly が追加された。また、ターン開始直後の setModel() が無視される不具合と、ブラウザ SDK がバックグラウンドタスクの進捗を取りこぼす不具合が修正され、Claude Code v2.1.345 との同等性に更新された。
+影響: AskUserQuestion の後に書かれたツール呼び出しは、未開始のものが回答後にスキップ結果となり、事前に開始されるのは読み取り専用ツールのみになる。sandbox オプションでは、option の denyRead 内にあるインライン設定の allowRead が適用されなくなった。settingsDelivery を未設定のままにする使い方と、query() のプロンプトストリームや streamInput() に assistant / compact_boundary メッセージを渡す使い方は非推奨となり、後者は警告が出る。
+必要な対応: settingsDelivery を明示的に設定する（将来の既定値は 'initialize' のため、古い Claude Code を使うアプリは更新するか 'argv' を指定する）。sandbox の allowRead は option 側の allowRead に移す。会話の継続には assistant / compact_boundary メッセージを渡さず resume を使う。
+
+- **ソース**: [Claude Agent SDK TS Releases](https://github.com/anthropics/claude-agent-sdk-typescript/releases/tag/v0.3.345)
+- **重要度**: 7/10
+- **タグ**: claude-api, release, 新機能
 
 ---
 
