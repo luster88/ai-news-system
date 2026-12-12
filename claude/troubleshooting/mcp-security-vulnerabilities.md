@@ -12,7 +12,7 @@ tags:
 - setup
 - windows
 date: '2026-04-06'
-updated: '2026-12-08'
+updated: '2026-12-12'
 sources:
 - url: https://qiita.com/emi_ndk/items/c3b99612ec044e5d612e
   title: 【緊急警告】MCPサーバーが60日で30件のCVE！Azure脆弱性は「認証ゼロ」でCVSS 9.1
@@ -35,6 +35,9 @@ sources:
 - url: https://dev.classmethod.jp/articles/miou-fake-mcp-servers-startup-execution
   title: ツールの承認より前に情報窃取が動いていた。「MIOU」と呼ばれる偽 MCP サーバーに学ぶ、入れる前と入れた後に確かめること
   date: '2026-12-08'
+- url: https://zenn.dev/anderslee2020/articles/9524c8d8067a02
+  title: MCPサーバーで console.log すると本当に壊れる？TypeScript SDK 2.5.0 で4パターン実測
+  date: '2026-12-12'
 ---
 
 
@@ -43,7 +46,20 @@ sources:
 
 
 
+
 # Mcp Security Vulnerabilities
+
+---
+
+## 2026-12-12
+
+### MCPサーバーで console.log すると本当に壊れる？TypeScript SDK 2.5.0 で4パターン実測
+
+stdio 型 MCP サーバーで stdout に書き込むと壊れるとされる通説を、公式 TypeScript SDK 2.5.0 と Node.js 22 で4パターン実測した記事。非JSONの console.log は ReadBuffer が SyntaxError を黙って読み飛ばすため無害だった。JSON 形式のログは Zod の invalid_union エラーが onerror に大量に出るが、接続とツール呼び出しは成功した。環境変数不足による起動直後のクラッシュでは Connection closed しか届かず、原因は stderr にしか出ない。spawn ENOENT は GUI アプリに PATH が渡らないことが典型で、絶対パス指定や Windows での cmd /c 経由が対処になる。挙動はクライアント実装に依存するため、ログは console.error に出す原則は守るべきとしている。
+
+- **ソース**: [Zenn claude](https://zenn.dev/anderslee2020/articles/9524c8d8067a02)
+- **重要度**: 5/10
+- **タグ**: mcp, setup, windows
 
 ---
 

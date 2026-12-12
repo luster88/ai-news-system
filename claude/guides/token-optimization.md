@@ -12,7 +12,7 @@ tags:
 - prompt
 - vscode
 date: '2026-03-22'
-updated: '2026-11-17'
+updated: '2026-12-12'
 sources:
 - url: https://qiita.com/shockpan-web/items/852e962e14bdd2b98e70
   title: バイブコーディングでトークンを溶かさないための2つの工夫
@@ -47,6 +47,9 @@ sources:
 - url: https://zenn.dev/shinai/books/claude-code-saving-automation
   title: Claude Codeの枠がすぐ尽きる人の節約術：実物の設定と、無人実行を98回試してやめた記録
   date: '2026-11-17'
+- url: https://qiita.com/yamadagenki/items/69575945df3003371c9d
+  title: 「少ない言葉で足りるなら、多い言葉はいらない」— Claudeのトークン節約テクニック集（caveman ほか）
+  date: '2026-12-12'
 ---
 
 
@@ -59,7 +62,20 @@ sources:
 
 
 
+
 # Token Optimization
+
+---
+
+## 2026-12-12
+
+### 「少ない言葉で足りるなら、多い言葉はいらない」— Claudeのトークン節約テクニック集（caveman ほか）
+
+Claude Code のトークン消費とレート制限を抑えるテクニック集。中心となるのは、返答を原始人のような短文にするスキル caveman（作者公表値で出力トークン平均約65%削減）と、CLAUDE.md を圧縮する caveman-compress（入力側で約46%削減）。短くなるのは文章部分だけで、コード・コマンド・エラーメッセージや入力・思考トークンは減らない。併せて /context や ccusage での消費の可視化、未使用 MCP サーバーの無効化、CLAUDE.md の軽量化とスキルへの分離、サブエージェントへの調査委任、不要ファイルの読み込み禁止、ログ出力の絞り込みなど実践的な節約策もまとめている。
+
+- **ソース**: [Qiita claude](https://qiita.com/yamadagenki/items/69575945df3003371c9d)
+- **重要度**: 6/10
+- **タグ**: claude-code, mcp, performance
 
 ---
 

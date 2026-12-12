@@ -10,7 +10,7 @@ tags:
 - release
 - 新機能
 date: '2026-10-22'
-updated: '2026-12-11'
+updated: '2026-12-12'
 sources:
 - url: https://www.reddit.com/r/ClaudeAI/comments/1xbwkgf/claude_duet_anthropic_just_casually_dropped_the
   title: 'Claude Duet: Anthropic just casually dropped the personal assistant calling
@@ -36,13 +36,29 @@ sources:
 - url: https://zenn.dev/peoplex_blog/articles/claude-duet-overview
   title: Claude Duet 提供開始！Claude Code との連携と /loop との違いを調べてみた
   date: '2026-12-11'
+- url: https://www.watch.impress.co.jp/docs/news/2164081.html
+  title: アンソロピック、常時稼働AI「Claude Duet」一般提供 日本でも利用可能
+  date: '2026-12-12'
 ---
 
 
 
 
 
+
 # Claude Duet Agent
+
+---
+
+## 2026-12-12
+
+### アンソロピック、常時稼働AI「Claude Duet」一般提供 日本でも利用可能
+
+Anthropicは10日(米国時間)、仕事向けの自律型AIエージェント「Claude Duet」をリサーチプレビューから一般提供へ移行し、日本を含む150カ国以上で利用可能にした。Pro、Max、Ultra、Teamプランが対象で、iOS、Android、Mac、Webから使える。クラウド上の専用コンピュータとブラウザで、ユーザーの離席中もメールやカレンダーを確認して業務を進める。標準モデルは「Claude Opus 5.5」で、Claude Marketplaceの15,000以上のコネクタやプラグインに対応する。確認頻度はプレビュー時から約3分の1に減った。支払いやデータ削除などリスクの高い操作では承認を求め続ける。ClaudeのプロジェクトやClaude Codeとも連携し、Tasksタブでタスクを一元管理できる。EnterpriseプランはEEA、英国、スイスと同様に別扱いで、Enterpriseは申請制のプライベートベータ、EEA・英国・スイスは今後対応予定。
+
+- **ソース**: [Hatena Bookmark Claude](https://www.watch.impress.co.jp/docs/news/2164081.html)
+- **重要度**: 9/10
+- **タグ**: 新機能, claude-code, opus
 
 ---
 

@@ -4,13 +4,14 @@ category: ecosystem
 subcategory: pricing-analysis
 tags:
 - claude-code
+- mcp
 - opus
 - performance
 - pricing
 - sonnet
 - 新機能
 date: '2026-07-01'
-updated: '2026-11-03'
+updated: '2026-12-12'
 sources:
 - url: https://the-decoder.com/claude-sonnet-5-continues-anthropics-pattern-of-hiding-price-increases-behind-unchanged-token-rates
   title: Claude Sonnet 5 continues Anthropic's pattern of hiding price increases behind
@@ -26,12 +27,28 @@ sources:
 - url: https://zenn.dev/syushy4328/articles/claude-cost-per-call-by-model
   title: Claudeを39日で5,522回呼んで、モデル別の実費を測ったら最大2倍だった
   date: '2026-11-03'
+- url: https://zenn.dev/robinmin/articles/cheap-coding-agent-hidden-costs
+  title: 安価なコーディング Agent の隠れたコスト：キャッシュ、ターン単位ルーティング、MCP 互換性
+  date: '2026-12-12'
 ---
 
 
 
 
+
 # Pricing Analysis
+
+---
+
+## 2026-12-12
+
+### 安価なコーディング Agent の隠れたコスト：キャッシュ、ターン単位ルーティング、MCP 互換性
+
+Hacker News では Claude Code のサブスクから OpenRouter 経由の従量課金や安価なオープンウェイトモデルへ移行する議論が増えている。この記事は、モデルの単価が下がってもチーム運用では隠れたコストが生じると指摘する。具体的にはプロンプトキャッシュの失効、ターン単位ルーティングによるブラックボックスなコスト、MCP 互換性の断絶の三つである。OpenRouter のデータでは Agentic リクエストは平均 86,200 トークンで、入力のキャッシュ読み込み率は 91% に達した。GitHub は Copilot Fusion で、長いセッション中にモデルを切り替えると履歴全体が再課金されるため、キャッシュ安定性を制約としてルーティングを設計していると説明している。
+
+- **ソース**: [Zenn mcp](https://zenn.dev/robinmin/articles/cheap-coding-agent-hidden-costs)
+- **重要度**: 5/10
+- **タグ**: pricing, claude-code, mcp
 
 ---
 

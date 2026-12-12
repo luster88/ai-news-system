@@ -8,7 +8,7 @@ tags:
 - setup
 - 新機能
 date: '2026-05-28'
-updated: '2026-11-09'
+updated: '2026-12-12'
 sources:
 - url: https://zenn.dev/masuda_masuo/articles/2026-05-28-mcp-launcher
   title: MCPのクレデンシャルをconfigから追い出す：OSキーストアで一元管理するmcp-launcher
@@ -25,12 +25,28 @@ sources:
 - url: https://ai-heartland.com/security/hexstrike-ai
   title: HexStrike AIとは｜AIに150のセキュリティツールを渡すMCPサーバの中身と危うさ
   date: '2026-11-09'
+- url: https://zenn.dev/tranxision_miku/articles/mcp-governance-problem
+  title: 社内の MCP サーバーが増えたら、誰が統制するのか
+  date: '2026-12-12'
 ---
 
 
 
 
+
 # Mcp Security
+
+---
+
+## 2026-12-12
+
+### 社内の MCP サーバーが増えたら、誰が統制するのか
+
+社内で MCP サーバーが無秩序に増えるとシャドー IT と同様の統制問題が生じるとし、入口の統制・権限の統制・資格情報の置き場・監査の4つの論点を整理している。MCP は読み取りだけでなく実行まで行うため、エージェントに渡した権限がそのまま行動範囲になる点が固有のリスクだと指摘する。筆者は MCP ゲートウェイ「MCP Forge」を開発しており、13 リソース × 27 権限の RBAC を軸に fail-closed で認可し、Admin / Editor / Viewer / Auditor の既定ロールや IdP グループマッピングを備えるという。複数ゲートウェイやベンダー混在時の横断統制、ツール定義の改竄検知（Rug-Pull 対策）は今後の課題としている。自社製品の紹介色はあるが、組織での MCP 運用設計の観点として参考になる。
+
+- **ソース**: [Zenn mcp](https://zenn.dev/tranxision_miku/articles/mcp-governance-problem)
+- **重要度**: 4/10
+- **タグ**: mcp
 
 ---
 

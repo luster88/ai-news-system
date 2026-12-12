@@ -6,11 +6,12 @@ tags:
 - bugfix
 - claude-code
 - cowork
+- mcp
 - prompt
 - sonnet
 - 新機能
 date: '2026-03-31'
-updated: '2026-10-17'
+updated: '2026-12-12'
 sources:
 - url: https://zenn.dev/whipea/articles/e63135d29f8e1f
   title: Claude Codeに課金してみたので、無料プランのAIで作った日記アプリのコードを本気レビューしてもらった
@@ -33,6 +34,9 @@ sources:
 - url: https://qiita.com/NaokiIshimura/items/0a79a9daf29ae7553f14
   title: 【要約】How the Claude Code team does code review ― 「人間のレビュー時間を最小化」する7層の仕組み 🔍
   date: '2026-10-17'
+- url: https://qiita.com/kawagoe6884/items/25d559e90fa522cd1572
+  title: AIが書いたコードを CodeRabbit にレビューさせて 3 ヶ月経過した話
+  date: '2026-12-12'
 ---
 
 
@@ -41,7 +45,20 @@ sources:
 
 
 
+
 # Code Review Workflow
+
+---
+
+## 2026-12-12
+
+### AIが書いたコードを CodeRabbit にレビューさせて 3 ヶ月経過した話
+
+Claude Code でコードを書き、Claude Code でレビューした上で、別の AI である CodeRabbit を PR に付けて 3 ヶ月運用した体験記。Claude のレビューでは出なかった指摘を CodeRabbit が拾い、その約 9 割は妥当だったという。PR 提出前に CLI（公式プラグイン /coderabbit:coderabbit-review）で手元レビューすることでレビュー回数を節約し、他者の PR は Triage と Change Stack で効率よく承認している。Learnings 機能でプロジェクト固有のルールを学習させる運用も紹介されている。
+
+- **ソース**: [Qiita claudecode](https://qiita.com/kawagoe6884/items/25d559e90fa522cd1572)
+- **重要度**: 5/10
+- **タグ**: claude-code, mcp, prompt
 
 ---
 

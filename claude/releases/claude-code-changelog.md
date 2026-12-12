@@ -12,7 +12,7 @@ tags:
 - sonnet
 - 新機能
 date: '2026-06-29'
-updated: '2026-12-11'
+updated: '2026-12-12'
 sources:
 - url: https://qiita.com/moha0918_/items/8bd90fc2c1391c4769a1
   title: Claude Code v0.2.21〜v2.1.195｜CLIからマルチエージェント基盤への全履歴｜毎日Changelog解説
@@ -65,6 +65,12 @@ sources:
 - url: https://github.com/anthropics/claude-code/releases/tag/v2.1.345
   title: v2.1.345
   date: '2026-12-11'
+- url: https://github.com/anthropics/claude-code/releases/tag/v2.1.346
+  title: v2.1.346
+  date: '2026-12-12'
+- url: https://github.com/anthropics/claude-agent-sdk-typescript/releases/tag/v0.3.346
+  title: v0.3.346
+  date: '2026-12-12'
 ---
 
 
@@ -83,7 +89,32 @@ sources:
 
 
 
+
 # Claude Code Changelog
+
+---
+
+## 2026-12-12
+
+### v2.1.346
+
+変更点: macOS向けにsandbox.allowNewRepositoriesを追加し、サンドボックス内でgitリポジトリの clone/作成が可能に。プラグインのアンインストール時に設定やシークレットが残る可能性がある場合の警告を追加。OpenTelemetry関連ではOTEL_LOG_SYSTEM_PROMPTS（デフォルトOFF）、スパンへのerror.type・リクエスト設定・ツール名の追加、失敗ターンのerrorステータス化、LLMゲートウェイ経由のmetadata.user_idへのcc_entrypoint追加（CLAUDE_CODE_ATTRIBUTION_HEADER=0で除外可）が入った。多数のバグ修正として、/compactや/rewind後のEsc操作で次のメッセージが無視される問題、/rewindの「Summarize from here」で会話が欠落する問題、CLAUDE.md大幅変更後の「Prompt is too long」エラー、claude agentsで他セッションが使うworktreeが削除される問題、サブエージェントがMonitor開始後に結果なく終了する問題、10分超のタイムアウトが途中停止する問題、VS Codeのdiff編集が失われる問題などを修正。
+影響: OpenTelemetryのダッシュボードやアラートで、失敗ターンがerrorステータスとして計上されるようになるため、集計条件の確認が必要。LLMゲートウェイ経由のリクエストメタデータにcc_entrypointが加わる。会話操作・サブエージェント・長時間コマンド・worktree管理の安定性が向上する。
+必要な対応: OpenTelemetryでエラー数を監視している場合は、ダッシュボードとアラートの定義を見直す。cc_entrypointをメタデータに含めたくない場合はCLAUDE_CODE_ATTRIBUTION_HEADER=0を設定する。システムプロンプトをトレースに記録したい場合のみOTEL_LOG_SYSTEM_PROMPTSを有効化する。
+
+- **ソース**: [Claude Code Releases](https://github.com/anthropics/claude-code/releases/tag/v2.1.346)
+- **重要度**: 6/10
+- **タグ**: claude-code, release, bugfix
+
+---
+
+### v0.3.346
+
+Claude Agent SDK TypeScript の v0.3.346 は、Claude Code v2.1.346 と同等の内容に更新されたリリースです。Settings 型への sandbox.allowNewRepositories の追加、Read ツール出力への part フィールドと notText フィールドの追加といった新機能があります。バックグラウンド移行後のシェルコマンドのタイムアウト、context: fork を使うスキルの結果報告、MCP ツールの更新、sessionStore の resume、SpareProcess.claim() に関する不具合も修正されています。一方で、プロンプトストリームと Query.streamInput() が制御メッセージを TypeError で拒否するようになり、sandbox オプションの filesystem.disabled の扱いも変わるなど、既存コードに影響しうる挙動変更が含まれます。
+
+- **ソース**: [Claude Agent SDK TS Releases](https://github.com/anthropics/claude-agent-sdk-typescript/releases/tag/v0.3.346)
+- **重要度**: 6/10
+- **タグ**: claude-code, release, bugfix
 
 ---
 

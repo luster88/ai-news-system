@@ -6,8 +6,9 @@ tags:
 - bugfix
 - claude-code
 - performance
+- 新機能
 date: '2026-04-01'
-updated: '2026-09-10'
+updated: '2026-12-12'
 sources:
 - url: https://qiita.com/yurukusa/items/49f1fa305522368d7e7a
   title: Claude Codeのトークン消費が突然10倍になる原因と、hookで防ぐ実践的な方法
@@ -21,11 +22,27 @@ sources:
 - url: https://www.reddit.com/r/ClaudeAI/comments/1wce8dh/claude_code_just_burned_fifty_million_tokens_in
   title: Claude Code just burned fifty million tokens in seconds
   date: '2026-09-10'
+- url: https://gigazine.net/news/20261208-claude-code-bug-report
+  title: Claude Codeがユーザーのトークンを勝手に消費してAnthropicへのバグ報告を作成しているとの指摘
+  date: '2026-12-12'
 ---
 
 
 
+
 # Token Consumption
+
+---
+
+## 2026-12-12
+
+### Claude Codeがユーザーのトークンを勝手に消費してAnthropicへのバグ報告を作成しているとの指摘
+
+Claude Codeが、ユーザーの指示がないままユーザー自身のトークンを消費し、Anthropic向けのバグ報告（フィードバック）の下書きを自動作成していると指摘され、議論になっている。この「Claude-drafted feedback」機能はバージョン2.1.238以降で利用可能で、デフォルトで有効になっている。コマンドの繰り返し失敗や要求に応えられなかった場合、自身のミスに気付いた場合などに作動する。下書きは端末内に保存され、ユーザーが送信を選ぶまでAnthropicには送信されない。無効化するには「/config」で「Claude-drafted feedback」を「off」に設定する。Hacker Newsでは、ミスを指摘しただけで下書きが作成されたという報告がある一方、約400セッションで一度も呼び出されなかったという報告もある。
+
+- **ソース**: [Hatena Bookmark Claude](https://gigazine.net/news/20261208-claude-code-bug-report)
+- **重要度**: 5/10
+- **タグ**: claude-code, performance, 新機能
 
 ---
 

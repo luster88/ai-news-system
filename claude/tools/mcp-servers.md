@@ -12,7 +12,7 @@ tags:
 - setup
 - 新機能
 date: '2026-04-21'
-updated: '2026-11-29'
+updated: '2026-12-12'
 sources:
 - url: https://zenn.dev/megaphone_tokyo/articles/9c0cffdf9e176b
   title: Claude Code / Desktop の記憶 OSS「KIOKU」に PDF / URL 取り込みを実装した
@@ -35,6 +35,9 @@ sources:
 - url: https://ai-heartland.com/mcp/recommended-servers
   title: MCPサーバーおすすめ24選｜開発・業務・デザイン別の選び方と、入れる前に確かめる権限とコンテキストの重さ
   date: '2026-11-29'
+- url: https://zenn.dev/agentok/articles/38f81f466f76b7
+  title: 日本で使われている300サービス、AIエージェントに公式の方法でつなげるのは何割か調べた
+  date: '2026-12-12'
 ---
 
 
@@ -43,7 +46,20 @@ sources:
 
 
 
+
 # Mcp Servers
+
+---
+
+## 2026-12-12
+
+### 日本で使われている300サービス、AIエージェントに公式の方法でつなげるのは何割か調べた
+
+日本で使われている300サービス（国産190件・海外110件）を、公式MCP・AIの公式コネクタ・公式APIのいずれかでAIエージェントにつなげられるかを1件ずつ公式情報で調査した記事。74%（222件）が公式の方法でつなげるが、公式MCPがあるのは海外70%に対し国産は19%と差が大きい。国産の4割は公式APIのみでMCPもコネクタもなく、Claudeの公式コネクタは69件、ChatGPTは68件、国産はどのAIでも1〜9件にとどまる。分野別では情報共有96%、開発・デザイン・IT 82%に対し、銀行など金融は14%、グルメは0%と、暮らし系サービスは未整備である。
+
+- **ソース**: [Zenn mcp](https://zenn.dev/agentok/articles/38f81f466f76b7)
+- **重要度**: 5/10
+- **タグ**: mcp, claude-api
 
 ---
 

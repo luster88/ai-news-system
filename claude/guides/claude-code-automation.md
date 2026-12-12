@@ -13,7 +13,7 @@ tags:
 - setup
 - 新機能
 date: '2026-03-28'
-updated: '2026-12-10'
+updated: '2026-12-12'
 sources:
 - url: https://qiita.com/kenji_harada/items/58b8dbb395199bbe9f1e
   title: Claude Codeで「AI同士の会話」によるブログ自動生成システムを作ってみた
@@ -157,6 +157,9 @@ sources:
 - url: https://zenn.dev/activecore/articles/38d3754ba22fa5
   title: 「脆弱性の Issue は上がるのに直す時間がない」を仕組みで解決する ── Trivy と Claude Code による自動修正
   date: '2026-12-10'
+- url: https://zenn.dev/wwwave/articles/1d3079b0c00dda
+  title: 【Tips】Claude Codeの5時間利用枠を勤務時間に合わせる
+  date: '2026-12-12'
 ---
 
 
@@ -199,7 +202,20 @@ sources:
 
 
 
+
 # Claude Code Automation
+
+---
+
+## 2026-12-12
+
+### 【Tips】Claude Codeの5時間利用枠を勤務時間に合わせる
+
+Claude Codeの5時間利用枠は最初のメッセージ送信時点からカウントが始まる仕様を利用し、始業前（例: 8:00）に自動でメッセージを送って昼休み中に枠をリセットさせるTipsを紹介する記事。macOS標準の定期実行機能launchdと、Claude Codeの非対話モード（-pオプション）を組み合わせて実現する。目的はカウント開始だけなので、送信メッセージは簡単な内容で足りる。翌営業日に/usageでリセット時刻を確認でき、Macのスリープ状態によって実行時刻がずれる点にも注意が必要。
+
+- **ソース**: [Zenn claudecode](https://zenn.dev/wwwave/articles/1d3079b0c00dda)
+- **重要度**: 5/10
+- **タグ**: claude-code, mac, performance
 
 ---
 

@@ -7,10 +7,11 @@ tags:
 - claude-code
 - claude-console
 - cowork
+- opus
 - pricing
 - 新機能
 date: '2026-06-16'
-updated: '2026-12-10'
+updated: '2026-12-12'
 sources:
 - url: https://www.reddit.com/r/ClaudeAI/comments/1u7hoxg/policy_updates
   title: Policy Updates
@@ -27,12 +28,28 @@ sources:
 - url: https://www.anthropic.com/legal/aup
   title: Our policy now prohibits using Claude to research ways to break cryptography
   date: '2026-12-10'
+- url: https://www.itmedia.co.jp/news/article/2612/09/2000003849
+  title: Anthropic、「Claude」での暗号解読を禁止
+  date: '2026-12-12'
 ---
 
 
 
 
+
 # Policy Updates
+
+---
+
+## 2026-12-12
+
+### Anthropic、「Claude」での暗号解読を禁止
+
+Anthropicは12月8日（現地時間）、Claudeの利用規約を改定し、広く使われている暗号を破る新手法や改良手法の開発、暗号の安全性の前提となる数学的問題の解決にClaudeを使うことを禁止した。対象は「Claude」「Claude Platform」「Claude Code」で、改定は発表当日から適用されている。サイバー攻撃への悪用を防ぐ保護措置も拡大され、Claude Opus 5.5、Fable 5.2、Mythos 5.2で稼働中。Opusでは影響が全セッションの0.006％未満の見込みで、Cyber Verification Programの参加者を含む全顧客に適用される。ブロックされたリクエストは「cryptanalysis」カテゴリで表示される。暗号機能のアプリへの組み込み、暗号関連コードのバグ探し、古い暗号スイートの修正などは対象外。ただし新しい暗号の設計や、暗号と重なる数学研究が誤ってブロックされる可能性があり、Claude Codeでは「/feedback」で誤検知を報告できる。背景にはAIの数学能力の急伸があり、米政府のPQC移行勧告やAnthropicとOpenAIの共同声明など、この1週間のAIと暗号を巡る動きも続いていた。
+
+- **ソース**: [Hatena Bookmark Claude](https://www.itmedia.co.jp/news/article/2612/09/2000003849)
+- **重要度**: 7/10
+- **タグ**: claude-code, claude-api, opus
 
 ---
 

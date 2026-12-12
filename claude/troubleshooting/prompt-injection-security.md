@@ -11,7 +11,7 @@ tags:
 - prompt
 - 新機能
 date: '2026-08-05'
-updated: '2026-11-17'
+updated: '2026-12-12'
 sources:
 - url: https://www.reddit.com/r/ClaudeAI/comments/1vgif8w/the_cutting_room_floor_served_claude_code_a
   title: The Cutting Room Floor served Claude Code a payload telling it to wipe the
@@ -27,12 +27,28 @@ sources:
 - url: https://www.reddit.com/r/ClaudeAI/comments/1xy2wpr/nice_try_prompt_injector
   title: Nice try prompt injector!
   date: '2026-11-17'
+- url: https://zenn.dev/playpark/articles/ai-fix-agent-ci-log-prompt-injection
+  title: テストが全部 green なのに自作 AI パイプラインが止まった。原因は lint の出力 1 行で作れる偽の区切りだった
+  date: '2026-12-12'
 ---
 
 
 
 
+
 # Prompt Injection Security
+
+---
+
+## 2026-12-12
+
+### テストが全部 green なのに自作 AI パイプラインが止まった。原因は lint の出力 1 行で作れる偽の区切りだった
+
+Claude Code 上で動かす自作の issue→PR 自動化パイプラインが、テスト green・受け入れ条件達成でも、敵対的セキュリティレビューの major 指摘で HOLD になった事例の解説記事。原因は、pre-commit hook の出力末尾を固定の区切りで挟んで修正担当 agent への指示文に入れる設計で、shellcheck が引用する行に偽の END 区切りを仕込むと、その後ろの「追加指示」がデータ外の命令に見えるプロンプトインジェクションだった。対策として、指示文には exit code・固定文面・mktemp 配下のログパスだけを渡し、中身は agent が Read で読む（ツールの結果として届く）形に変更した。git hook run は git 2.36 以降が必要など落とし穴も整理しており、区切りだけでは防ぎきれない点も Spotlighting の論文を引いて指摘している。
+
+- **ソース**: [Zenn claudecode](https://zenn.dev/playpark/articles/ai-fix-agent-ci-log-prompt-injection)
+- **重要度**: 5/10
+- **タグ**: claude-code, prompt, bugfix
 
 ---
 

@@ -3,15 +3,17 @@ title: Claude Code Harness
 category: guides
 subcategory: claude-code-harness
 tags:
+- claude-api
 - claude-code
 - cowork
 - mcp
+- opus
 - prompt
 - setup
 - windows
 - 新機能
 date: '2026-04-04'
-updated: '2026-10-24'
+updated: '2026-12-12'
 sources:
 - url: https://zenn.dev/kosk_t/articles/claude-code-harness-audit-skill
   title: Claude Codeの設定、何から手をつける？ ハーネスエンジニアリングを体系化するスキルを作った
@@ -28,13 +30,42 @@ sources:
 - url: https://zenn.dev/pythona/articles/claude-code-harness-first-setup
   title: Claude Codeにハーネスを導入した — 不変条件はHookで強制する
   date: '2026-10-24'
+- url: https://claude.dev/blog/unhobbling-agent-harnesses
+  title: Unhobbling agent harnesses / claude.dev Blog
+  date: '2026-12-12'
+- url: https://qiita.com/shirochan/items/6d79349a479f70d7a5cb
+  title: Claude Codeで理解する「ハーネス」入門から設計・実践まで
+  date: '2026-12-12'
 ---
 
 
 
 
 
+
 # Claude Code Harness
+
+---
+
+## 2026-12-12
+
+### Unhobbling agent harnesses / claude.dev Blog
+
+Claude 公式ブログ（claude.dev）の記事で、エージェントハーネスには構造を加えることと Claude の邪魔をしないことのバランスが必要だと論じている。Claude の性能が上がった結果、「作業をダブルチェックせよ」といった検証儀式の指示や中間段階のレビューなど、以前は有効だった対策がアンチパターンになりコストだけを増やすと指摘する。Opus 5.5 を使った簡易サポートデスクのベンチマークでは、検証儀式の指示により性能向上なしでコストが約23%増加した。こうしたアンチパターンを見つけて修正するため、claude-api スキルに harness-audit と prompt-audit の2つのコマンドが用意されている。
+
+- **ソース**: [Hatena Bookmark Claude](https://claude.dev/blog/unhobbling-agent-harnesses)
+- **重要度**: 7/10
+- **タグ**: claude-api, opus, prompt
+
+---
+
+### Claude Codeで理解する「ハーネス」入門から設計・実践まで
+
+Anthropic公式ドキュメントとエンジニアリングブログを一次資料に、AIエージェントにおける「ハーネス」の概念を整理した入門記事。Claude Codeはモデル（Claude）を実際に仕事ができるエージェントにする「ハーネス」であり、ツール・コンテキスト管理・実行環境・権限制御・メモリ読み込み・ループ処理を提供する層だと解説している。CLAUDE.md・フック・権限といった自分のハーネスを組む基本、長時間動くエージェントのハーネス設計事例、Claude Code v2.1.314での実践結果へと進む構成。開発者が調整できる部分の大半はハーネス側であり、同じモデルでもハーネスの作り方で結果が大きく変わる点を強調している。
+
+- **ソース**: [Qiita claude](https://qiita.com/shirochan/items/6d79349a479f70d7a5cb)
+- **重要度**: 5/10
+- **タグ**: claude-code, prompt, mcp
 
 ---
 

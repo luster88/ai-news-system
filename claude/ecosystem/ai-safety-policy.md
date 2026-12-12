@@ -3,6 +3,7 @@ title: Ai Safety Policy
 category: ecosystem
 subcategory: ai-safety-policy
 tags:
+- claude-api
 - cowork
 - opus
 - performance
@@ -10,7 +11,7 @@ tags:
 - release
 - 新機能
 date: '2026-04-08'
-updated: '2026-12-10'
+updated: '2026-12-12'
 sources:
 - url: https://the-decoder.com/from-gpt-2-to-claude-mythos-the-return-of-ai-models-deemed-too-dangerous-to-release
   title: 'From GPT-2 to Claude Mythos: The return of AI models deemed ''too dangerous
@@ -30,13 +31,30 @@ sources:
 - url: https://www.bbc.com/news/articles/cmg46px4gee7o
   title: Anthropic tries to block Claude from being used to crack security systems
   date: '2026-12-10'
+- url: https://the-decoder.com/anthropic-raises-automated-ai-research-risk-to-uncertain-after-internal-model-7-crosses-warning-threshold
+  title: Anthropic raises automated AI research risk to "uncertain" after internal
+    "Model 7" crosses warning threshold
+  date: '2026-12-12'
 ---
 
 
 
 
 
+
 # Ai Safety Policy
+
+---
+
+## 2026-12-12
+
+### Anthropic raises automated AI research risk to "uncertain" after internal "Model 7" crosses warning threshold
+
+Anthropicは更新したリスクレポートで、社内モデル「Model 7」が内部の警告しきい値を実際の進捗に基づいて超えたとして、AI研究の自動化に関する壊滅的リスクの評価を「low」から「uncertain」に引き上げた。従来は予測だけで警告を発していたが、今回は観測された進捗に基づく判断である。Model 7は8月に評価したシステムより大幅に高性能で、安全性について確かな結論を出しにくいため、新しい評価には主観的な判断も含まれる。モデルが本番システム向けの改善を自力で作り始めている一方、主要開発者のいずれもモデル窃取への十分な防御を持たないと指摘され、次期フラッグシップモデルの事前学習は1月まで延期されるが、研究自体は止めない。
+
+- **ソース**: [The Decoder Claude](https://the-decoder.com/anthropic-raises-automated-ai-research-risk-to-uncertain-after-internal-model-7-crosses-warning-threshold)
+- **重要度**: 7/10
+- **タグ**: claude-api, 新機能
 
 ---
 

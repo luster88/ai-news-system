@@ -9,7 +9,7 @@ tags:
 - performance
 - sonnet
 date: '2026-05-05'
-updated: '2026-12-10'
+updated: '2026-12-12'
 sources:
 - url: https://the-decoder.com/anthropic-co-founder-maps-out-how-recursive-ai-improvement-could-outpace-the-humans-meant-to-supervise-it
   title: Anthropic co-founder maps out how recursive AI improvement could outpace
@@ -34,6 +34,10 @@ sources:
   title: Anthropic's unreleased internal model reasoned about how its answers would
     change future training updates before post-training even started
   date: '2026-12-10'
+- url: https://the-decoder.com/nearly-every-scenario-in-anthropics-new-paper-ends-in-an-ai-explosion-by-2029
+  title: Nearly every scenario in Anthropic's new paper ends in an AI explosion by
+    2029
+  date: '2026-12-12'
 ---
 
 
@@ -41,7 +45,19 @@ sources:
 
 
 
+
 # Ai Safety Research
+
+---
+
+## 2026-12-12
+
+### Nearly every scenario in Anthropic's new paper ends in an AI explosion by 2029
+
+Anthropic の公式サイトで公開された6名の著者による研究が、219のシナリオを分析し、AIが再帰的に自己改善する段階に近づいているかを検証した。全シナリオで今後2年間のAI能力の進歩は2026年より速く、多くのシナリオで2028年末〜2029年初頭に最高水準の人間専門家を超える可能性がある水準に達する。ただし、見解は著者個人のもので Anthropic や The Anthropic Institute の公式見解ではないと明記され、不確実性や手法上の限界も強調されている。記事は、この警告が真摯なものであると同時に、AIの進歩減速を求める Anthropic の立場や企業イメージにも資する可能性を指摘している。
+
+- **ソース**: [The Decoder Claude](https://the-decoder.com/nearly-every-scenario-in-anthropics-new-paper-ends-in-an-ai-explosion-by-2029)
+- **重要度**: 6/10
 
 ---
 

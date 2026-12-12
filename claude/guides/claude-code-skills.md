@@ -11,7 +11,7 @@ tags:
 - setup
 - 新機能
 date: '2026-03-22'
-updated: '2026-11-25'
+updated: '2026-12-12'
 sources:
 - url: https://qiita.com/souichirou/items/26f3c6fe731e710f62e3
   title: Claude Codeのexample-skillsを全部使いこなすガイド【17種類まとめ】
@@ -100,6 +100,9 @@ sources:
 - url: https://zenn.dev/mediaforce/articles/27df1f22a00546
   title: なんとなくgrill-meしている人に伝えたい、作者本人から学んだSkillsの使い方
   date: '2026-11-25'
+- url: https://ai-heartland.com/agent/antigravity-generative-ui
+  title: Antigravity generative UI とは｜Claude Code で再現
+  date: '2026-12-12'
 ---
 
 
@@ -127,7 +130,20 @@ sources:
 
 
 
+
 # Claude Code Skills
+
+---
+
+## 2026-12-12
+
+### Antigravity generative UI とは｜Claude Code で再現
+
+Google Antigravity の App に組み込まれた /generative_ui コマンドは、エージェントが文章の代わりに、スタイルと JavaScript を含む1つの HTML で触れる画面（図・グラフ・ダッシュボード・試作）を作る機能。画面は隔離された枠で動き、ファイルやアプリには触れず、外部から読めるのは Tailwind CSS の script のみで、ボタン操作もエージェントには送られない。配置は standalone（横の画面）と inline（応答内、高さ500px以内）の2通りで、データは作成時点のスナップショットとなる。筆者は公式ドキュメントの決まりを Claude Code のスキルとして再現し、公式例の指示2つで検査の問題0件、決まりを破った陰性対照では11件の問題を検出して止めたと報告している。Antigravity 自体は動かしておらず、CLI では利用できない。
+
+- **ソース**: [AI Heartland](https://ai-heartland.com/agent/antigravity-generative-ui)
+- **重要度**: 4/10
+- **タグ**: claude-code, 新機能, prompt
 
 ---
 
