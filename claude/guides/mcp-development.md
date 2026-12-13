@@ -6,9 +6,10 @@ tags:
 - claude-code
 - mcp
 - setup
+- sonnet
 - 新機能
 date: '2026-03-23'
-updated: '2026-05-24'
+updated: '2026-12-13'
 sources:
 - url: https://qiita.com/AI-SKILL-LAB/items/49680a622965f14336d6
   title: Claude Code Channelsで自作MCP Connectorを実装する — Slack連携を作ってみよう
@@ -19,11 +20,27 @@ sources:
 - url: https://qiita.com/LemonCake/items/ec3bb86abbbeedec6347
   title: 【完全保存版】MCP サーバー開発 2026 年最新ガイド — 設計・実装・公開・収益化まで一気通貫
   date: '2026-05-24'
+- url: https://qiita.com/Tatsuhiro_Iwasaki/items/294d6c984bbf6d070dfd
+  title: 【Salesforce】Hosted MCP のツール説明文の効果的な記述と管理パッケージ化のハマったポイント
+  date: '2026-12-13'
 ---
 
 
 
+
 # Mcp Development
+
+---
+
+## 2026-12-13
+
+### 【Salesforce】Hosted MCP のツール説明文の効果的な記述と管理パッケージ化のハマったポイント
+
+Salesforce の ISV パートナーが、Hosted MCP のツールを Apex で自作し、Managed 2GP の管理パッケージとして配布するまでの実体験をまとめた記事。標準の MCP サーバーは Salesforce 側の更新で振る舞いが変わるため、読み取り・書き込みともに Apex ツールで実装した。導入先の Sandbox で Claude（Sonnet 5）に登録・検索の6シナリオを試した結果、項目説明に「必ず確認してから渡すこと」と書くと AI が聞き返し、書かないと「不明」などの値で埋めて渡す場合があった。ToDo ツールの全体説明に「承諾を得てから呼び出すこと」と書くと、新規依頼では内容提示と承諾確認が行われたが、利用者が質問に答えた直後は挙動が異なるケースもあった。認証は ECA で PKCE が必須、MCP サーバーは有効中はツール編集不可といった注意点も紹介している。
+
+- **ソース**: [Qiita claude](https://qiita.com/Tatsuhiro_Iwasaki/items/294d6c984bbf6d070dfd)
+- **重要度**: 5/10
+- **タグ**: mcp, sonnet, setup
 
 ---
 

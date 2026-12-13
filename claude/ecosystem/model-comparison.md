@@ -15,7 +15,7 @@ tags:
 - sonnet
 - 新機能
 date: '2026-03-24'
-updated: '2026-11-23'
+updated: '2026-12-13'
 sources:
 - url: https://qiita.com/AI-SKILL-LAB/items/78136cc0ca7a98b624d1
   title: AIコーディングモデルの「正解なき時代」到来 — 2026年3月ベンチマークが教える賢い選び方とマルチモデルルーティング戦略
@@ -105,6 +105,9 @@ sources:
 - url: https://zenn.dev/egu777/articles/opus55-vs-gemini4-neon-mifos
   title: Opus 5.5とGemini 4 Neonに同じレガシーコードを発掘させて、根拠を全部開いて採点した
   date: '2026-11-23'
+- url: https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence
+  title: GPT-6.3 Astra is 1 point behind Claude Fable 5.2 at ~4x lower cost per task
+  date: '2026-12-13'
 ---
 
 
@@ -133,7 +136,20 @@ sources:
 
 
 
+
 # Model Comparison
+
+---
+
+## 2026-12-13
+
+### GPT-6.3 Astra is 1 point behind Claude Fable 5.2 at ~4x lower cost per task
+
+Artificial Analysis の分析によると、OpenAI の GPT-6.3 Astra は Intelligence Index で64点となり、65点の Claude Fable 5.2 に次ぐ2位に入った。max effort 時のタスクあたりコストは $6.13 で、Claude Fable 5.2 の $26.54 より約4倍安く、出力トークン数も約6分の1である。コーディング（FrontierCode-AA 2.0）では Claude Fable 5.2 に1ポイント差まで迫っている。一方で、ハルシネーション率の上昇や AutomationBench-AA での小幅な低下といった弱点も指摘されている。Claude 側から見ると、性能では首位を保つがコスト効率で大きく劣る競合比較の記事である。
+
+- **ソース**: [Hacker News Claude](https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence)
+- **重要度**: 5/10
+- **タグ**: pricing, performance
 
 ---
 

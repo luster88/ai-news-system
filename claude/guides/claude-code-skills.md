@@ -11,7 +11,7 @@ tags:
 - setup
 - 新機能
 date: '2026-03-22'
-updated: '2026-12-12'
+updated: '2026-12-13'
 sources:
 - url: https://qiita.com/souichirou/items/26f3c6fe731e710f62e3
   title: Claude Codeのexample-skillsを全部使いこなすガイド【17種類まとめ】
@@ -103,6 +103,9 @@ sources:
 - url: https://ai-heartland.com/agent/antigravity-generative-ui
   title: Antigravity generative UI とは｜Claude Code で再現
   date: '2026-12-12'
+- url: https://qiita.com/Skillselion/items/00e93a96698c0c1c92a3
+  title: 'Claude Code の Remotion 公式スキル: CSS transition がレンダリングされない理由と、そのルールの置き場所'
+  date: '2026-12-13'
 ---
 
 
@@ -131,7 +134,20 @@ sources:
 
 
 
+
 # Claude Code Skills
+
+---
+
+## 2026-12-13
+
+### Claude Code の Remotion 公式スキル: CSS transition がレンダリングされない理由と、そのルールの置き場所
+
+Remotion 公式エージェントスキル remotion-best-practices について、SKILL.md はルーターで実際のアニメーションルールは remotion-markup/REFERENCE.md にあると解説する記事。Remotion は各フレームをフレーム番号から個別に描画するため、CSS transition/animation や Tailwind のアニメーションクラスは正しくレンダリングされず、フレーム番号から計算する方式への書き換えが必要とされる。style をインラインのプレーンオブジェクトで書くルールは Studio での GUI 編集のためのもので、守らなくてもレンダリングは壊れない。JSX のコンポジションだけなら remotion-markup (と必要に応じて remotion-interactivity) のみ導入する選択肢も示す。著者は Skillselion 運営で、ファイルを読んだ記事であり実動作の検証ではない。
+
+- **ソース**: [Qiita claudecode](https://qiita.com/Skillselion/items/00e93a96698c0c1c92a3)
+- **重要度**: 4/10
+- **タグ**: claude-code, prompt, 新機能
 
 ---
 

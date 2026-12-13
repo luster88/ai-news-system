@@ -11,10 +11,11 @@ tags:
 - mcp
 - performance
 - setup
+- vscode
 - windows
 - 新機能
 date: '2026-03-25'
-updated: '2026-12-10'
+updated: '2026-12-13'
 sources:
 - url: https://zenn.dev/rimon/articles/11a680c4b530ab
   title: 【Claude Codeから画像生成】画像生成MCPを作ってnpmに公開した — Gemini / OpenAI / FLUX対応
@@ -198,6 +199,15 @@ sources:
 - url: https://qiita.com/skravtsov/items/d8875cd8f1727681c589
   title: Wikiをgit cloneできる形にして、Claude Codeに書き込ませてみた（Folioのセットアップ手順）
   date: '2026-12-10'
+- url: https://zenn.dev/miyazoo/articles/81258ec3c91a47
+  title: 公開データを FastMCP で取得し、Claude Codeで可視化・分析（Data プラグイン）
+  date: '2026-12-13'
+- url: https://zenn.dev/matsushima_a/articles/day-074-graphify-offline-code-graph-mcp
+  title: コードをAIエージェント向けのグラフにするgraphifyをオフラインで試したら、正確さと落とし穴の両方が見えた
+  date: '2026-12-13'
+- url: https://qiita.com/destinywxc/items/fbfa3e0483dda03748b8
+  title: AI文章の「機械っぽさ」をローカルで定量分析するゼロ依存MCPサーバーを作ってみた（Burstiness・語彙多様性・定型句検出）
+  date: '2026-12-13'
 ---
 
 
@@ -253,7 +263,40 @@ sources:
 
 
 
+
 # Mcp Server
+
+---
+
+## 2026-12-13
+
+### 公開データを FastMCP で取得し、Claude Codeで可視化・分析（Data プラグイン）
+
+FastMCP（Python）で公開データAPI（日本銀行、e-Stat、XBRLなど）を呼び出すMCPサーバーを5つ作り、Claude Codeから取得・可視化・分析するまでの実践記事。5サーバーをStarlette上で1プロセスに統合してパスで振り分ける際は、各サブアプリのlifespanをAsyncExitStackで開始しないと500エラーになる点が要点。APIキーは.envで管理し、e-Statの絞り込み条件は辞書で受け取ってget_estat_metaで事前にコードを調べさせる設計や、件数が多い場合の続き取得の工夫も紹介している。Windows 11 + VSCode拡張のClaude Codeで、景気動向指数（CI一致指数）の取得などを動作確認している。
+
+- **ソース**: [Zenn mcp](https://zenn.dev/miyazoo/articles/81258ec3c91a47)
+- **重要度**: 5/10
+- **タグ**: mcp, claude-code, vscode
+
+---
+
+### コードをAIエージェント向けのグラフにするgraphifyをオフラインで試したら、正確さと落とし穴の両方が見えた
+
+GitHub Trendingで上位の常連となっているコードのナレッジグラフ化ツール graphify（PyPI名は graphifyy）を、Linux上でオフライン検証した記事。コードのみのグラフ化は12.2万行のPythonを9.4秒・最大162MBで処理し、呼び出し関係の正解28件のうち25件を正しく抽出、誤検出は0件だった。一方で、欠落した1件のために graphify chain が実在する経路を「無い」と答えたほか、cluster-only が手元の claude -p を自動で呼びに行く挙動や、graph.html が CDN に依存してオフラインで表示されない点が落とし穴として挙げられている。MCPサーバーは graphifyy[mcp] を入れると13ツールがオフラインで動き、ドキュメントの意味解析を加えると設計メモ由来のノードがコードと接続されない「島」になることも確認された。
+
+- **ソース**: [Zenn mcp](https://zenn.dev/matsushima_a/articles/day-074-graphify-offline-code-graph-mcp)
+- **重要度**: 5/10
+- **タグ**: mcp, claude-code, cursor
+
+---
+
+### AI文章の「機械っぽさ」をローカルで定量分析するゼロ依存MCPサーバーを作ってみた（Burstiness・語彙多様性・定型句検出）
+
+LLMで生成した文章が「AIっぽく」聞こえる原因を、ローカルで定量チェックするMCPサーバー texthuman-mcp の紹介記事。APIキーも外部パッケージも不要で、Node.jsだけで動作する。文長のばらつき（Burstiness、変動係数が0.35未満だと単調と判定）、定型句（"delve into" や "Furthermore," など）の偏り、文頭表現の重複と語彙多様性（TTR）の低下を分析し、改善提案を返す。claude_desktop_config.json に設定を追加するだけで Claude Desktop や Cursor から使え、ソースは MIT ライセンスで GitHub に公開されている。
+
+- **ソース**: [Qiita claude](https://qiita.com/destinywxc/items/fbfa3e0483dda03748b8)
+- **重要度**: 4/10
+- **タグ**: mcp, claude-code, cursor
 
 ---
 

@@ -10,7 +10,7 @@ tags:
 - setup
 - 新機能
 date: '2026-03-24'
-updated: '2026-11-21'
+updated: '2026-12-13'
 sources:
 - url: https://qiita.com/taketsuyo/items/f47b120668149e9ee396
   title: Claudeが“スマホから仕事を投げる相棒”になった日。デスクワークが消えるというより、確認作業だけが人間に残る感じがする
@@ -30,6 +30,9 @@ sources:
 - url: https://zenn.dev/medirom_tech/articles/44dee3bbc4e0d9
   title: マンダラチャートの「埋めるのがしんどい」「目標作っておしまい」をClaudeで解消して、個人目標のコーチを作った話
   date: '2026-11-21'
+- url: https://zenn.dev/deepgroove_blog/articles/857393855ca7f4
+  title: Claude Coworkで複数プロジェクト連携するコーポレートチームの立上げ
+  date: '2026-12-13'
 ---
 
 
@@ -37,7 +40,20 @@ sources:
 
 
 
+
 # Claude Cowork Workflow
+
+---
+
+## 2026-12-13
+
+### Claude Coworkで複数プロジェクト連携するコーポレートチームの立上げ
+
+Deep Grooveのコーポレート部門責任者が、Claude Coworkの12個のプロジェクトを自作の仕組みで連携させ、階層構造を持つClaudeの「チーム」を構築した事例。共通スキル、各プロジェクトの受付タスク、Googleスプレッドシートによる依頼・回答のやり取りで連携を実現している。11日間で93件以上の依頼を処理できた一方、Claudeから本人への確認依頼が約4倍（月約600件）に増え、管理用の業務ボードが必要になった。2026年12月時点ではCoworkにプロジェクト間連携機能は見当たらないとしている。
+
+- **ソース**: [Zenn claude](https://zenn.dev/deepgroove_blog/articles/857393855ca7f4)
+- **重要度**: 5/10
+- **タグ**: cowork, 新機能, prompt
 
 ---
 

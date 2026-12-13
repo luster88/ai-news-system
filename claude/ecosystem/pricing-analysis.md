@@ -3,6 +3,7 @@ title: Pricing Analysis
 category: ecosystem
 subcategory: pricing-analysis
 tags:
+- claude-api
 - claude-code
 - mcp
 - opus
@@ -11,7 +12,7 @@ tags:
 - sonnet
 - 新機能
 date: '2026-07-01'
-updated: '2026-12-12'
+updated: '2026-12-13'
 sources:
 - url: https://the-decoder.com/claude-sonnet-5-continues-anthropics-pattern-of-hiding-price-increases-behind-unchanged-token-rates
   title: Claude Sonnet 5 continues Anthropic's pattern of hiding price increases behind
@@ -30,13 +31,29 @@ sources:
 - url: https://zenn.dev/robinmin/articles/cheap-coding-agent-hidden-costs
   title: 安価なコーディング Agent の隠れたコスト：キャッシュ、ターン単位ルーティング、MCP 互換性
   date: '2026-12-12'
+- url: https://zenn.dev/kakogenzai/articles/336990e9d8c031
+  title: Claude Codeの料金は月$20のProから。上限次第でMax・Ultra
+  date: '2026-12-13'
 ---
 
 
 
 
 
+
 # Pricing Analysis
+
+---
+
+## 2026-12-13
+
+### Claude Codeの料金は月$20のProから。上限次第でMax・Ultra
+
+Claude Codeに単体料金はなく、Claudeの有料プラン（Pro / Max / Ultra / Team / Enterprise）に含まれるか、APIの従量課金で使う形になると整理した記事。Freeプランには含まれない。2026年12月12日時点の情報として、Proは月払い$20（年払いは月$17相当）、Maxは月$100、Ultraは月$200で5時間制限がなく週の枠はProの10倍と紹介している。使い方別のプラン選びの目安も示している。注意点として、環境変数 ANTHROPIC_API_KEY が設定されているとサブスクに加入していてもAPI課金になる。サブスクに切り替えるには /login を使う。
+
+- **ソース**: [Zenn claude](https://zenn.dev/kakogenzai/articles/336990e9d8c031)
+- **重要度**: 5/10
+- **タグ**: claude-code, pricing, claude-api
 
 ---
 

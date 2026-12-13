@@ -9,7 +9,7 @@ tags:
 - sonnet
 - 新機能
 date: '2026-04-21'
-updated: '2026-07-20'
+updated: '2026-12-13'
 sources:
 - url: https://www.reddit.com/r/ClaudeAI/comments/1srzhd7/psa_claude_pro_no_longer_lists_claude_code_as_an
   title: 'PSA: Claude Pro no longer lists Claude Code as an included feature'
@@ -23,12 +23,28 @@ sources:
 - url: https://www.reddit.com/r/ClaudeAI/comments/1v1qak5/claude_sonnet_5_price_will_be_increased_starting
   title: Claude Sonnet 5 price will be increased starting September 1
   date: '2026-07-20'
+- url: https://claude.com/pricing
+  title: Claude Ultra Plan now only 10x Pro
+  date: '2026-12-13'
 ---
 
 
 
 
+
 # Pricing Changes
+
+---
+
+## 2026-12-13
+
+### Claude Ultra Plan now only 10x Pro
+
+Claude の料金ページが更新され、Ultra プランの利用量が Pro の「10倍」と表記された（HN タイトルでは「now only 10x Pro」）。Max 相当のプランでは Pro の5倍の利用量に加え、新モデル「Fable」を週間上限の最大半分まで利用でき、月額 $100 分の API クレジットが付く。上位プランでは API クレジットが月 $200（Max の $100 から増額）となる。Free/Pro では Fable は利用クレジットでの従量課金となる。Claude Duet は請求国によって提供可否が異なり、Claude Design、Slides、Docs、Claude Data などの新機能群も記載されている。本文は途中で切れており、Ultra プランの正確な価格と全条件は確認できない。
+
+- **ソース**: [Hacker News Claude](https://claude.com/pricing)
+- **重要度**: 8/10
+- **タグ**: pricing, claude-api, 新機能
 
 ---
 

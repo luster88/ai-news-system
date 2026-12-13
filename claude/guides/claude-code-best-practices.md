@@ -12,7 +12,7 @@ tags:
 - setup
 - 新機能
 date: '2026-04-11'
-updated: '2026-12-11'
+updated: '2026-12-13'
 sources:
 - url: https://ai-heartland.com/explain/claude-code-best-practice-guide-2026
   title: Claude Codeベストプラクティス完全ガイド2026年版｜使い方・Tips・効率化テクニック集
@@ -74,6 +74,12 @@ sources:
 - url: https://qiita.com/sc-nakamura/items/0534fa6da8b7b8292cd7
   title: Claude公式ブログに従えば最強の開発環境ができる説
   date: '2026-12-11'
+- url: https://zenn.dev/holidai/articles/2db78c0f000c04
+  title: CLAUDE.mdに最初に書く7つの作業ルール（コピペ用テンプレート付き）
+  date: '2026-12-13'
+- url: https://zenn.dev/ebizuka/articles/6e029d0ba72bb2
+  title: Claude Code に毎回読ませる文書が16万字に育ったので、決まり・今の状態・記録に分けた
+  date: '2026-12-13'
 ---
 
 
@@ -94,7 +100,30 @@ sources:
 
 
 
+
 # Claude Code Best Practices
+
+---
+
+## 2026-12-13
+
+### CLAUDE.mdに最初に書く7つの作業ルール（コピペ用テンプレート付き）
+
+Claude Code の CLAUDE.md に最初に書いておくと効果的な7つの作業ルールと、コピペ用テンプレートを紹介する記事。ルールの内容は、作業前に変更内容を3行で説明させる、変更範囲を限定する、ライブラリ追加前に確認を取る、既存コードの書き方に合わせる、テストが落ちたら実装を直す、変更後にテストを実行して報告させる、不明点は推測せず質問させる、の7つ。禁止事項だけでなく代わりの行動まで書くこと、1ファイル200行未満に収めること、/init での初期生成、AGENTS.md との共有方法（v2.1.277以降は CLAUDE.md が無ければ AGENTS.md を読む）にも触れている。記事末尾には著者の有料テンプレートキットの案内がある。
+
+- **ソース**: [Zenn claude](https://zenn.dev/holidai/articles/2db78c0f000c04)
+- **重要度**: 5/10
+- **タグ**: claude-code, prompt, setup
+
+---
+
+### Claude Code に毎回読ませる文書が16万字に育ったので、決まり・今の状態・記録に分けた
+
+個人開発者が Claude Code と共同で学習サイトを開発する中で、毎回読み込む CLAUDE.md と progress.md が約16万字に膨れ上がった問題を解決した事例。文書を「決まり（CLAUDE.md・rules）」「今の状態（progress.md）」「記録（月ごとのログ）」に分け、毎回読む量を1万〜1.4万字に抑えている。記録は末尾追記のみとし、見出しに #決定 や #事故 などのタグを付けて Grep で検索し、該当項だけを読む運用にした。文書ごとの字数上限を設けて push のたびに自動チェックする仕組みも導入している。
+
+- **ソース**: [Zenn claude](https://zenn.dev/ebizuka/articles/6e029d0ba72bb2)
+- **重要度**: 6/10
+- **タグ**: claude-code, performance, setup
 
 ---
 

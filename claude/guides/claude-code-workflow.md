@@ -19,7 +19,7 @@ tags:
 - windows
 - 新機能
 date: '2026-03-26'
-updated: '2026-12-09'
+updated: '2026-12-13'
 sources:
 - url: https://qiita.com/tatematsu-k/items/ac8a83b09b2aa17416c6
   title: claudecodeを使ってAIドリブン開発をする前に読みたかった
@@ -498,6 +498,9 @@ sources:
 - url: https://qiita.com/hiroomi0910/items/43ba7fe5831f5f117de2
   title: 【Claude Code活用】iCloud写真3.7万枚の全件退避・重複整理・SHA-256検証を安全に任せ切った話
   date: '2026-12-09'
+- url: https://zenn.dev/u_zero/articles/88857312c2ce4b
+  title: Claude Codeに「承認」と返した28件を、あとから読み返した
+  date: '2026-12-13'
 ---
 
 
@@ -619,7 +622,20 @@ sources:
 
 
 
+
 # Claude Code Workflow
+
+---
+
+## 2026-12-13
+
+### Claude Codeに「承認」と返した28件を、あとから読み返した
+
+筆者はClaude Codeに任せた開発ワークフローで「承認」と返した28件を読み返し、うち5件は直前のClaudeの連絡に判断の要点が書かれていなかったと分析している。待機連絡や経過報告だけで、何を判断するのかは過去の報告を遡らないと分からない状態だった。一方、夜間に一任した事例では要点が1通にまとまっており、返事は1行で済んでいた。ボタン選択式のHTML質問表や1行ルールなど、筆者自身が返答を軽くした工夫が中身確認から目を離させる副作用を持っていたと振り返り、Claudeが手順書どおりに動いていた点にも触れている。
+
+- **ソース**: [Zenn claudecode](https://zenn.dev/u_zero/articles/88857312c2ce4b)
+- **重要度**: 4/10
+- **タグ**: claude-code, prompt, setup
 
 ---
 

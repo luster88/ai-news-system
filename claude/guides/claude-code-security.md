@@ -6,6 +6,7 @@ tags:
 - claude-api
 - claude-code
 - cowork
+- linux
 - mcp
 - opus
 - performance
@@ -13,7 +14,7 @@ tags:
 - setup
 - 新機能
 date: '2026-05-01'
-updated: '2026-12-10'
+updated: '2026-12-13'
 sources:
 - url: https://zenn.dev/yuzzzn/articles/45626e1ab08e3c
   title: AIコーディングエージェントをセキュアに使うためのハーネス設計
@@ -70,6 +71,9 @@ sources:
   title: Claude Code のサブエージェントに権限をどこまで渡すか。settings.json の allow・ask・deny と、サブエージェント側の
     tools の分け方
   date: '2026-12-10'
+- url: https://qiita.com/k-izumi/items/0be8e3c9756d32aa55ad
+  title: Claude Code を牢に入れて働かせる手順
+  date: '2026-12-13'
 ---
 
 
@@ -89,7 +93,20 @@ sources:
 
 
 
+
 # Claude Code Security
+
+---
+
+## 2026-12-13
+
+### Claude Code を牢に入れて働かせる手順
+
+Claude Code が予期しない動作をしても被害を最小限に抑えるため、Claude Code を「たいていは都合よく動くマルウェア」とみなし、OS 機能で動作を制限する環境の構築手順をまとめた記事。Claude Code 専用の仮想マシン（VirtualBox）と HTTP/S プロキシ用マシンの2台構成とし、root 権限を与えず、閲覧・編集できるファイルを最小限にする。AI用マシン側のファイアウォールでプロキシ経由以外の通信を遮断し、プロキシ側で Claude のサーバ宛て以外の通信を中継しないことで意図しない外部アクセスを防ぐ。cron 等による勝手な起動も防ぐ方針で、個人で試す段階を想定している。
+
+- **ソース**: [Qiita claudecode](https://qiita.com/k-izumi/items/0be8e3c9756d32aa55ad)
+- **重要度**: 5/10
+- **タグ**: claude-code, setup, linux
 
 ---
 

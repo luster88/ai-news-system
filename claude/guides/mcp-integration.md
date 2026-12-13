@@ -10,8 +10,9 @@ tags:
 - performance
 - setup
 - sonnet
+- 新機能
 date: '2026-04-04'
-updated: '2026-12-10'
+updated: '2026-12-13'
 sources:
 - url: https://qiita.com/lovanaut/items/15fb6f0703f114000b78
   title: ChatGPTやClaudeからFORMLOVAを触り始める最短ガイド
@@ -43,6 +44,9 @@ sources:
 - url: https://zenn.dev/gobrowz/articles/5f2c7d2e63b7f2
   title: Playwright MCPにログイン状態を覚えさせる：AIエージェントごとに専用のブラウザプロファイルを持たせる
   date: '2026-12-10'
+- url: https://zenn.dev/kmn/articles/c3633463de58fe
+  title: 'Figma MCPの使い方: コードとデザインを往復する準備'
+  date: '2026-12-13'
 ---
 
 
@@ -54,7 +58,20 @@ sources:
 
 
 
+
 # Mcp Integration
+
+---
+
+## 2026-12-13
+
+### Figma MCPの使い方: コードとデザインを往復する準備
+
+Figma MCPを使い、コードで作ったUIをFigmaに戻してレビューし、再びコードに戻す往復ワークフローを整理した記事。generate_figma_designは動作中のUIをキャプチャして編集可能なFigmaフレームに変換し、use_figmaはAIエージェントがFigmaファイル内にフレーム、コンポーネント、変数、Auto Layoutなどを書き込む仕組みだと説明している。MCP導入前に整えるべき項目として、コンポーネント名や変数・トークンの整理、FigmaとコードのコンポーネントIDの対応づけ、複数案を比較するレビュー観点の決定などを挙げる。生成AI時代のボトルネックは作成ではレビューにあるという視点も紹介している。記事は2026年6月8日時点の公式ドキュメントに基づく。
+
+- **ソース**: [Zenn mcp](https://zenn.dev/kmn/articles/c3633463de58fe)
+- **重要度**: 5/10
+- **タグ**: mcp, claude-code, 新機能
 
 ---
 

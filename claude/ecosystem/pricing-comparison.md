@@ -8,11 +8,12 @@ tags:
 - claude-console
 - copilot
 - cowork
+- cursor
 - opus
 - pricing
 - sonnet
 date: '2026-04-16'
-updated: '2026-10-29'
+updated: '2026-12-13'
 sources:
 - url: https://ai-heartland.com/explain/claude-api-pricing-calculator-2026
   title: Claude API 料金を徹底比較｜Anthropic全モデル月額コスト計算シミュレーター【2026年版】
@@ -40,6 +41,9 @@ sources:
   title: Is Claude Pro actually worth it, or is the free plan enough? (As a student
     on a tight budget)
   date: '2026-10-29'
+- url: https://zenn.dev/sunsiyuan/articles/coding-plan-comparison-jp
+  title: コーディング月額プランを比較する（GLM、Kimi、Claude、DeepSeek）
+  date: '2026-12-13'
 ---
 
 
@@ -48,7 +52,20 @@ sources:
 
 
 
+
 # Pricing Comparison
+
+---
+
+## 2026-12-13
+
+### コーディング月額プランを比較する（GLM、Kimi、Claude、DeepSeek）
+
+GLM、Kimi、MiniMax、Claude、ChatGPT (Codex) のコーディング月額プランについて、対応ツールと課金方式の違いを整理した比較記事。Kimi と Claude は Claude Code 向け、ChatGPT Plus/Pro は Codex 向けで、両方に対応する月額プランは GLM と MiniMax のみとしている。DeepSeek は月額プランがなく従量課金のみで、ピーク時間帯は単価が2倍になる。代替として、DeepSeek を公式価格の55%オフで使える HaryAI という外部サービスも紹介しているが、記事には自社サービスへの誘導の性格がある。月額プランは上限近くまで使うなら割安だが、5時間や週ごとの上限がある点がトレードオフとされる。
+
+- **ソース**: [Zenn claudecode](https://zenn.dev/sunsiyuan/articles/coding-plan-comparison-jp)
+- **重要度**: 4/10
+- **タグ**: claude-code, pricing, cursor
 
 ---
 

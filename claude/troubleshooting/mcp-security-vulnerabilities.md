@@ -12,7 +12,7 @@ tags:
 - setup
 - windows
 date: '2026-04-06'
-updated: '2026-12-12'
+updated: '2026-12-13'
 sources:
 - url: https://qiita.com/emi_ndk/items/c3b99612ec044e5d612e
   title: 【緊急警告】MCPサーバーが60日で30件のCVE！Azure脆弱性は「認証ゼロ」でCVSS 9.1
@@ -38,6 +38,9 @@ sources:
 - url: https://zenn.dev/anderslee2020/articles/9524c8d8067a02
   title: MCPサーバーで console.log すると本当に壊れる？TypeScript SDK 2.5.0 で4パターン実測
   date: '2026-12-12'
+- url: https://zenn.dev/ma2no4413/articles/mcp-filesystem-toctou-race
+  title: MCP filesystem サーバーの TOCTOU、2.2.0 は許可ディレクトリの外を2000回中584回読めた（2.3.0 は0回）
+  date: '2026-12-13'
 ---
 
 
@@ -47,7 +50,20 @@ sources:
 
 
 
+
 # Mcp Security Vulnerabilities
+
+---
+
+## 2026-12-13
+
+### MCP filesystem サーバーの TOCTOU、2.2.0 は許可ディレクトリの外を2000回中584回読めた（2.3.0 は0回）
+
+MCP 公式 filesystem サーバー（@modelcontextprotocol/server-filesystem）に、パス検査とファイルを開く操作の間でシンボリックリンクを差し替えられる TOCTOU 脆弱性（GHSA-p9cv-8g75-4xcg）があり、2.3.0 で修正された。筆者が 2.2.0 と 2.3.0 に同じすり替えを各2000回仕掛けたところ、2.2.0 は584回（29.2%）許可ディレクトリ外のファイル内容を返し、2.3.0 は0回だった。ファイル自体をすり替える手順でも 2.2.0 は2000回中305回（15.3%）で外の内容を返した。許可ディレクトリを絞っていても外を読まれるため、2.3.0 以降への更新が推奨される。
+
+- **ソース**: [Zenn mcp](https://zenn.dev/ma2no4413/articles/mcp-filesystem-toctou-race)
+- **重要度**: 6/10
+- **タグ**: mcp, bugfix, claude-code
 
 ---
 

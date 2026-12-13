@@ -12,7 +12,7 @@ tags:
 - setup
 - 新機能
 date: '2026-03-29'
-updated: '2026-12-10'
+updated: '2026-12-13'
 sources:
 - url: https://www.reddit.com/r/ClaudeAI/comments/1s6jouf/anthropic_shares_how_to_make_claude_code_better
   title: Anthropic shares how to make Claude code better with a harness
@@ -50,6 +50,9 @@ sources:
 - url: https://qiita.com/Gaakuu/items/f36e5e8ffc4eb92bf348
   title: 並列実行しているエージェントの管理がしんどいので、AIに任せる
   date: '2026-12-10'
+- url: https://zenn.dev/kazeharumichi/articles/78efc2bbd2153e
+  title: Claude・GPT・GeminiにUI案を競わせたら、優勝案の目玉機能を4時間半後に消した
+  date: '2026-12-13'
 ---
 
 
@@ -63,7 +66,20 @@ sources:
 
 
 
+
 # Multi Agent Workflow
+
+---
+
+## 2026-12-13
+
+### Claude・GPT・GeminiにUI案を競わせたら、優勝案の目玉機能を4時間半後に消した
+
+無料の3Dデッサン人形「KamaeteJP」の画面刷新にあたり、Claude・GPT・Geminiの3つのAIに同じ企画書から計9案のUIを出させ、AI同士の投票でベース案を決めた事例の紹介。優勝したのはClaudeの「指示・履歴列型」で、コンペでは後発AIが先行案を見ないよう成果物をパスワード付きZIPで退避するなどの工夫をしている。しかし優勝案の目玉だった履歴一覧は、「戻るより進めるユーザーが多い」との判断と画面スペース節約のため、投票の約4時間半後に削除された。その空き領域はポーズ選びに回し、クロックポジションや配色の見直しも行っている。
+
+- **ソース**: [Zenn claudecode](https://zenn.dev/kazeharumichi/articles/78efc2bbd2153e)
+- **重要度**: 4/10
+- **タグ**: claude-code, prompt, 新機能
 
 ---
 

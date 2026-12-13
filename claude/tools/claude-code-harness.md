@@ -4,13 +4,15 @@ category: tools
 subcategory: claude-code-harness
 tags:
 - claude-code
+- copilot
+- cursor
 - mcp
 - performance
 - prompt
 - setup
 - 新機能
 date: '2026-04-14'
-updated: '2026-08-28'
+updated: '2026-12-13'
 sources:
 - url: https://ai-heartland.com/ai/claude/code-harness
   title: Claude Code Harness：Claudeのコード実行を安全に制御するOSSツール
@@ -24,11 +26,27 @@ sources:
 - url: https://ai-heartland.com/tool/claude-seo-claude-code-seo-audit
   title: claude-seoとは｜Claude Code SEO監査25スキルを日本語サイトで実測した結果と限界
   date: '2026-08-28'
+- url: https://zenn.dev/takokke/articles/d7466ed760892c
+  title: AIに任せる開発の「進め方の決まり」を画面で作る、ハーネス工房を作りました
+  date: '2026-12-13'
 ---
 
 
 
+
 # Claude Code Harness
+
+---
+
+## 2026-12-13
+
+### AIに任せる開発の「進め方の決まり」を画面で作る、ハーネス工房を作りました
+
+Claude Code・GitHub Copilot・Codex・Cursor 向けに、AIエージェントへ開発を任せる際の「進め方の決まり」（ハーネス）を画面上で選びながら作れる Web アプリ「ハーネス工房」の紹介記事。工程順、人の承認が必要な工程、完了条件などを選ぶと、AGENTS.md や docs/harness/phases/、ツール別の設定ファイル（Claude Code なら .claude/settings.json で git push 前の確認や rm -rf・force push・.env 読み込みの禁止）を ZIP や setup-harness.sh で出力できる。アプリ内で AI は呼ばず、入力は localStorage のみに保存され、見直しも生成も固定規則で行うため結果は毎回同じになる。生成されるハーネスでは AI が指揮役となってサブエージェントに工程を任せ、検証コマンドは指揮役自身が実行して確認する。
+
+- **ソース**: [Zenn claudecode](https://zenn.dev/takokke/articles/d7466ed760892c)
+- **重要度**: 5/10
+- **タグ**: claude-code, cursor, copilot
 
 ---
 
