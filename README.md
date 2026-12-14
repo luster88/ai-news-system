@@ -94,6 +94,17 @@ pip install -r requirements.txt
 ANTHROPIC_API_KEY=sk-ant-...
 ```
 
+### 依存関係のロック
+
+`requirements.txt` / `requirements-dev.txt` はバージョン範囲を書く入力ファイルです。GitHub Actions はそこから生成したハッシュ付きの `requirements.lock`（`test.yml` は `requirements-dev.lock`）を `pip install --require-hashes` でインストールします。
+
+`requirements.txt` または `requirements-dev.txt` を編集したら、リポジトリのルートで両方のロックを再生成してコミットしてください（[uv](https://docs.astral.sh/uv/) が必要です）。
+
+```bash
+uv pip compile requirements.txt --python-version 3.11 --generate-hashes -o requirements.lock
+uv pip compile requirements-dev.txt --python-version 3.11 --generate-hashes -o requirements-dev.lock
+```
+
 ---
 
 ## 使い方

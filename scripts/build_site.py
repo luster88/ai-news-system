@@ -620,6 +620,38 @@ MD_EXTENSIONS = [
 ]
 
 
+def _safe_url(url: str) -> str:
+    """http / https / mailto と相対 URL 以外は "#" を返す。"""
+    # ブラウザと同じく、文字参照を展開し空白・制御文字を除いてからスキームを見る
+    scheme = re.match(r"[^/?#:]*:", re.sub(r"[\x00-\x20]", "", html.unescape(url)))
+    if scheme and scheme.group().lower() not in ("http:", "https:", "mailto:"):
+        return "#"
+    return url
+
+
+class _SafeUrlTreeprocessor(markdown.treeprocessors.Treeprocessor):
+    """http / https / mailto と相対 URL 以外の href・src を "#" に置き換える。"""
+
+    def run(self, root):
+        for el in root.iter():
+            for attr in ("href", "src"):
+                url = el.get(attr)
+                if url is None:
+                    continue
+                if _safe_url(url.replace(markdown.util.AMP_SUBSTITUTE, "&")) == "#":
+                    el.set(attr, "#")
+
+
+def _md_to_html(text: str) -> str:
+    """Markdown を HTML に変換する。本文は外部の RSS や Web ページ由来なので、
+    生の HTML はタグとして通さず文字として表示し、危険なスキームのリンクは無効化する。"""
+    md = markdown.Markdown(extensions=MD_EXTENSIONS)
+    md.preprocessors.deregister("html_block")
+    md.inlinePatterns.deregister("html")
+    md.treeprocessors.register(_SafeUrlTreeprocessor(md), "safe_url", 1)
+    return md.convert(text)
+
+
 def strip_front_matter(text: str) -> tuple[dict, str]:
     text = text.replace("\r\n", "\n")
     if not text.startswith("---\n"):
@@ -1285,7 +1317,7 @@ def build_article_pages(files: list[Path], linkable_topics: set[str] | None = No
         meta, body = strip_front_matter(raw)
         title = article_title_from_body(body, day)
 
-        article_html = markdown.markdown(body, extensions=MD_EXTENSIONS)
+        article_html = _md_to_html(body)
         article_html, sections = _wrap_article_sections(article_html)
 
         # トピック追跡ページがある topic_id はリンク化する
@@ -1527,7 +1559,7 @@ def _render_model_md_to_html(md_path: Path, back_href: str, back_label: str, roo
     report_date = meta.get("date", "")
     title = article_title_from_body(body, "最新AIモデルまとめ")
 
-    raw_html = markdown.markdown(body, extensions=MD_EXTENSIONS)
+    raw_html = _md_to_html(body)
     article_html = _classify_model_tables(raw_html)
 
     body_html = f"""
@@ -1759,7 +1791,7 @@ def _claude_daily_entry_html(entry: dict) -> str:
     """日次ページの1記事分の HTML を返す（article-body 内に置く）。"""
     title = html.escape(entry["title"])
     if entry["link"]:
-        title = f'<a href="{html.escape(entry["link"])}">{title}</a>'
+        title = f'<a href="{html.escape(_safe_url(entry["link"]))}">{title}</a>'
     cat_label = html.escape(_CLAUDE_CAT_LABELS.get(entry["category"], entry["category"]))
     topic_href = f'../../{entry["category"]}/{entry["slug"]}/index.html'
     meta = [f"重要度: {entry['score']}/10", f"カテゴリ: {cat_label}"]
@@ -1874,7 +1906,7 @@ def _build_claude_code_updates(out_base: Path, daily: dict[str, list[dict]]) -> 
         for e in releases:
             title = html.escape(e["title"])
             if e["link"]:
-                title = f'<a href="{html.escape(e["link"])}">{title}</a>'
+                title = f'<a href="{html.escape(_safe_url(e["link"]))}">{title}</a>'
             sections.append(f"<h3>{title} <small>({day})</small></h3>{_claude_release_summary_html(e['summary'])}")
             count += 1
     if not sections:
@@ -2114,7 +2146,7 @@ def build_claude_pages() -> None:
         meta, body = strip_front_matter(raw)
         title = article_title_from_body(body, slug)
 
-        article_html = markdown.markdown(body, extensions=MD_EXTENSIONS)
+        article_html = _md_to_html(body)
         article_html = _rewrite_claude_md_links(article_html)
         updated = meta.get("updated", meta.get("date", ""))
         cat_label = _CLAUDE_CAT_LABELS.get(cat, cat)
@@ -2211,7 +2243,7 @@ def _fav_item_html(fav: dict, root_rel: str) -> str:
     )
     memo_html = f'<div class="fav-memo">{html.escape(memo)}</div>' if memo else ""
 
-    return f"""<a class="list-row" href="{html.escape(url)}" target="_blank" rel="noopener">
+    return f"""<a class="list-row" href="{html.escape(_safe_url(url))}" target="_blank" rel="noopener">
       <div class="list-row-title">{html.escape(title)}</div>
       {memo_html}
       <div class="list-row-meta">
@@ -2699,7 +2731,7 @@ def _render_weekly_md_to_html(md_path: Path, back_href: str, root_rel: str, hist
     meta, body = strip_front_matter(raw)
     title = article_title_from_body(body, md_path.stem)
 
-    article_html = markdown.markdown(body, extensions=MD_EXTENSIONS)
+    article_html = _md_to_html(body)
 
     body_html = f"""
   <div class="layout">
@@ -2835,7 +2867,7 @@ def build_topic_pages(files: list[Path]) -> set[str]:
             {html.escape(e['date'])} / {html.escape(e.get('source', ''))} /
             <a href="../../news/{y}/{mo}/{e['date']}/index.html">日報を見る</a>
           </div>
-          <h2 style="margin:4px 0"><a href="{html.escape(e.get('link', '#'))}">{html.escape(e['title'])}</a></h2>
+          <h2 style="margin:4px 0"><a href="{html.escape(_safe_url(e.get('link', '#')))}">{html.escape(e['title'])}</a></h2>
           <p>{html.escape(e.get('summary', ''))}</p>
         </div>""")
 
