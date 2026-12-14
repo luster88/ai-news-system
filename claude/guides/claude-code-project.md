@@ -7,11 +7,12 @@ tags:
 - cowork
 - opus
 - performance
+- prompt
 - setup
 - windows
 - 新機能
 date: '2026-05-11'
-updated: '2026-11-07'
+updated: '2026-12-14'
 sources:
 - url: https://zenn.dev/schhrcat/articles/d2ba511ddf35a1
   title: ClaudeCodeでviライクエディタ「FoxEditor」を作ってみた#1
@@ -37,6 +38,9 @@ sources:
   title: I built a sailing sim with Claude Code and made the frontier models race
     each other in it
   date: '2026-11-07'
+- url: https://zenn.dev/haruto_miyai/articles/claudemd-entrance-obsidian
+  title: CLAUDE.md を「入口」にして、Obsidian の vault を AI に最短で読ませる
+  date: '2026-12-14'
 ---
 
 
@@ -45,7 +49,20 @@ sources:
 
 
 
+
 # Claude Code Project
+
+---
+
+## 2026-12-14
+
+### CLAUDE.md を「入口」にして、Obsidian の vault を AI に最短で読ませる
+
+Obsidian の vault が肥大化すると、Claude Code に全体を読ませたり grep させたりしても、雑音が増えたり、要約と原文が混同されたりする問題を解説する記事。解決策として、起動フォルダの CLAUDE.md を「入口」にし、vault の目的を1行で示すこと、記録の置き場所の規則、「まずこれを読む」表で索引層（summary・concepts を frontmatter に持つ要約や時系列ダイジェスト）へ誘導することを提案している。また CLAUDE.md が長くなると規則が読み落とされるため、毎回守らせたい「やってはいけないこと」の要点と地図だけを残し、詳細は分離する設計を勧めている。関連書籍『Obsidian と Claude Code で作る「AI が最短で正答に辿り着く第二の脳」』の一部を単独で読めるようにした内容である。
+
+- **ソース**: [Zenn claudecode](https://zenn.dev/haruto_miyai/articles/claudemd-entrance-obsidian)
+- **重要度**: 5/10
+- **タグ**: claude-code, setup, prompt
 
 ---
 

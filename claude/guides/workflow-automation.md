@@ -14,7 +14,7 @@ tags:
 - windows
 - 新機能
 date: '2026-04-26'
-updated: '2026-12-10'
+updated: '2026-12-14'
 sources:
 - url: https://zenn.dev/saytooy_arch/articles/14-zenn-auto-publish-pipeline
   title: Zenn自動公開パイプラインをclaude -pで構築した話
@@ -64,6 +64,9 @@ sources:
 - url: https://zenn.dev/genda_jp/articles/9fc84b211ed00b
   title: 判断は人に、実行はAIに。Agent SkillsとMagicPod MCPサーバーで実現するバッチ分析の自動化
   date: '2026-12-10'
+- url: https://blog.craftz.dog/how-i-auto-generate-narrated-feature-videos-for-my-app-with-remotion-and-claude-code
+  title: RemotionとClaude Codeで、アプリの機能説明動画を音声付きでいい感じに自動生成するコツ
+  date: '2026-12-14'
 ---
 
 
@@ -80,7 +83,20 @@ sources:
 
 
 
+
 # Workflow Automation
+
+---
+
+## 2026-12-14
+
+### RemotionとClaude Codeで、アプリの機能説明動画を音声付きでいい感じに自動生成するコツ
+
+個人開発アプリ Inkdrop の開発者が、Claude Code と Remotion を使って新機能の紹介動画やユーザーマニュアル用の動画を音声付きで自動生成するワークフローを紹介している。バージョンごとのまとめノートを MCP サーバー経由で Claude Code に読ませて新機能を把握させ、Remotion で動画をコードとして記述する。カーソルやクリックの描画、背景アニメーション、マスコットキャラクターなどの素材も組み合わせる。リリースノート作成やスクリーンショット撮影といった手作業を AI に任せ、個人開発者でもチュートリアル動画を作れるようにする実践的なガイドである。
+
+- **ソース**: [Hatena Bookmark Claude](https://blog.craftz.dog/how-i-auto-generate-narrated-feature-videos-for-my-app-with-remotion-and-claude-code)
+- **重要度**: 5/10
+- **タグ**: claude-code, mcp, prompt
 
 ---
 

@@ -11,7 +11,7 @@ tags:
 - sonnet
 - 新機能
 date: '2026-03-31'
-updated: '2026-12-12'
+updated: '2026-12-14'
 sources:
 - url: https://zenn.dev/whipea/articles/e63135d29f8e1f
   title: Claude Codeに課金してみたので、無料プランのAIで作った日記アプリのコードを本気レビューしてもらった
@@ -37,6 +37,12 @@ sources:
 - url: https://qiita.com/kawagoe6884/items/25d559e90fa522cd1572
   title: AIが書いたコードを CodeRabbit にレビューさせて 3 ヶ月経過した話
   date: '2026-12-12'
+- url: https://qiita.com/andygrave/items/49b0f9102042b35587b5
+  title: 【Claude Codeチームに学ぶコードレビュー 3/5】AIレビューの雑音と往復を減らす
+  date: '2026-12-14'
+- url: https://speakerdeck.com/tonkotsuboy_com/index-024f6081-d8bb-42a4-9b5c-49b2815a5868
+  title: Claude Codeが作る大量のPRを人間が理解しレビューするための試行錯誤
+  date: '2026-12-14'
 ---
 
 
@@ -46,7 +52,30 @@ sources:
 
 
 
+
 # Code Review Workflow
+
+---
+
+## 2026-12-14
+
+### 【Claude Codeチームに学ぶコードレビュー 3/5】AIレビューの雑音と往復を減らす
+
+Anthropic公式ブログ「How the Claude Code team does code review」を解説する連載第3回で、全PRにかかるAIレビューとセキュリティレビューを扱っている。AIレビューでは雑音の増加と、AI同士の指摘・修正の往復が一晩で50回超に及んだ失敗談があり、対策として複数AIによる投票での指摘絞り込み、Important/Nit/Pre-existingの重要度ラベル、3回往復で方針見直しを促す仕組みが紹介される。往復の原因は、指摘の約59%が最初のレビュー時点からあったコードだったことにある。公開版Code Reviewは指摘を書き込むだけでマージは止めないため、「Require conversation resolution before merging」の設定でスレッド解決を必須にする運用が提案されている。
+
+- **ソース**: [Qiita claudecode](https://qiita.com/andygrave/items/49b0f9102042b35587b5)
+- **重要度**: 6/10
+- **タグ**: claude-code, prompt, 新機能
+
+---
+
+### Claude Codeが作る大量のPRを人間が理解しレビューするための試行錯誤
+
+Ubie の Staff Product Engineer である鹿野壮氏が、Zennfes Autumn 2026 で発表した資料。Claude Code により1人で1日数十本のPRが作られる状況で、レビューを諦める「ミートプロキシ」にならずに内容を素早く正しく理解する方法を探っている。解決策は、関心ごとごとにPRを細かく分割して理解しやすくすることと、理解を助ける工夫の2本立て。ツールとして gh stack、gh pr create --attach、pstack、Claude Projects（worktree 活用）を紹介し、自作スキルの explainer-video（ナレーション付き解説動画を生成）と yomiyasu（日本語推敲）も取り上げている。
+
+- **ソース**: [Hatena Bookmark Claude](https://speakerdeck.com/tonkotsuboy_com/index-024f6081-d8bb-42a4-9b5c-49b2815a5868)
+- **重要度**: 5/10
+- **タグ**: claude-code, prompt, 新機能
 
 ---
 

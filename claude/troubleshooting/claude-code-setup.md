@@ -8,7 +8,7 @@ tags:
 - mac
 - setup
 date: '2026-03-23'
-updated: '2026-12-10'
+updated: '2026-12-14'
 sources:
 - url: https://qiita.com/juliuse/items/981cee0228c394ffc28f
   title: Claude Codeさいしょのつまずき【claudeコマンドが使えない】
@@ -25,13 +25,29 @@ sources:
 - url: https://zenn.dev/litalico/articles/7bd7f64a29c7ae
   title: 大切なClaudeのセッションを、テナント移行で失う前に
   date: '2026-12-10'
+- url: https://dev.classmethod.jp/articles/claude-code-sandbox-excluded-commands-drawio
+  title: Claude Codeの excludedCommands で draw.io のCLIをサンドボックスの外で動かしてみた
+  date: '2026-12-14'
 ---
 
 
 
 
 
+
 # Claude Code Setup
+
+---
+
+## 2026-12-14
+
+### Claude Codeの excludedCommands で draw.io のCLIをサンドボックスの外で動かしてみた
+
+Claude Code のサンドボックスを有効にすると、draw.io（Electron）の CLI が起動時の bootstrap_check_in（Mach サービス登録）を拒否されて終了コード 133 で止まる問題を検証した記事。書き込み先や allowMachLookup を許可しても解消せず、sandbox.excludedCommands に「drawio *」を追加するとサンドボックス外で実行され、PNG 書き出しに成功した。ただし cd など他のコマンドと組み合わせるとサンドボックス内で実行されてしまうため、CLAUDE.md に drawio の実行方法を明記しておく対策が有効だった。検証環境は draw.io 32.6.10（macOS、brew でインストール）。
+
+- **ソース**: [DevelopersIO claude-code](https://dev.classmethod.jp/articles/claude-code-sandbox-excluded-commands-drawio)
+- **重要度**: 5/10
+- **タグ**: claude-code, mac, setup
 
 ---
 

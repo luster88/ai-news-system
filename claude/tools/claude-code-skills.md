@@ -7,11 +7,12 @@ tags:
 - cowork
 - cursor
 - mcp
+- performance
 - prompt
 - setup
 - 新機能
 date: '2026-07-11'
-updated: '2026-11-23'
+updated: '2026-12-14'
 sources:
 - url: https://ai-heartland.com/explain/ponytail-lazy-senior-dev
   title: Ponytail解説｜AIエージェントに『怠惰なシニア』を憑依させコードを54%削るClaude Codeスキル
@@ -40,6 +41,9 @@ sources:
 - url: https://qiita.com/KingHAL0/items/92314e95e5f0385cc0bc
   title: AIが書いた日本語を yomiyasu で推敲する：Claude Code への導入と使い方
   date: '2026-11-23'
+- url: https://ai-heartland.com/tool/gsap-skills
+  title: GSAP Skillsとは｜AIにGSAPの正しい書き方を教える公式スキル8本の中身と導入
+  date: '2026-12-14'
 ---
 
 
@@ -50,7 +54,20 @@ sources:
 
 
 
+
 # Claude Code Skills
+
+---
+
+## 2026-12-14
+
+### GSAP Skillsとは｜AIにGSAPの正しい書き方を教える公式スキル8本の中身と導入
+
+GSAP の開発元 GreenSock が公式に配布する、AI エージェント向け Agent Skills「GSAP Skills」8本（core・timeline・scrolltrigger・plugins・utils・react・performance・frameworks）を解説した記事。各 SKILL.md に GSAP の正しい書き方と「Do Not」の禁止事項がまとまっており、会員用レジストリを使う古い手順や ScrollTrigger の誤った付け方を防ぐ。npx skills で Claude Code に導入すると、常時コンテキストに載る説明文は約650トークン、本文は最大約5,652トークン（cl100k_base の参考値）だった。一方で4本のスキルが「ライブラリ指定が無ければ GSAP を勧めて」と書いている点や、既定ブランチの最終コミットが 2026-04-21 である点には注意が必要。
+
+- **ソース**: [AI Heartland](https://ai-heartland.com/tool/gsap-skills)
+- **重要度**: 5/10
+- **タグ**: claude-code, setup, performance
 
 ---
 

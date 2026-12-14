@@ -5,11 +5,12 @@ subcategory: claude-code-configuration
 tags:
 - claude-code
 - cowork
+- mac
 - prompt
 - setup
 - 新機能
 date: '2026-05-12'
-updated: '2026-11-28'
+updated: '2026-12-14'
 sources:
 - url: https://qiita.com/Tadashi_Kudo/items/80a6a0c8fe73bd9450c3
   title: 104kスターのKarpathy CLAUDE.mdを試したら、手元に既にあった話——グローバルCLAUDE.mdで全PJ適用済みの実態
@@ -38,6 +39,9 @@ sources:
 - url: https://qiita.com/FPT_Oshima/items/ccb50c7767d43bd23870
   title: 【Day 8】CLAUDE.md の階層構造は、Active Directory の GPO 継承に似ている
   date: '2026-11-28'
+- url: https://dev.classmethod.jp/articles/claude-code-config-dir-multiple-orgs
+  title: Claude Codeで別の組織を使うならCLAUDE_CONFIG_DIRで設定フォルダを分けよう
+  date: '2026-12-14'
 ---
 
 
@@ -49,7 +53,20 @@ sources:
 
 
 
+
 # Claude Code Configuration
+
+---
+
+## 2026-12-14
+
+### Claude Codeで別の組織を使うならCLAUDE_CONFIG_DIRで設定フォルダを分けよう
+
+Claude Codeで普段と別の組織にログインしたい場合、/login のやり直しではPC全体のログインが置き換わってしまう。この記事では環境変数 CLAUDE_CONFIG_DIR で設定フォルダを分け、ターミナルごとに2つの組織を並行利用する方法を検証している。フォルダを分けると、認証情報（macOSではキーチェーン項目）、サーバー管理設定、claude.aiのスキル、MCP登録がフォルダごとに独立する。既存設定をシンボリックリンクで共有する場合は、設定の置き場所によってリンク対象を変える必要があり、~/.claude の中身をまとめてリンクすると動かないものがあったと報告している。
+
+- **ソース**: [DevelopersIO claude-code](https://dev.classmethod.jp/articles/claude-code-config-dir-multiple-orgs)
+- **重要度**: 5/10
+- **タグ**: claude-code, setup, mac
 
 ---
 

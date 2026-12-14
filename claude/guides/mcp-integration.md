@@ -12,7 +12,7 @@ tags:
 - sonnet
 - 新機能
 date: '2026-04-04'
-updated: '2026-12-13'
+updated: '2026-12-14'
 sources:
 - url: https://qiita.com/lovanaut/items/15fb6f0703f114000b78
   title: ChatGPTやClaudeからFORMLOVAを触り始める最短ガイド
@@ -47,6 +47,12 @@ sources:
 - url: https://zenn.dev/kmn/articles/c3633463de58fe
   title: 'Figma MCPの使い方: コードとデザインを往復する準備'
   date: '2026-12-13'
+- url: https://dev.classmethod.jp/articles/mcp-skills-extension-claude-code
+  title: MCP サーバーから Claude Code に skill を配る Skills extension の仕組みと使い方
+  date: '2026-12-14'
+- url: https://takanakahiko.hatenablog.com/entry/2026/12/12/020727
+  title: Skills over MCP の話をさせてくれ - takanakahiko’s blog
+  date: '2026-12-14'
 ---
 
 
@@ -59,7 +65,30 @@ sources:
 
 
 
+
 # Mcp Integration
+
+---
+
+## 2026-12-14
+
+### MCP サーバーから Claude Code に skill を配る Skills extension の仕組みと使い方
+
+MCP サーバーから Claude Code に skill を配信する「Skills extension」の仕組みと使い方を解説した記事。サーバーが skills/list と skills/get の2メソッドを実装し、skill 本文や付属ファイルは resources/read で返す。ホストは manifest の SHA-256 digest と大きさで内容を検証し、ずれていれば取り直す。skill は S3 などに置けるため、プラグインの版を上げずにサーバー側の差し替えだけで更新を全員に届けられる。Claude Code では <サーバー名>:<skill 名> の形で / 一覧に並び、1サーバーあたり表示は100個までという制約がある。筆者は個人プランの Claude Code 2.1.340 で PR レビュー手順の見本 skill を配信して動作を確認した。
+
+- **ソース**: [DevelopersIO claude-code](https://dev.classmethod.jp/articles/mcp-skills-extension-claude-code)
+- **重要度**: 6/10
+- **タグ**: claude-code, mcp, 新機能
+
+---
+
+### Skills over MCP の話をさせてくれ - takanakahiko’s blog
+
+MCP サーバー自体が Skill を配布できるようになる「Skills over MCP」（SEP-2640）を解説したブログ記事。MCP サーバーが skill:// URI でリソースを公開し、エージェントは skills/list で一覧を取得する。起動時にコンテキストへ載るのは Skill の名前と Description だけで、本体は使用時に読み込まれる。そのため、これまで Description に詰め込んでいたツールの使い方（例: SQL MCP のテーブル説明）を Skill に移してコンテキストを節約できる。Claude Code が Description を 4,096 文字で切り詰める点や、Tool search 利用時にも残る課題にも触れており、HubSpot・Atlassian などの採用例も紹介されている。
+
+- **ソース**: [Hatena Bookmark Claude](https://takanakahiko.hatenablog.com/entry/2026/12/12/020727)
+- **重要度**: 6/10
+- **タグ**: mcp, claude-code, performance
 
 ---
 

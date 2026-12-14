@@ -3,7 +3,9 @@ title: News Roundup
 category: ecosystem
 subcategory: news-roundup
 tags:
+- claude-api
 - claude-code
+- claude-console
 - cowork
 - mcp
 - performance
@@ -11,7 +13,7 @@ tags:
 - release
 - 新機能
 date: '2026-08-27'
-updated: '2026-09-26'
+updated: '2026-12-14'
 sources:
 - url: https://qiita.com/homhom44/items/23463739397a68e74028
   title: Claude Code開発者が押さえておきたいAnthropicニュース（2026-08-27）
@@ -43,6 +45,9 @@ sources:
 - url: https://qiita.com/homhom44/items/e39210b00cec72264827
   title: AIが勝手に手を出す危険と、止める設計の勘所を解説！Claude Code開発者が押さえておきたいAnthropicニュース（2026-09-26）
   date: '2026-09-26'
+- url: https://qiita.com/aiapi_radar_news/items/ddf0fc0e0fde43843e55
+  title: ファインチューニングAPIが明日停止、Gemini 4のキャッシュが有料化｜今週のAI API変更（12/7-12/13）
+  date: '2026-12-14'
 ---
 
 
@@ -54,7 +59,20 @@ sources:
 
 
 
+
 # News Roundup
+
+---
+
+## 2026-12-14
+
+### ファインチューニングAPIが明日停止、Gemini 4のキャッシュが有料化｜今週のAI API変更（12/7-12/13）
+
+OpenAI・Anthropic・Google などの主要AI APIの仕様・価格・廃止・規約の変更を、公式ドキュメントを出典に毎週まとめる個人運営（非公式）の週次まとめ記事（12/7〜12/13分、全19項目）。直近の期限は2026-12-15で、OpenAI の /v1/fine_tuning 配下エンドポイント群の廃止と、Google lyria-realtime-exp（Live Music API）の停止が重なる。lyria-realtime-exp は自動リルートされず、代替も明示されていない。Gemini 4 全モデルのプロンプトキャッシュは2027-01-12に値上げされる。Claude 関連では、Compliance API の Activity Feed、Claude Console の API キー／テレメトリ送信先、Usage Policy の禁止用途、Message Batches API などの規約変更と、Messages API／Managed Agents の新機能が挙がっている。本文は途中で途切れており、Claude 関連項目の詳細は確認できないため、原典での確認が必要。
+
+- **ソース**: [Qiita claude](https://qiita.com/aiapi_radar_news/items/ddf0fc0e0fde43843e55)
+- **重要度**: 4/10
+- **タグ**: claude-api, claude-console, pricing
 
 ---
 

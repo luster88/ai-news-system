@@ -11,7 +11,7 @@ tags:
 - sonnet
 - 新機能
 date: '2026-04-18'
-updated: '2026-12-11'
+updated: '2026-12-14'
 sources:
 - url: https://www.reddit.com/r/ClaudeAI/comments/1sp1mzs/look_how_they_massacred_my_boy
   title: Look how they massacred my boy
@@ -41,6 +41,9 @@ sources:
 - url: https://institute.anthropic.com/your-thoughts-on-ai
   title: What 490k people told Anthropic they want from AI
   date: '2026-12-11'
+- url: https://techcrunch.com/2026/12/13/claude-users-biggest-request-is-ai-safety
+  title: Claude users’ biggest request is AI safety
+  date: '2026-12-14'
 ---
 
 
@@ -51,7 +54,20 @@ sources:
 
 
 
+
 # Community Feedback
+
+---
+
+## 2026-12-14
+
+### Claude users’ biggest request is AI safety
+
+Anthropicは、Claude および Claude Code のユーザー490,074人を対象に、AIが生活に与えた影響と同社への要望を尋ねた大規模な定性調査の結果を公表した。Anthropic自身が「史上最大の定性調査」と位置づけている。同社への要望で最多だったのは「AIをより安全に開発すること」(32%)で、次いで「AIへのアクセス改善」(27%)だった。国の豊かさによって回答の傾向が異なり、豊かな国ほど安全性を求める声が強く、貧しい国ほどAIが高価すぎるという声が多かった。AI開発の減速や一時停止への支持は北米・西欧・オセアニアで多く、加速への支持は中央・東アジアで多かった。回答者はAnthropicのユーザーに限られ、オプトイン方式で自己選択バイアスもあるため、一般の人々を代表する結果ではない。
+
+- **ソース**: [TechCrunch Claude](https://techcrunch.com/2026/12/13/claude-users-biggest-request-is-ai-safety)
+- **重要度**: 4/10
+- **タグ**: claude-code
 
 ---
 

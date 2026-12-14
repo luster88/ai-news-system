@@ -13,7 +13,7 @@ tags:
 - pricing
 - sonnet
 date: '2026-04-16'
-updated: '2026-12-13'
+updated: '2026-12-14'
 sources:
 - url: https://ai-heartland.com/explain/claude-api-pricing-calculator-2026
   title: Claude API 料金を徹底比較｜Anthropic全モデル月額コスト計算シミュレーター【2026年版】
@@ -44,6 +44,9 @@ sources:
 - url: https://zenn.dev/sunsiyuan/articles/coding-plan-comparison-jp
   title: コーディング月額プランを比較する（GLM、Kimi、Claude、DeepSeek）
   date: '2026-12-13'
+- url: https://qiita.com/whitemarshall/items/60ae30141c113e95d731
+  title: GPT-6.3 AstraとClaude Fable 5.2を比較する：長文入力とコード修正で変わるAPI費用
+  date: '2026-12-14'
 ---
 
 
@@ -53,7 +56,20 @@ sources:
 
 
 
+
 # Pricing Comparison
+
+---
+
+## 2026-12-14
+
+### GPT-6.3 AstraとClaude Fable 5.2を比較する：長文入力とコード修正で変わるAPI費用
+
+GPT-6.3 AstraとClaude Fable 5.2のAPI費用を、長文入力としきい値の観点から比較した記事。通常単価は両モデルとも入力8ドル・出力40ドル（100万トークンあたり）だが、Astraは入力が272,000トークンを超えるとリクエスト全体に入力16ドル・出力60ドルが適用される。Fableは100万トークンのコンテキスト内なら通常単価のまま。20万トークンの依頼9件と30万トークンの依頼1件の例では、平均で見るとどちらも20.80ドルだが、1件ずつ計算するとFableは20.80ドル、Astraは23.40ドルになる。対策として、利用記録に単価区分の列を追加して行ごとに費用を出してから集計すること、トークン数はモデルごとに実測すること、長いファイルを機械的に分割しないことを挙げている。外部ゲートウェイの接続手順への誘導を含み、本文は途中で終わっている。
+
+- **ソース**: [Qiita claude](https://qiita.com/whitemarshall/items/60ae30141c113e95d731)
+- **重要度**: 4/10
+- **タグ**: pricing, claude-api, claude-code
 
 ---
 

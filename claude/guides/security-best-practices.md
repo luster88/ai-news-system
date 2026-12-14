@@ -3,11 +3,14 @@ title: Security Best Practices
 category: guides
 subcategory: security-best-practices
 tags:
+- claude-api
 - claude-code
+- mcp
 - prompt
 - setup
+- 新機能
 date: '2026-07-21'
-updated: '2026-10-25'
+updated: '2026-12-14'
 sources:
 - url: https://qiita.com/suzuyoshi/items/49710258b7cf11e17ae7
   title: AIに全自動でサービスを作らせたら、セキュリティはどうなる? — Claude Codeに組んだ「多層防御スタック」
@@ -18,11 +21,27 @@ sources:
 - url: https://zenn.dev/whshido/articles/claude-code-security-measures-2026
   title: 個人開発者がClaudeでできるセキュリティ対策まとめてみた
   date: '2026-10-25'
+- url: https://zenn.dev/taru_neko/articles/ai-agent-identity-wag
+  title: AIエージェントのIdentity設計 ― 何単位で分けるか、WAGをどう活用するか
+  date: '2026-12-14'
 ---
 
 
 
+
 # Security Best Practices
+
+---
+
+## 2026-12-14
+
+### AIエージェントのIdentity設計 ― 何単位で分けるか、WAGをどう活用するか
+
+複数のAIエージェントが業務システムを操作する際に、Service Identityを何単位で分けるべきかを整理した記事。Identityの粒度は、認可やアクセス停止を独立して行いたい単位を基準に決めるのがよく、履歴追跡だけが目的なら共有Identityに Agent ID と実行IDを記録する方法でも対応できると述べている。Anthropicがベータ対応するWorkload Authorization Grant（WAG）は、RFC 7523のJWT Bearer Grantを基にした仕様案で、接続先がプラットフォームのWorkload Identity Providerを事前に信頼することで、Agentごとのクライアント登録を不要にする。筆者はWAGの価値を、新しい認証・認可の仕組みの提供ではなく、プラットフォームと外部サービス間で実装ルールを共通化する点にあると考察し、経費精算システムを例に、属性ベースの認可や既存のデータ認可との組み合わせを解説している。
+
+- **ソース**: [Zenn mcp](https://zenn.dev/taru_neko/articles/ai-agent-identity-wag)
+- **重要度**: 5/10
+- **タグ**: claude-api, mcp, 新機能
 
 ---
 

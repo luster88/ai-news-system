@@ -12,7 +12,7 @@ tags:
 - sonnet
 - 新機能
 date: '2026-06-29'
-updated: '2026-12-12'
+updated: '2026-12-14'
 sources:
 - url: https://qiita.com/moha0918_/items/8bd90fc2c1391c4769a1
   title: Claude Code v0.2.21〜v2.1.195｜CLIからマルチエージェント基盤への全履歴｜毎日Changelog解説
@@ -71,6 +71,9 @@ sources:
 - url: https://github.com/anthropics/claude-agent-sdk-typescript/releases/tag/v0.3.346
   title: v0.3.346
   date: '2026-12-12'
+- url: https://dev.classmethod.jp/articles/20261212-cc-updates-v2-1-346
+  title: Claude Code v2.1.346 の主要アップデート - OpenTelemetry スパンの拡充とサンドボックスの挙動変更
+  date: '2026-12-14'
 ---
 
 
@@ -90,7 +93,22 @@ sources:
 
 
 
+
 # Claude Code Changelog
+
+---
+
+## 2026-12-14
+
+### Claude Code v2.1.346 の主要アップデート - OpenTelemetry スパンの拡充とサンドボックスの挙動変更
+
+変更点: Claude Code v2.1.346（2026-12-12公開）で計83件の変更（追加9・変更11・改善5・修正58）。OTEL_LOG_SYSTEM_PROMPTS が追加され、カスタム／追加のシステムプロンプトを OpenTelemetry のトレーススパンに載せられる（既定は無効）。macOS サンドボックスに sandbox.allowNewRepositories が追加され、サンドボックス内での git リポジトリのクローン・作成が可能になった。また、Claude が書いたファイルへのユーザー編集が元に戻る問題、claude agents 削除時に別セッションの worktree が未コミット変更ごと消える問題、VS Code の差分変更が破棄される問題などが修正された。VS Code 拡張向けの変更は16件。
+影響: OpenTelemetry の変更に伴い、既存のダッシュボードやスクリプトの見直しが必要になる場合がある。CHANGELOG で breaking と明記された変更が1件、利用者側の対応が必要な挙動変更が4件ある。
+必要な対応: OpenTelemetry のダッシュボードやスクリプトを使っている場合は変更内容を確認して見直す。「破壊的変更・要対応」の節の5件を確認し、サンドボックス設定やシステムプロンプトのトレース取得が必要なら各設定を有効化する。なお記事では、Claude のステータスページの稼働率が、実際のリクエスト成功率（5分バケットの平均）に基づく算出へ刷新されたことも紹介している。
+
+- **ソース**: [DevelopersIO claude-code](https://dev.classmethod.jp/articles/20261212-cc-updates-v2-1-346)
+- **重要度**: 7/10
+- **タグ**: claude-code, release, 新機能
 
 ---
 

@@ -14,7 +14,7 @@ tags:
 - windows
 - 新機能
 date: '2026-03-23'
-updated: '2026-12-12'
+updated: '2026-12-14'
 sources:
 - url: https://qiita.com/pro-tein/items/49e5dbec705c3497dd51
   title: 【Claude Code】Hooks機能でデスクトップ通知を設定してみた
@@ -92,6 +92,12 @@ sources:
 - url: https://zenn.dev/ichikawa_y/articles/claude-code-stop-hook-validation
   title: Claude CodeのStop hookが増えたので、バリデーションのように「NGの一覧」を返す入口1本にまとめた
   date: '2026-12-12'
+- url: https://zenn.dev/arnolfjp/articles/8d50244c426846
+  title: AI に会話を取りこぼさず覚えさせたいなら、MCP ではなくフック ― 会話メモリを作ってわかったこと
+  date: '2026-12-14'
+- url: https://zenn.dev/haruto_miyai/articles/shell-func-memory-92gb
+  title: 同名のシェル関数でメモリ 92GB を使い切り、Mac が止まった。Claude Code に「実行前に止める」仕組みを入れた
+  date: '2026-12-14'
 ---
 
 
@@ -116,7 +122,30 @@ sources:
 
 
 
+
 # Claude Code Hooks
+
+---
+
+## 2026-12-14
+
+### AI に会話を取りこぼさず覚えさせたいなら、MCP ではなくフック ― 会話メモリを作ってわかったこと
+
+AIとの会話を取りこぼさず記憶させるには、モデルの判断に依存するMCPツールではなく、アプリが毎ターン確実に実行するフックを使うべきだと主張する記事。Claude Code用の会話メモリ「N3MemoryCore(N3MC)」では、UserPromptSubmitとStopのフックでローカルのFastAPIサーバーに保存・検索を依頼し、Claudeのトークンを消費せず、多言語で過去の会話を自動的に呼び出せる。フックのないClaudeデスクトップチャットやChatGPTではMCPが頼りだが保存はモデル任せになるため、設計相談などの経緯まで残したいならCodexやClaude Codeなどフックのあるアプリで相談することを勧めている。N3MC FreeとMCP LiteはApache License 2.0で公開されている。
+
+- **ソース**: [Zenn mcp](https://zenn.dev/arnolfjp/articles/8d50244c426846)
+- **重要度**: 5/10
+- **タグ**: claude-code, mcp, prompt
+
+---
+
+### 同名のシェル関数でメモリ 92GB を使い切り、Mac が止まった。Claude Code に「実行前に止める」仕組みを入れた
+
+Claude Code が生成したシェルコマンドで、既存コマンド（tr）と同名の関数が定義され、関数が自分自身を無限に呼び出してメモリが92GBに達し Mac が停止した事例の報告です。シェルは外部コマンドより関数を先に解決するため、同名関数の定義は避け、包む場合は `command tr` や `\tr` を使うのが基本です。ただし AI が毎回守るとは限らないため、PreToolUse フックで Bash コマンドを検査し、終了コード2で実行前に拒否する仕組みを紹介しています。さらに、プロセス数（例：200）やメモリ（例：12GB）の上限を監視する見張りプロセスの設置、重い処理の同時実行を1本に制限する運用も提案しています。
+
+- **ソース**: [Zenn claudecode](https://zenn.dev/haruto_miyai/articles/shell-func-memory-92gb)
+- **重要度**: 6/10
+- **タグ**: claude-code, mac, performance
 
 ---
 

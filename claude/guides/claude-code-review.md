@@ -7,9 +7,11 @@ tags:
 - claude-code
 - cowork
 - performance
+- prompt
+- windows
 - 新機能
 date: '2026-07-14'
-updated: '2026-11-08'
+updated: '2026-12-14'
 sources:
 - url: https://qiita.com/sorabcjanne1/items/8f3a354ff073ed69aac2
   title: Claude Codeにプロダクションコードを全チェックさせたら、金銭バグ4件を含む15件の不具合を自動修正してくれた話
@@ -23,12 +25,28 @@ sources:
 - url: https://qiita.com/kai_kou/items/460bc72fdf72345767bf
   title: code-reviewの背景実行はv2.1.300でどう変わったか、変遷と実測
   date: '2026-11-08'
+- url: https://zenn.dev/yorusuzu/articles/claude-code-ai-article-review-record
+  title: 'AI に書かせた記事 20 本の公開前レビュー記録: 必須の指摘を種類別に数えてチェック表にした（1 リポジトリの記録）'
+  date: '2026-12-14'
 ---
 
 
 
 
+
 # Claude Code Review
+
+---
+
+## 2026-12-14
+
+### AI に書かせた記事 20 本の公開前レビュー記録: 必須の指摘を種類別に数えてチェック表にした（1 リポジトリの記録）
+
+Claude Code で記事を書き、レビュー専用サブエージェントで公開前チェックを行う1リポジトリの記録20本を振り返った事例です。初回判定は合格2本・条件付き合格17本・不合格1本で、「必須」指摘を事前固定した規則で種類別に分類し、2つの AI に別々に分類させて8行のチェック表にまとめています。各行は出典や数値、日付、バージョンなどを突き合わせる手順（grep・curl・gh を使う例）と対応づけられています。レビュー・規則作成・分類がすべて AI で、指摘一覧や CSV は非公開のため件数を再計算できないなど、限界も明記されています。
+
+- **ソース**: [Zenn claudecode](https://zenn.dev/yorusuzu/articles/claude-code-ai-article-review-record)
+- **重要度**: 4/10
+- **タグ**: claude-code, prompt, windows
 
 ---
 

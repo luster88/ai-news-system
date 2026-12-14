@@ -8,11 +8,12 @@ tags:
 - cowork
 - cursor
 - mcp
+- opus
 - prompt
 - setup
 - 新機能
 date: '2026-03-29'
-updated: '2026-12-13'
+updated: '2026-12-14'
 sources:
 - url: https://www.reddit.com/r/ClaudeAI/comments/1s6jouf/anthropic_shares_how_to_make_claude_code_better
   title: Anthropic shares how to make Claude code better with a harness
@@ -53,6 +54,9 @@ sources:
 - url: https://zenn.dev/kazeharumichi/articles/78efc2bbd2153e
   title: Claude・GPT・GeminiにUI案を競わせたら、優勝案の目玉機能を4時間半後に消した
   date: '2026-12-13'
+- url: https://zenn.dev/maura/articles/f63d534cf0d56a
+  title: Opus と Fable の使い分けは「型を直せば済むか」の1問で決める
+  date: '2026-12-14'
 ---
 
 
@@ -67,7 +71,20 @@ sources:
 
 
 
+
 # Multi Agent Workflow
+
+---
+
+## 2026-12-14
+
+### Opus と Fable の使い分けは「型を直せば済むか」の1問で決める
+
+Claude Code で AI 組織「村雨」を運用する筆者が、Opus 5.5 と Fable（5.1/5.2）の使い分けを、箇所ごとに「型（決まった手順・決まりの文・ひな形）を直せば済むか」と1問だけ問い、済まない所を Fable に渡すという基準で整理した記録。Fable は「測り方そのものを疑う」といった発想面で優れる一方、その判定は別セッションの Opus 監査役が点検しており、11/6 の判定では重大0・中5・軽微4、最大の案出し5本でも5本とも指摘が出た。11/10 には1位の仮説の土台が強すぎると指摘された例もあり、Fable の発想を Opus の監査で補う二段運用の実例として参考になる。
+
+- **ソース**: [Zenn claude](https://zenn.dev/maura/articles/f63d534cf0d56a)
+- **重要度**: 5/10
+- **タグ**: claude-code, opus, prompt
 
 ---
 

@@ -19,7 +19,7 @@ tags:
 - windows
 - 新機能
 date: '2026-03-26'
-updated: '2026-12-13'
+updated: '2026-12-14'
 sources:
 - url: https://qiita.com/tatematsu-k/items/ac8a83b09b2aa17416c6
   title: claudecodeを使ってAIドリブン開発をする前に読みたかった
@@ -501,6 +501,9 @@ sources:
 - url: https://zenn.dev/u_zero/articles/88857312c2ce4b
   title: Claude Codeに「承認」と返した28件を、あとから読み返した
   date: '2026-12-13'
+- url: https://qiita.com/satounogohan/items/90137dd26e12f4cf2001
+  title: 進捗はもう手で書かない。Claude が書く artifact でチームの進捗を回し始めた!!
+  date: '2026-12-14'
 ---
 
 
@@ -623,7 +626,20 @@ sources:
 
 
 
+
 # Claude Code Workflow
+
+---
+
+## 2026-12-14
+
+### 進捗はもう手で書かない。Claude が書く artifact でチームの進捗を回し始めた!!
+
+2人の開発チームが、Slackのcanvasに手書きしていた進捗議事録を、Claudeのartifact（Sheets・Docs・Whiteboard）に置き換えた事例の紹介。進捗はSheetsに1タスク1行で持ち、書き込みはClaude Codeのスキル（/daily-note）が朝夕に下書きして行う。読む用にはDocsを使い、図はWhiteboardにまとめる。TrelloやJiraのような新ツールを覚える負担を避け、作業が進むClaude Codeのセッションを読ませて進捗管理を任せる方針を取った。段階の簡素化（7段階から4段階）や、artifactのコメント欄から開いているセッションに修正を頼む運用など、実践的な工夫も共有されている。
+
+- **ソース**: [Qiita claudecode](https://qiita.com/satounogohan/items/90137dd26e12f4cf2001)
+- **重要度**: 5/10
+- **タグ**: claude-code, 新機能, cowork
 
 ---
 

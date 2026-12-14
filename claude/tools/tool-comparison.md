@@ -9,8 +9,9 @@ tags:
 - cursor
 - mcp
 - performance
+- windows
 date: '2026-04-07'
-updated: '2026-10-12'
+updated: '2026-12-14'
 sources:
 - url: https://ai-heartland.com/explain/claude-code-vs-cursor-comparison-2026
   title: Claude Code vs Cursor徹底比較2026年版：CLI派とIDE派、どちらを選ぶべきか
@@ -36,6 +37,9 @@ sources:
 - url: https://qiita.com/Next-Survive/items/e5753afa06abe370dbe8
   title: Codex・Claude Code・Gemini、それぞれ何に強いのか ― 得意分野を分けて整理した
   date: '2026-10-12'
+- url: https://zenn.dev/ochioyoutube/articles/823577a9c5b8fc
+  title: Playwright CLI v0.1.26 vs MCP v0.0.87 Windows実測：DOM爆発解消、軽さはCLI・速さはMCP
+  date: '2026-12-14'
 ---
 
 
@@ -45,7 +49,20 @@ sources:
 
 
 
+
 # Tool Comparison
+
+---
+
+## 2026-12-14
+
+### Playwright CLI v0.1.26 vs MCP v0.0.87 Windows実測：DOM爆発解消、軽さはCLI・速さはMCP
+
+Playwright CLI v0.1.26 と Playwright MCP v0.0.87 を Windows 環境で、5ステップ操作×各3回の条件で実測比較した記事。MCP は最新版でスナップショットをファイルへ書き出す仕様に変わり、操作中の出力文字数は CLI とほぼ同じ（差1.6%）で、DOM爆発は解消済みと報告している。一方、MCP は起動時に25ツール分のスキーマ（約21,838字・約5,460トークン）を固定消費するため、短いタスクではトークン面で CLI が有利。実行速度は常駐 JSON-RPC の MCP が平均1.77秒、CLI が平均3.30秒で、約1.64〜1.87倍速い。短い単発確認は CLI、10ステップ以上の連続操作は MCP という使い分けを提案している。
+
+- **ソース**: [Zenn mcp](https://zenn.dev/ochioyoutube/articles/823577a9c5b8fc)
+- **重要度**: 5/10
+- **タグ**: mcp, performance, windows
 
 ---
 
