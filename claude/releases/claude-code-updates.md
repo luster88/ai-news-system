@@ -16,7 +16,7 @@ tags:
 - vscode
 - 新機能
 date: 2026-03-23
-updated: '2026-12-11'
+updated: '2026-12-15'
 sources:
 - url: https://github.com/anthropics/claude-code/releases
   title: Claude Code GitHub Releases
@@ -140,7 +140,11 @@ sources:
 - url: https://dev.classmethod.jp/articles/20261211-cc-updates-v2-1-345
   title: Claude Code v2.1.345 の主要アップデート - Claude Duet と Claude Code の連携
   date: '2026-12-11'
+- url: https://github.com/anthropics/claude-code/releases/tag/v2.1.347
+  title: v2.1.347
+  date: '2026-12-15'
 ---
+
 
 
 
@@ -221,6 +225,20 @@ Claude Code の主要なリリース・機能追加を時系列で記録する�
 
 - [セットアップガイド](../guides/setup.md)
 - [ツール比較](../tools/comparison.md)
+
+---
+
+## 2026-12-15
+
+### v2.1.347
+
+変更点: /eval-builder（有料プランのベータ）で過去のPRに対する /code-review を検証し、REVIEW.md の変更効果を確認できるようになった。auto mode がブロックした操作を許可するプロンプト（ctrl+x y で常時許可、ctrl+x o で一度だけ許可）や、別アカウント・組織で会話を続ける前の確認プロンプト（VS Code・バックグラウンドセッション、順次展開）も追加された。macOS/Linux/WSL ではホームフォルダ・ディスク全体・トップレベルのシステムフォルダへの rm を拒否する安全チェックが入った（セルフホステッドランナーや一時設定フォルダ使用時は対象外）。さらに /desktop と claude --desktop、デバイス管理経由の企業サインイン（inferenceIdpOidc と ANTHROPIC_BASE_URL）、Bedrock/Vertex/Foundry 等での MCP サーバー由来スキル（ベータ）と MCP tasks の対応範囲拡大、OpenTelemetry エクスポートのリトライと IPv6 対応、Artifact ツールのタイトル検索などが追加された。
+影響: 破壊的な rm 操作が事前に防がれるようになり、スクリプト経由でも安全性が高まる。auto mode でブロックされた操作を承認しやすくなり、企業環境ではIdP連携サインインや MCP 機能の利用範囲が広がる。Enterprise Admin Console のサインイン期限切れ警告や、プラグイン削除時の警告で運用上の見落としも減る。
+必要な対応: 必須の対応はなし。MCP サーバー由来スキルを使う管理者は managed settings で disableDirectMcpSkills を false に設定する。MCP tasks を無効にする場合は CLAUDE_CODE_DISABLE_MCP_TASKS=1 を設定する。デバイス管理でのサインインを導入する場合は inferenceIdpOidc と ANTHROPIC_BASE_URL を設定する。
+
+- **ソース**: [Claude Code Releases](https://github.com/anthropics/claude-code/releases/tag/v2.1.347)
+- **重要度**: 7/10
+- **タグ**: claude-code, release, 新機能
 
 ---
 

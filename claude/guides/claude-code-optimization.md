@@ -16,7 +16,7 @@ tags:
 - sonnet
 - 新機能
 date: '2026-03-31'
-updated: '2026-12-09'
+updated: '2026-12-15'
 sources:
 - url: https://qiita.com/nishiken1118/items/6b16557fcabf784c861e
   title: 過去の session をほしい時に参照する方針で claude-mem のトークン消費を激減させた話
@@ -73,6 +73,9 @@ sources:
 - url: https://ai-heartland.com/agent/prompt-audit
   title: prompt-auditとは｜古いCLAUDE.mdとハーネスの「足しすぎ」を見つける監査
   date: '2026-12-09'
+- url: https://zenn.dev/miyan/articles/claude-api-harness-audit-guide
+  title: claude-api harness-audit入門：古いモデル向け足場コードの見つけ方と直し方
+  date: '2026-12-15'
 ---
 
 
@@ -92,7 +95,20 @@ sources:
 
 
 
+
 # Claude Code Optimization
+
+---
+
+## 2026-12-15
+
+### claude-api harness-audit入門：古いモデル向け足場コードの見つけ方と直し方
+
+Claude Code v2.1.335（2026年12月3日）で追加された /claude-api harness-audit の入門記事。古いモデル向けに書かれたエージェントハーネスの足場コード（ループ上限、サブエージェント、コンテキスト管理、注入リマインダー、セッション開始処理）を検出し、修正を diff で提案するコマンドを解説している。筆者の実測では、Claude を呼ぶコードがないリポジトリでは Step 0 で停止して検出0件となり、実在の設定では H1〜H4 の4分類と確度付きで指摘が返った。目的は全撤去ではなく、モデル能力の代替だった足場と今も必要な足場の仕分けであり、採否は人間が diff を読んで判断する。姉妹コマンドの prompt-audit も同日に強化されており、別々に回すことが推奨されている。
+
+- **ソース**: [Zenn claude](https://zenn.dev/miyan/articles/claude-api-harness-audit-guide)
+- **重要度**: 6/10
+- **タグ**: claude-code, claude-api, 新機能
 
 ---
 

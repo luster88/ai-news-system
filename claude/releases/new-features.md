@@ -7,12 +7,13 @@ tags:
 - claude-code
 - claude-console
 - cowork
+- mac
 - mcp
 - opus
 - release
 - 新機能
 date: '2026-07-21'
-updated: '2026-12-10'
+updated: '2026-12-15'
 sources:
 - url: https://www.reddit.com/r/ClaudeAI/comments/1v2qdct/new_teach_claude_a_skill
   title: 'New: Teach Claude a skill'
@@ -37,6 +38,16 @@ sources:
 - url: https://techcrunch.com/2026/12/09/claudes-new-explore-page-will-let-you-find-artifacts-created-by-your-colleagues
   title: Claude’s new explore page will let you find artifacts created by your colleagues
   date: '2026-12-10'
+- url: https://the-decoder.com/claude-enterprise-gets-an-automatic-model-router-that-picks-between-haiku-sonnet-and-opus
+  title: Claude Enterprise gets an automatic model router that picks between Haiku,
+    Sonnet, and Opus
+  date: '2026-12-15'
+- url: https://techcrunch.com/2026/12/15/claude-now-lets-you-create-widgets-on-ios-and-android
+  title: Claude now lets you create widgets on iOS and Android
+  date: '2026-12-15'
+- url: https://the-decoder.com/claudes-new-widgets-hint-at-a-future-where-you-prompt-your-own-phone-os
+  title: Claude's new widgets hint at a future where you prompt your own phone OS
+  date: '2026-12-15'
 ---
 
 
@@ -44,7 +55,40 @@ sources:
 
 
 
+
 # New Features
+
+---
+
+## 2026-12-15
+
+### Claude Enterprise gets an automatic model router that picks between Haiku, Sonnet, and Opus
+
+Anthropic が Claude Enterprise 向けに、最初のメッセージを読んでモデルと推論の深さ（reasoning effort）を自動選択する「Auto」オプションをベータ提供開始した。文法修正などの簡単な作業は Haiku 5.5、日常業務は Sonnet 5.5、複数ステップや重要度の高いタスクは Opus 5.5 に振り分けられる。対象組織の管理者が有効化すると既定になるが、ユーザーは手動でモデルを切り替えられる。Anthropic の社内テストでは総コストはほぼ同水準だが組織ごとに差があり、Sonnet や Haiku を既定にしていた組織はやや高くなる傾向がある。チャットと Cowork を統合した新UIでのみ動作し、ゼロデータ保持・HIPAA対応設定・自己管理の暗号鍵を使う組織は利用できない。
+
+- **ソース**: [The Decoder Claude](https://the-decoder.com/claude-enterprise-gets-an-automatic-model-router-that-picks-between-haiku-sonnet-and-opus)
+- **重要度**: 7/10
+- **タグ**: claude-console, cowork, 新機能
+
+---
+
+### Claude now lets you create widgets on iOS and Android
+
+Anthropicは、ClaudeのiOS/Android向けに、ユーザーがカスタムウィジェットを作成できる新機能を公開した。作りたいウィジェットをClaudeに説明するだけで生成され、アプリストアへの申請は不要。作成したウィジェットはホーム画面のウィジェット追加候補に表示され、チャットから直接ホーム画面に追加することもできる。ウィジェットはClaudeと連携したアプリやWebサイトをナレッジベースとして利用できる。対象はPro、Max、Ultraプランの購読者で、Android 12以上、iOS 26.4またはiPadOS 26.4以上のデバイスで利用可能。Nothing、Google（Gemini）、Samsungなど競合も同様のウィジェット作成機能を展開・準備している。
+
+- **ソース**: [TechCrunch Claude](https://techcrunch.com/2026/12/15/claude-now-lets-you-create-widgets-on-ios-and-android)
+- **重要度**: 7/10
+- **タグ**: 新機能, release, claude-api
+
+---
+
+### Claude's new widgets hint at a future where you prompt your own phone OS
+
+Anthropic の Claude アプリが、テキストプロンプトから iPhone・iPad・Android 向けのカスタムホーム画面ウィジェットを生成できるようになった（ベータ版）。各ウィジェットは接続済みの1つのアプリまたは承認済みの Web サイトに連携でき、Claude 自体も呼び出せる。アプリを閉じていても 15〜60 分ごとに更新され、7日間アプリを開かないと更新が停止する。ウィジェットごとに 1 デバイスあたり 1 日 30 回の Claude リクエストが可能で、作成とリクエストはプランの利用上限を消費する。利用には iOS 26.4 または Android 12 以上と Pro・Max・Ultra プランが必要で、ほとんどのヘルス系・金融系コネクタは対象外。
+
+- **ソース**: [The Decoder Claude](https://the-decoder.com/claudes-new-widgets-hint-at-a-future-where-you-prompt-your-own-phone-os)
+- **重要度**: 7/10
+- **タグ**: 新機能, claude-console, mac
 
 ---
 

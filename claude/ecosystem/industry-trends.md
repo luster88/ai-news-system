@@ -9,7 +9,7 @@ tags:
 - prompt
 - 新機能
 date: '2026-05-12'
-updated: '2026-11-27'
+updated: '2026-12-15'
 sources:
 - url: https://the-decoder.com/tokenmaxxing-spreads-at-amazon-as-employees-game-internal-ai-leaderboards
   title: '"Tokenmaxxing" spreads at Amazon as employees game internal AI leaderboards'
@@ -28,13 +28,29 @@ sources:
 - url: https://techcrunch.com/2026/11/26/as-anthropic-ipos-grand-theft-auto-vi-proves-why-efficiency-isnt-a-virtue
   title: Grand Theft Auto VI proves why efficiency isn’t a virtue
   date: '2026-11-27'
+- url: https://www.anthropic.com/institute/scaling-agents
+  title: Evidence from scaling agents at Anthropic
+  date: '2026-12-15'
 ---
 
 
 
 
 
+
 # Industry Trends
+
+---
+
+## 2026-12-15
+
+### Evidence from scaling agents at Anthropic
+
+Anthropic が社内でのエージェントチーム運用の実態を公開した研究記事。2026年10月時点で最も利用される社内エージェント基盤では同時に約43,000のエージェントが稼働し、従業員約5,300人を大きく上回る。エージェントの約4分の3が10体以上のチームで動き、人間が1週間以上かかる長時間タスクの割合は3月の4%から10月に約70%へ増加した。チーム規模を拡大すると、わずかな追加計算量で同じ性能にはるかに速く到達できる（「チームスケーリング係数」）ことが示され、AI研究以外の科学分野でも高速化の兆しがあるとしている。
+
+- **ソース**: [Anthropic Research](https://www.anthropic.com/institute/scaling-agents)
+- **重要度**: 7/10
+- **タグ**: performance, 新機能
 
 ---
 

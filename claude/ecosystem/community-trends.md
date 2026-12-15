@@ -12,7 +12,7 @@ tags:
 - performance
 - 新機能
 date: '2026-04-13'
-updated: '2026-08-17'
+updated: '2026-12-15'
 sources:
 - url: https://techcrunch.com/2026/04/12/at-the-humanx-conference-everyone-was-talking-about-claude
   title: At the HumanX conference, everyone was talking about Claude
@@ -28,12 +28,28 @@ sources:
 - url: https://qiita.com/Skillselion/items/d61adafc9d4457d10d90
   title: 8月17日、Claude Codeスキル検索1位は計画インタビューのGrill Meだった
   date: '2026-08-17'
+- url: https://www.anthropic.com/research/economic-index-data-release-december-2026
+  title: 'Anthropic Economic Index data release: December 2026'
+  date: '2026-12-15'
 ---
 
 
 
 
+
 # Community Trends
+
+---
+
+## 2026-12-15
+
+### Anthropic Economic Index data release: December 2026
+
+Anthropicは、Claudeの利用が職業・産業・地域別に経済へ与える影響を追跡する「Anthropic Economic Index」のデータを、今回から月次で公開すると発表しました。システム改善により準リアルタイムでの追跡が可能になり、月末から約45日後に公開されます。今回の公開は2026年10月までのデータで、Chat/Cowork、1P API、Claude Codeの標準化された月次データセットを含みます。Chatは2024年4月まで遡った時系列、1P APIとClaude Codeは2026年4月以降が対象です。データはHugging Faceと公式サイトから入手できます。パイプライン再構築により、サンプリング方法（週単位から時間ごとの固定数抽出へ）や分類モデル（全月をSonnet 4.6で分類）が変わったため、過去レポートの数値とは差異が出る場合があります。過去データは改訂されることがあり、変更履歴が付きます。
+
+- **ソース**: [Anthropic Research](https://www.anthropic.com/research/economic-index-data-release-december-2026)
+- **重要度**: 5/10
+- **タグ**: claude-code, cowork, claude-api
 
 ---
 

@@ -11,7 +11,7 @@ tags:
 - pricing
 - 新機能
 date: '2026-04-03'
-updated: '2026-11-22'
+updated: '2026-12-15'
 sources:
 - url: https://qiita.com/kotauchisunsun/items/ab78bb338500b4c71103
   title: Claude Codeの首位陥落。CodexがシェアNo.1へ。 ～データで見る2026年3月のAI Codingの動向まとめ～
@@ -37,6 +37,9 @@ sources:
   title: US technology stocks suffer their worst weekly loss since the pandemic as
     AI doubts pile up
   date: '2026-11-22'
+- url: https://www.anthropic.com/research/economic-index-december-2026-report
+  title: 'Anthropic Economic Index report: Undercurrents'
+  date: '2026-12-15'
 ---
 
 
@@ -45,7 +48,20 @@ sources:
 
 
 
+
 # Market Trends
+
+---
+
+## 2026-12-15
+
+### Anthropic Economic Index report: Undercurrents
+
+Anthropic Economic Index の最新レポート「Undercurrents」が、AI の経済的影響を示す主要指標をまとめています。AI 活用度の高い米国の産業（IT・金融など）では、2025年以降に労働生産性の伸びが他産業より約6ポイント速く加速しました。ただし AI が唯一の要因とは限りません。失業率や賃金には、AI への曝露度による差はまだ見られません。Claude ユーザーへの調査では、AI で生産性が「大幅に」または「非常に」上がると答えた人が73%から84%に増え、AI が単独でこなせる業務の割合も36%から44%に上昇しました。一方、米国4年制大学のコンピューティング専攻の入学者は2024年以降約20%減少しており、キャリア選択にも変化が現れています。
+
+- **ソース**: [Anthropic Research](https://www.anthropic.com/research/economic-index-december-2026-report)
+- **重要度**: 5/10
+- **タグ**: claude-api
 
 ---
 

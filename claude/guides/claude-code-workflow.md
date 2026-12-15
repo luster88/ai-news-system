@@ -19,7 +19,7 @@ tags:
 - windows
 - 新機能
 date: '2026-03-26'
-updated: '2026-12-14'
+updated: '2026-12-15'
 sources:
 - url: https://qiita.com/tatematsu-k/items/ac8a83b09b2aa17416c6
   title: claudecodeを使ってAIドリブン開発をする前に読みたかった
@@ -504,6 +504,9 @@ sources:
 - url: https://qiita.com/satounogohan/items/90137dd26e12f4cf2001
   title: 進捗はもう手で書かない。Claude が書く artifact でチームの進捗を回し始めた!!
   date: '2026-12-14'
+- url: https://zenn.dev/vietngo18dev/articles/94738000dcb6f0
+  title: Claude Code の許可待ちにスマホから対応する3つの方法（Remote Control / SSH + tmux / Afar）
+  date: '2026-12-15'
 ---
 
 
@@ -627,7 +630,20 @@ sources:
 
 
 
+
 # Claude Code Workflow
+
+---
+
+## 2026-12-15
+
+### Claude Code の許可待ちにスマホから対応する3つの方法（Remote Control / SSH + tmux / Afar）
+
+Claude Code が実行許可待ちで止まったとき、スマホから許可や指示を出す3つの方法を紹介する記事。公式の Remote Control（/remote-control で QR コードを表示し claude.ai/code から接続、Pro/Max/Team/Enterprise 等が対象で API キー認証や Bedrock・Vertex 等は対象外）、Tailscale 経由の SSH + tmux、MIT ライセンスのプラグイン Afar（Claude Code 2.1.287 以降、スマホでのログイン不要）を扱う。プッシュ通知の可否、iOS 16.4 以降の要件、スマホでの Esc/Shift+Tab 入力のしにくさなど、各方法の制約や注意点もまとめている。
+
+- **ソース**: [Zenn claude](https://zenn.dev/vietngo18dev/articles/94738000dcb6f0)
+- **重要度**: 5/10
+- **タグ**: claude-code, setup, 新機能
 
 ---
 

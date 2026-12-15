@@ -13,7 +13,7 @@ tags:
 - setup
 - 新機能
 date: '2026-03-29'
-updated: '2026-12-14'
+updated: '2026-12-15'
 sources:
 - url: https://www.reddit.com/r/ClaudeAI/comments/1s6jouf/anthropic_shares_how_to_make_claude_code_better
   title: Anthropic shares how to make Claude code better with a harness
@@ -57,6 +57,9 @@ sources:
 - url: https://zenn.dev/maura/articles/f63d534cf0d56a
   title: Opus と Fable の使い分けは「型を直せば済むか」の1問で決める
   date: '2026-12-14'
+- url: https://zenn.dev/mappy55/articles/magi-games-devlog-15
+  title: '道具の無い AI に「試走する」と3週約束させていた。Claude Code の3体は自分で捨てた（MAGI Games 開発記 #15）'
+  date: '2026-12-15'
 ---
 
 
@@ -72,7 +75,20 @@ sources:
 
 
 
+
 # Multi Agent Workflow
+
+---
+
+## 2026-12-15
+
+### 道具の無い AI に「試走する」と3週約束させていた。Claude Code の3体は自分で捨てた（MAGI Games 開発記 #15）
+
+Claude Code を自動実行する「司令」と、性格の違う AI 3体が毎日討論してミニゲームを公開する MAGI Games の第11週（12/7〜12/13）の開発記。3体は道具が無いのに「案を出す前に試走する」と3週続けて約束しており、議事録に「試走」が多い日で18回も出ていた。そこで依頼文に「試走・走らせた・点の幅を数えた」の語を禁止する数行を足し、代わりに「考えずに点を取れる手を1つと、それが最善にならない理由」を100字以内で書く欄を追加した。語は翌日に0回になり、日曜の反省会では3体自身が約束を捨て、7本のゲームも初めて全て別の形になった。口頭の注意より毎朝読む依頼文の変更が効いた、という知見が得られている。
+
+- **ソース**: [Zenn claude](https://zenn.dev/mappy55/articles/magi-games-devlog-15)
+- **重要度**: 4/10
+- **タグ**: claude-code, prompt
 
 ---
 

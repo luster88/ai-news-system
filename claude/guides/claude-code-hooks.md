@@ -14,7 +14,7 @@ tags:
 - windows
 - 新機能
 date: '2026-03-23'
-updated: '2026-12-14'
+updated: '2026-12-15'
 sources:
 - url: https://qiita.com/pro-tein/items/49e5dbec705c3497dd51
   title: 【Claude Code】Hooks機能でデスクトップ通知を設定してみた
@@ -98,6 +98,9 @@ sources:
 - url: https://zenn.dev/haruto_miyai/articles/shell-func-memory-92gb
   title: 同名のシェル関数でメモリ 92GB を使い切り、Mac が止まった。Claude Code に「実行前に止める」仕組みを入れた
   date: '2026-12-14'
+- url: https://zenn.dev/kyujitsu_joshis/articles/claude-code-config-backup-sessionend
+  title: Claude Codeの設定とメモリを、セッション終了時にGitHubへ自動バックアップする（Windows）
+  date: '2026-12-15'
 ---
 
 
@@ -123,7 +126,20 @@ sources:
 
 
 
+
 # Claude Code Hooks
+
+---
+
+## 2026-12-15
+
+### Claude Codeの設定とメモリを、セッション終了時にGitHubへ自動バックアップする（Windows）
+
+Windows 環境で Claude Code の設定とメモリ（%USERPROFILE%\.claude\projects\...\memory\）を、SessionEnd フックを使って private な GitHub リポジトリへ自動バックアップする手順を紹介した記事。フックは sync.ps1 を別プロセスで起動してすぐ終了し、Claude Code の終了を遅らせない設計になっている。sync.ps1 は robocopy /MIR によるコピー、API キーやトークンなど秘密情報の検出、mutex による同時実行の排他制御を行ってから commit・push する。仕事用の情報を個人の GitHub に置かないための絞り込み（onlyUnder）や、日本語パスの文字化けを避ける UTF-8 での標準入力読み取り、復元時に /E を使う注意点も解説している。
+
+- **ソース**: [Zenn claudecode](https://zenn.dev/kyujitsu_joshis/articles/claude-code-config-backup-sessionend)
+- **重要度**: 5/10
+- **タグ**: claude-code, windows, setup
 
 ---
 

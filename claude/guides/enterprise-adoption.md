@@ -9,9 +9,10 @@ tags:
 - cursor
 - mcp
 - performance
+- pricing
 - setup
 date: '2026-03-28'
-updated: '2026-10-24'
+updated: '2026-12-15'
 sources:
 - url: https://zenn.dev/kenji_harada/articles/ai-coding-revolution-2026
   title: AIコーディング革命の実態：スタートアップが先行する理由と大企業の課題
@@ -22,11 +23,27 @@ sources:
 - url: https://zenn.dev/aigakari_jp/articles/6a6bfe91b5ddbd
   title: 説明会のあと、質問が増えた。2回目の説明でまとめて答えたこと
   date: '2026-10-24'
+- url: https://qiita.com/_it_/items/3bc61c3a95c1a4cd89cb
+  title: 【Claude Enterprise × Entra ID】SCIM 連携で学んだ「誰が使えるか」と「どの部門か」を分けるグループ設計
+  date: '2026-12-15'
 ---
 
 
 
+
 # Enterprise Adoption
+
+---
+
+## 2026-12-15
+
+### 【Claude Enterprise × Entra ID】SCIM 連携で学んだ「誰が使えるか」と「どの部門か」を分けるグループ設計
+
+Claude Enterprise を Microsoft Entra ID と SCIM 連携で全社配布する際のグループ設計を解説した記事。部署属性ベースの動的グループをそのまま Claude に同期すると、部内共用アカウントなど利用させたくないアカウントまで追加されてしまう問題が起きた。解決策として、既存の権限グループ（claude-role-*）にだけ Claude のグループマッピングを適用して「利用判定」を担わせ、部署の動的グループは「所属判定」専用に分離した。これにより部門単位のコスト管理、スキルの公開範囲、プロジェクト・チャットの共有にも応用できる。製品仕様は2026年12月時点で、Entra の memberOf プレビュー機能は終了し MemberOf Next への移行が必要という注意も含まれる。
+
+- **ソース**: [Qiita claude](https://qiita.com/_it_/items/3bc61c3a95c1a4cd89cb)
+- **重要度**: 5/10
+- **タグ**: claude-console, setup, pricing
 
 ---
 

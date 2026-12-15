@@ -5,13 +5,14 @@ subcategory: claude-code-skills
 tags:
 - claude-code
 - cowork
+- cursor
 - mcp
 - performance
 - prompt
 - setup
 - 新機能
 date: '2026-03-22'
-updated: '2026-12-13'
+updated: '2026-12-15'
 sources:
 - url: https://qiita.com/souichirou/items/26f3c6fe731e710f62e3
   title: Claude Codeのexample-skillsを全部使いこなすガイド【17種類まとめ】
@@ -106,6 +107,12 @@ sources:
 - url: https://qiita.com/Skillselion/items/00e93a96698c0c1c92a3
   title: 'Claude Code の Remotion 公式スキル: CSS transition がレンダリングされない理由と、そのルールの置き場所'
   date: '2026-12-13'
+- url: https://zenn.dev/chukidx_dev/articles/claudecode-skill-bundled-script
+  title: Claude Code のスキルに確認用スクリプトを同梱する — AI が読み違えない出力の書き方と、呼ばれるかのテスト
+  date: '2026-12-15'
+- url: https://zenn.dev/mzsenavi/articles/bf67d385864954
+  title: AIコーディングエージェントに医療データの扱いを教えるスキル「hipaa-guardrails-skill」を作った
+  date: '2026-12-15'
 ---
 
 
@@ -135,7 +142,30 @@ sources:
 
 
 
+
 # Claude Code Skills
+
+---
+
+## 2026-12-15
+
+### Claude Code のスキルに確認用スクリプトを同梱する — AI が読み違えない出力の書き方と、呼ばれるかのテスト
+
+Claude Code のスキル（SKILL.md）に Python の確認用スクリプトを同梱し、数える・照合するといった機械的な点検を毎回同じ結果にする方法を、CSV 点検（必須列・空欄・社員番号の重複）の例で解説した記事。スクリプトの出力を AI が読み違えた実例（「行数: 4」を「見出しを除くと 3 件」と二重に引いた、行番号が出力されず推測で補った）を挙げ、「データの行数: 4(見出しの行は数えていません)」「(3, 4行目)」のように、AI が言い換えても意味が変わらない出力にする書き方を示す。さらに unittest で出力形式を固定する方法と、claude -p と --output-format stream-json で Skill ツールが呼ばれる／呼ばれないことを確認するテスト手順も紹介している。
+
+- **ソース**: [Zenn claudecode](https://zenn.dev/chukidx_dev/articles/claudecode-skill-bundled-script)
+- **重要度**: 5/10
+- **タグ**: claude-code, prompt, 新機能
+
+---
+
+### AIコーディングエージェントに医療データの扱いを教えるスキル「hipaa-guardrails-skill」を作った
+
+医療系Webアプリ開発向けに、AIコーディングエージェントへHIPAA(米国医療情報保護法)の観点を教えるスキル「hipaa-guardrails-skill」をGitHubで公開した紹介記事。スキルはSKILL.mdを含むフォルダ形式で、Claude Codeのほか、Codex、Cursor、Gemini CLIなどでも使える。初回のセットアップモードではリポジトリを読み取り専用でスキャンし、患者データの所在・ロール・外部サービスを計画として提示し、確認後にdocs/hipaa/へ文書を作成する。変更時のチェックモードでは、Blocker/Warningなどの段階で指摘し、結果をreviews/に記録する。
+
+- **ソース**: [Zenn claudecode](https://zenn.dev/mzsenavi/articles/bf67d385864954)
+- **重要度**: 5/10
+- **タグ**: claude-code, cursor, setup
 
 ---
 

@@ -14,7 +14,7 @@ tags:
 - sonnet
 - 新機能
 date: '2026-04-08'
-updated: '2026-12-11'
+updated: '2026-12-15'
 sources:
 - url: https://www.reddit.com/r/ClaudeAI/comments/1sfzcyk/official_anthropic_introduces_claude_managed
   title: 'Official: Anthropic introduces Claude Managed Agents, everything you need
@@ -147,6 +147,12 @@ sources:
 - url: https://github.com/anthropics/claude-agent-sdk-typescript/releases/tag/v0.3.345
   title: v0.3.345
   date: '2026-12-11'
+- url: https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.21.0
+  title: v2.21.0
+  date: '2026-12-15'
+- url: https://github.com/anthropics/claude-agent-sdk-typescript/releases/tag/v0.3.347
+  title: v0.3.347
+  date: '2026-12-15'
 ---
 
 
@@ -177,7 +183,30 @@ sources:
 
 
 
+
 # Claude Api
+
+---
+
+## 2026-12-15
+
+### v2.21.0
+
+Anthropic Python SDK v2.21.0 のリリース。削除レスポンスに skill_id や message_batch_id などの名前付きフィールドが追加され、従来の id は非推奨になった。使用量・コストレポートには chat/session タグと Claude Meetings のプロダクトフィルタが加わり、Webhook イベントデータにも session_id などの名前付きリソース ID が追加され、data.id は非推奨となった。プラグインとプラグインマーケットプレイスが beta 外でサポートされ、beta 呼び出し側にはエラー型の名前空間移動、content_scan.reason の値の kebab-case から snake_case への変更、set から update へのメソッド名変更などの破壊的変更が含まれる。
+
+- **ソース**: [Anthropic SDK Python Releases](https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.21.0)
+- **重要度**: 7/10
+- **タグ**: claude-api, release, 新機能
+
+---
+
+### v0.3.347
+
+Claude Agent SDK（TypeScript）v0.3.347 のリリースノート。rewindFiles() に skippedForFailedBackup が追加され、get_task_output の応答に task_id が付き、サブエージェント向け MCP tasks にも対応した。getSessionMessages()、renameSession()/tagSession()、setModel() 後の /model 切り替えなど多数の不具合が修正された。read-only や acceptEdits の Bash コマンドの扱い、rewindFiles() の挙動、出力末尾行の改行処理などに破壊的変更が含まれる。
+
+- **ソース**: [Claude Agent SDK TS Releases](https://github.com/anthropics/claude-agent-sdk-typescript/releases/tag/v0.3.347)
+- **重要度**: 7/10
+- **タグ**: claude-api, release, bugfix
 
 ---
 

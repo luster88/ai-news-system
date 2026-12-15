@@ -6,11 +6,12 @@ tags:
 - claude-code
 - cowork
 - mcp
+- performance
 - prompt
 - setup
 - 新機能
 date: '2026-07-19'
-updated: '2026-11-22'
+updated: '2026-12-15'
 sources:
 - url: https://qiita.com/peka2/items/9ce150b3b480516fc16e
   title: Claude Code に iOSアプリの E2Eテスト までやらせるようにした（iOSシミュレータ + AXe）
@@ -39,6 +40,9 @@ sources:
 - url: https://zenn.dev/yasuakiomokawa/articles/3ac970c3a3a1c7
   title: AIエージェントに堅牢なテストを書かせるには？
   date: '2026-11-22'
+- url: https://zenn.dev/nislab/articles/54545ded59d726
+  title: AIに重複したテストを書かせないために
+  date: '2026-12-15'
 ---
 
 
@@ -49,7 +53,20 @@ sources:
 
 
 
+
 # Claude Code Testing
+
+---
+
+## 2026-12-15
+
+### AIに重複したテストを書かせないために
+
+Claude Code で開発する際、AI が既存テストと重複するテストを書いてしまう原因と対策を解説した記事。レビューで指摘された実体験をもとに、各テストが実際に動かす範囲を整理し、「そのテストでしか気づけないバグがあるか」を重複判断の基準としている。AI は隣接する同種テストを1〜2本参照するだけで、対象関数名を全層で検索する手順が欠けていること、ルールに「同じケースを探す」指示がないこと、古いモックテストを直す方が最小変更になることが原因と分析する。AI は既存コードを再利用せず新規に書く傾向があるとする研究（More Code, Less Reuse, MSR 2026）にも触れている。
+
+- **ソース**: [Zenn claudecode](https://zenn.dev/nislab/articles/54545ded59d726)
+- **重要度**: 5/10
+- **タグ**: claude-code, prompt, performance
 
 ---
 

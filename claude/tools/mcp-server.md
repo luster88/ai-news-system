@@ -15,7 +15,7 @@ tags:
 - windows
 - 新機能
 date: '2026-03-25'
-updated: '2026-12-13'
+updated: '2026-12-15'
 sources:
 - url: https://zenn.dev/rimon/articles/11a680c4b530ab
   title: 【Claude Codeから画像生成】画像生成MCPを作ってnpmに公開した — Gemini / OpenAI / FLUX対応
@@ -208,6 +208,9 @@ sources:
 - url: https://qiita.com/destinywxc/items/fbfa3e0483dda03748b8
   title: AI文章の「機械っぽさ」をローカルで定量分析するゼロ依存MCPサーバーを作ってみた（Burstiness・語彙多様性・定型句検出）
   date: '2026-12-13'
+- url: https://zenn.dev/spaceradar/articles/c1058072d01870
+  title: 宇宙データのMCPサーバーを Claude・ChatGPT・Gemini・エディタにつなぐ手順（キー不要）
+  date: '2026-12-15'
 ---
 
 
@@ -264,7 +267,20 @@ sources:
 
 
 
+
 # Mcp Server
+
+---
+
+## 2026-12-15
+
+### 宇宙データのMCPサーバーを Claude・ChatGPT・Gemini・エディタにつなぐ手順（キー不要）
+
+無料の3D宇宙マップ Space Radar が公開しているリモートMCPサーバー（https://mcp.spaceradar.ai/mcp、Streamable HTTP、登録・APIキー不要）を、Claude、ChatGPT、Gemini、各種CLI、VS Code・Cursor に追加する手順をまとめた記事。Claude ではカスタムコネクタを「No sign-in」で追加し、Free プランは1つまで、Team/Enterprise はオーナーが先に登録する必要がある。Claude はクラウドから接続するため、ローカルのMCPサーバーには使えない点にも注意が必要。Claude Code では --scope user を付けて全プロジェクトで使え、claude mcp list や /mcp で接続状態を確認できる。ChatGPT では Plugins から「Add custom MCP server」で追加し、現在は developer mode をオンにする必要がない。
+
+- **ソース**: [Zenn claude](https://zenn.dev/spaceradar/articles/c1058072d01870)
+- **重要度**: 4/10
+- **タグ**: mcp, claude-code, cursor
 
 ---
 

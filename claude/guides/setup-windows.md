@@ -8,7 +8,7 @@ tags:
 - setup
 - windows
 date: '2026-06-20'
-updated: '2026-11-26'
+updated: '2026-12-15'
 sources:
 - url: https://qiita.com/soldierboy/items/beb47801a1c81c5b4e35
   title: Claudeにyosysとopenroad環境構築をお願いした
@@ -22,12 +22,28 @@ sources:
 - url: https://qiita.com/goyle/items/82e0267ddf8128128f1d
   title: 【Windows版】claude-memプラグインのインストールから起動テストまで完全ガイド
   date: '2026-11-26'
+- url: https://qiita.com/whitemarshall/items/9dddcd88fea47314ab31
+  title: 最新版Claude CodeをWindowsで設定する：外部APIへの接続をログで検証する
+  date: '2026-12-15'
 ---
 
 
 
 
+
 # Setup Windows
+
+---
+
+## 2026-12-15
+
+### 最新版Claude CodeをWindowsで設定する：外部APIへの接続をログで検証する
+
+Windows版Claude Desktopの「Code」機能で、サードパーティのゲートウェイ（Crazyrouter）経由で外部APIに接続する設定手順を解説した記事。Developer Modeを有効にし、Configure Third-Party Inferenceで接続先URL・APIキー・bearer認証・モデルIDを設定する流れを示している。接続テストやモデル探索の成功だけでは推論可否は確認できないため、応答時刻と管理画面のUsage Logsを照合して検証する点が特徴。あわせてPowerShellでのCLI版の設定方法と、OPENAI_API_KEYなどの環境変数が変更される副作用についても注意している。
+
+- **ソース**: [Qiita claude](https://qiita.com/whitemarshall/items/9dddcd88fea47314ab31)
+- **重要度**: 5/10
+- **タグ**: claude-code, windows, setup
 
 ---
 

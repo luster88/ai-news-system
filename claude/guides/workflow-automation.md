@@ -14,7 +14,7 @@ tags:
 - windows
 - 新機能
 date: '2026-04-26'
-updated: '2026-12-14'
+updated: '2026-12-15'
 sources:
 - url: https://zenn.dev/saytooy_arch/articles/14-zenn-auto-publish-pipeline
   title: Zenn自動公開パイプラインをclaude -pで構築した話
@@ -67,6 +67,9 @@ sources:
 - url: https://blog.craftz.dog/how-i-auto-generate-narrated-feature-videos-for-my-app-with-remotion-and-claude-code
   title: RemotionとClaude Codeで、アプリの機能説明動画を音声付きでいい感じに自動生成するコツ
   date: '2026-12-14'
+- url: https://qiita.com/tademushi/items/e7abd888ec41efb8d657
+  title: 報告書もスライドも卒論もすべてQuartoで。｜Git/GitHubとClaudeで回す卒研文書作成ワークフロー
+  date: '2026-12-15'
 ---
 
 
@@ -84,7 +87,20 @@ sources:
 
 
 
+
 # Workflow Automation
+
+---
+
+## 2026-12-15
+
+### 報告書もスライドも卒論もすべてQuartoで。｜Git/GitHubとClaudeで回す卒研文書作成ワークフロー
+
+卒業研究の週報・概要・スライド・卒論といった多様な提出物を、1つのQuartoリポジトリとGitHubで一元管理し、デスクトップアプリのClaudeに書式ひな形作成や体裁調整を任せるワークフローの紹介記事。.qmd/.yml/.bibをすべてテキストにし、見た目設定をstyles/に集約、metadata-filesで提出物ごとに読み込む構成にすることで、Claudeがリポジトリ全体を見て安全に編集できる。文献はreferences.bibとCSLで共通化し、APAからSIST 02への変更もcsl行の差し替えだけで対応できる。テンプレートリポジトリも公開されている。
+
+- **ソース**: [Qiita claude](https://qiita.com/tademushi/items/e7abd888ec41efb8d657)
+- **重要度**: 4/10
+- **タグ**: claude-code, setup, prompt
 
 ---
 
