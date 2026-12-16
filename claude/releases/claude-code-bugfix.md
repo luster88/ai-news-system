@@ -15,7 +15,7 @@ tags:
 - release
 - 新機能
 date: '2026-07-16'
-updated: '2026-12-08'
+updated: '2026-12-16'
 sources:
 - url: https://qiita.com/moha0918_/items/c8b144e3ba36744b964b
   title: Claude Code v2.1.211｜Bedrock/Vertexのキャッシュ課金バグが直る｜毎日Changelog解説
@@ -59,6 +59,9 @@ sources:
 - url: https://www.anthropic.com/research/april-23-postmortem
   title: An update on recent Claude Code quality reports
   date: '2026-12-08'
+- url: https://github.com/anthropics/claude-code/releases/tag/v2.1.348
+  title: v2.1.348
+  date: '2026-12-16'
 ---
 
 
@@ -72,7 +75,22 @@ sources:
 
 
 
+
 # Claude Code Bugfix
+
+---
+
+## 2026-12-16
+
+### v2.1.348
+
+変更点: UserPromptSubmit フックの入力に添付ファイル（画像・ドキュメント、画像にはファイルパス付き）が追加された。フルスクリーンモードでテキスト選択（Shift+Left）とリンクを開く操作（Ctrl+]）が追加された。claude -p で破損した ~/.claude.json を最新の正常なバックアップから復元する環境変数 CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP が追加された。管理対象フックが実行不能・タイムアウト・不正な JSON を返した場合に claude -p が stderr へ警告を出すようになった。スクリーンリーダーモードの権限プロンプトに note フィールドが追加された。Windows の Git Bash で直接入力したホームフォルダへの rm を拒否するチェックが追加された。2.1.347 で発生した HTTP MCP サーバーのツール消失と、新しい beta ヘッダーを 403 で拒否するゲートウェイ経由で全メッセージが失敗する問題の回帰バグが修正された。停止したバックグラウンド処理の再起動、使用制限メッセージの繰り返し、/compact 中の入力が別ターンとして送信される問題、auto memory からパスワードやコードが削除される問題（2.1.341〜2.1.346）、auto mode が承認済みプランのステップや package.json などへの最初の編集を誤ってブロックする問題も修正された。
+影響: 2.1.347 を使用中でゲートウェイ／クラウドプロキシ経由や HTTP MCP サーバーを利用しているユーザーは、メッセージ失敗やツール消失が解消される。フック開発者は添付ファイル情報を利用できる。auto mode やバックグラウンド処理の挙動が安定する。
+必要な対応: 2.1.347 の回帰バグの影響を受けている場合は v2.1.348 へアップデートすることを推奨する。2.1.341〜2.1.346 で auto memory に保存したパスワードやコードが消えていた場合は、再度記憶させる必要がある。
+
+- **ソース**: [Claude Code Releases](https://github.com/anthropics/claude-code/releases/tag/v2.1.348)
+- **重要度**: 7/10
+- **タグ**: claude-code, release, bugfix
 
 ---
 

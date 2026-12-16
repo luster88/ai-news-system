@@ -14,7 +14,7 @@ tags:
 - windows
 - 新機能
 date: '2026-04-26'
-updated: '2026-12-15'
+updated: '2026-12-16'
 sources:
 - url: https://zenn.dev/saytooy_arch/articles/14-zenn-auto-publish-pipeline
   title: Zenn自動公開パイプラインをclaude -pで構築した話
@@ -70,6 +70,9 @@ sources:
 - url: https://qiita.com/tademushi/items/e7abd888ec41efb8d657
   title: 報告書もスライドも卒論もすべてQuartoで。｜Git/GitHubとClaudeで回す卒研文書作成ワークフロー
   date: '2026-12-15'
+- url: https://zenn.dev/hanadev/articles/25a9a2adfa8244
+  title: ブラウザでのデータ登録を安全に AI に任せるために試したこと（WebMCPっぽいことにトライ)
+  date: '2026-12-16'
 ---
 
 
@@ -88,7 +91,20 @@ sources:
 
 
 
+
 # Workflow Automation
+
+---
+
+## 2026-12-16
+
+### ブラウザでのデータ登録を安全に AI に任せるために試したこと（WebMCPっぽいことにトライ)
+
+管理画面へのデータ登録を Claude in Chrome にチャットで任せるため、操作手順を Skill 化し、さらに WebMCP 的な AI 向け操作ツールを自作の Chrome 拡張機能で管理画面に追加した事例の紹介記事。AI と一緒に一度操作すると手順書が作られ、項目は既定値と毎回変わる項目に分けられる。拡張機能により、画面を見て推測する往復がツール呼び出し 1 回になり、速度向上とミス削減が得られる。作成や保存の直前に入力値の一覧を人に見せて OK を得る確認ステップも組み込み、安全性を確保している。拡張機能は Skill と同じフォルダに置いて管理し、Chrome への読み込みは手作業で行う。
+
+- **ソース**: [Zenn claude](https://zenn.dev/hanadev/articles/25a9a2adfa8244)
+- **重要度**: 5/10
+- **タグ**: claude-code, mcp, setup
 
 ---
 

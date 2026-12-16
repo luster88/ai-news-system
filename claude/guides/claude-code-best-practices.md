@@ -12,7 +12,7 @@ tags:
 - setup
 - 新機能
 date: '2026-04-11'
-updated: '2026-12-13'
+updated: '2026-12-16'
 sources:
 - url: https://ai-heartland.com/explain/claude-code-best-practice-guide-2026
   title: Claude Codeベストプラクティス完全ガイド2026年版｜使い方・Tips・効率化テクニック集
@@ -80,6 +80,9 @@ sources:
 - url: https://zenn.dev/ebizuka/articles/6e029d0ba72bb2
   title: Claude Code に毎回読ませる文書が16万字に育ったので、決まり・今の状態・記録に分けた
   date: '2026-12-13'
+- url: https://zenn.dev/uki27/articles/b296081f54dffb
+  title: Claude Codeへの「お願い」はどこまで守られるのかフックと比べてみた
+  date: '2026-12-16'
 ---
 
 
@@ -101,7 +104,20 @@ sources:
 
 
 
+
 # Claude Code Best Practices
+
+---
+
+## 2026-12-16
+
+### Claude Codeへの「お願い」はどこまで守られるのかフックと比べてみた
+
+Claude Codeを日報・予定整理・メール下書きなどの日常業務に使う工夫を紹介する記事。CLAUDE.mdに書いた「private/は読まない」というルールは、名指しで読むよう頼むと3回中3回破られた。一方、.claude/settings.jsonでの読み取り拒否は強制力があるため、書き方などの方針はCLAUDE.md、読まれたら困るものや取り消せない操作は設定で止めるという使い分けを提案している。ただし拒否設定もすべての読み方を塞げるわけではないため、本当に見せたくないものは同じ場所に置かないのが確実とする。そのほかObsidianのMarkdown/Mermaidによる思考整理、デイリーノートへの出力集約、OSSのOrcaを使った並列実行（git worktree分離）も紹介している。
+
+- **ソース**: [Zenn claudecode](https://zenn.dev/uki27/articles/b296081f54dffb)
+- **重要度**: 5/10
+- **タグ**: claude-code, prompt, setup
 
 ---
 

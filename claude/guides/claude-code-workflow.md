@@ -19,7 +19,7 @@ tags:
 - windows
 - 新機能
 date: '2026-03-26'
-updated: '2026-12-15'
+updated: '2026-12-16'
 sources:
 - url: https://qiita.com/tatematsu-k/items/ac8a83b09b2aa17416c6
   title: claudecodeを使ってAIドリブン開発をする前に読みたかった
@@ -507,6 +507,9 @@ sources:
 - url: https://zenn.dev/vietngo18dev/articles/94738000dcb6f0
   title: Claude Code の許可待ちにスマホから対応する3つの方法（Remote Control / SSH + tmux / Afar）
   date: '2026-12-15'
+- url: https://qiita.com/bgkim/items/ef8a6a3d1c1d89f5c55a
+  title: バイブコーディング第8回：Claude CodeでECサイト作り、開発知識が必要だったのは別の場面でした
+  date: '2026-12-16'
 ---
 
 
@@ -631,7 +634,20 @@ sources:
 
 
 
+
 # Claude Code Workflow
+
+---
+
+## 2026-12-16
+
+### バイブコーディング第8回：Claude CodeでECサイト作り、開発知識が必要だったのは別の場面でした
+
+韓国語YouTube講座「해줘코딩」第8回の内容をまとめた記事。Claude Codeで、お気に入り・カート・模擬決済・レビュー機能を備えたアパレルECサイトと管理者画面を、コードを書かずに作る過程を紹介している。3つのセッションに担当作業を分け、商品100件・API67個・テーブル20個・約1万行のコードを生成した。DBやコードを直接見る必要はなく、実際に使って不具合を見つけて伝えるだけで進められた。開発知識が必要になったのは、教育サイト内にライブデモとして組み込む場面で、DBスキーマの分離やゲスト権限の制限が求められた。
+
+- **ソース**: [Qiita claudecode](https://qiita.com/bgkim/items/ef8a6a3d1c1d89f5c55a)
+- **重要度**: 4/10
+- **タグ**: claude-code, prompt, 新機能
 
 ---
 

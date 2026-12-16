@@ -12,7 +12,7 @@ tags:
 - setup
 - 新機能
 date: '2026-04-15'
-updated: '2026-11-15'
+updated: '2026-12-16'
 sources:
 - url: https://zenn.dev/chiakidayo/articles/agent-teams-subagent-comparison
   title: 【Claude Code】Agent teamsとSubagent並列実行比較メモ
@@ -41,6 +41,9 @@ sources:
 - url: https://qiita.com/hisashi-ito/items/847dade8327dbb20fc2c
   title: 常時稼働エージェントの 5 つの部品 — Anthropic の解説記事の整理
   date: '2026-11-15'
+- url: https://zenn.dev/cvl/articles/feea85c89b17b1
+  title: Claude Code のサブエージェントは自動で呼ばれるのか ― 構成レビュー役で確かめる
+  date: '2026-12-16'
 ---
 
 
@@ -49,7 +52,20 @@ sources:
 
 
 
+
 # Claude Code Agent Architecture
+
+---
+
+## 2026-12-16
+
+### Claude Code のサブエージェントは自動で呼ばれるのか ― 構成レビュー役で確かめる
+
+Claude Code で構成レビュー用サブエージェント config-reviewer を作り、自動で呼ばれるかを実験した記事。名前を出さずに「レビューして」と頼むとサブエージェントは使われず、名前を挙げれば確実に使われた。ただし本体は定義ファイルを読み、その返却形式やチェック観点を借りて回答しており、読んだファイルの指示に影響される点はプロンプトインジェクションの観点でも注意が必要とされる。本体とサブエージェントのレビューは指摘が一部異なり、サブエージェントは定義した範囲しか見ない一方、独立したコンテキストだからこそ見つけた問題もあった。また 2.1.332 では /agents の設定画面がなくなり、定義ファイルの変更が起動中のセッションにも反映されると報告している。
+
+- **ソース**: [Zenn claude](https://zenn.dev/cvl/articles/feea85c89b17b1)
+- **重要度**: 6/10
+- **タグ**: claude-code, prompt, 新機能
 
 ---
 

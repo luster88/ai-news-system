@@ -10,7 +10,7 @@ tags:
 - setup
 - 新機能
 date: '2026-03-26'
-updated: '2026-09-19'
+updated: '2026-12-16'
 sources:
 - url: https://zenn.dev/nup/articles/20260326-9a43417f4ffb
   title: Claude Codeに長期記憶を持たせたら、開発壁打ちが激変した話
@@ -24,12 +24,28 @@ sources:
 - url: https://zenn.dev/pakupaku_x/articles/0f99e8243a7fed
   title: Claude Codeの長期記憶を素のObsidianに置く
   date: '2026-09-19'
+- url: https://qiita.com/yuuki4135/items/9df9e75de6a67cad4c86
+  title: Claude Code に Markdown と git で「第二の脳」を持たせ、ルールを指摘から育てる
+  date: '2026-12-16'
 ---
 
 
 
 
+
 # Claude Code Memory
+
+---
+
+## 2026-12-16
+
+### Claude Code に Markdown と git で「第二の脳」を持たせ、ルールを指摘から育てる
+
+Claude Code が会話をまたいで記憶を持てない問題と、CLAUDE.md が肥大化して管理しづらくなる問題に対し、Markdown と git で「第二の脳」を構築する方法を紹介する記事。番号付きフォルダと「上から順に問い、最初に Yes になった場所へ置く」配置ルールで保存場所の迷いをなくし、ルールは命令形1行で 00-rules/ に集約する。タスクはカード形式で管理し、Stop hook による催促、sync.sh による複数 PC 同期、check-structure.sh による pre-commit/pre-push 検査、観点を分けたサブエージェントの並列レビューまでを一通り実装している。作者は約1年運用し、ルール103行・タスクカード約1,700枚に達している。
+
+- **ソース**: [Qiita claudecode](https://qiita.com/yuuki4135/items/9df9e75de6a67cad4c86)
+- **重要度**: 6/10
+- **タグ**: claude-code, setup, prompt
 
 ---
 

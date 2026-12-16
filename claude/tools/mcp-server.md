@@ -15,7 +15,7 @@ tags:
 - windows
 - 新機能
 date: '2026-03-25'
-updated: '2026-12-15'
+updated: '2026-12-16'
 sources:
 - url: https://zenn.dev/rimon/articles/11a680c4b530ab
   title: 【Claude Codeから画像生成】画像生成MCPを作ってnpmに公開した — Gemini / OpenAI / FLUX対応
@@ -211,6 +211,9 @@ sources:
 - url: https://zenn.dev/spaceradar/articles/c1058072d01870
   title: 宇宙データのMCPサーバーを Claude・ChatGPT・Gemini・エディタにつなぐ手順（キー不要）
   date: '2026-12-15'
+- url: https://nu-mcp.nubank.com.br
+  title: Brazil's Nubank will provide an MCP server for AI agents
+  date: '2026-12-16'
 ---
 
 
@@ -268,7 +271,20 @@ sources:
 
 
 
+
 # Mcp Server
+
+---
+
+## 2026-12-16
+
+### Brazil's Nubank will provide an MCP server for AI agents
+
+ブラジルのデジタルバンクNubankが、AIエージェント向けのMCPサーバーを提供するという話題がHacker Newsで共有された。提供されたページ本文は「最大の支出は食料品とレストランだった」というポルトガル語の一文のみで、詳細な機能、対応範囲、認証方式、提供時期などは確認できない。ただし、金融サービスがMCP経由で支出データなどをAIエージェントに公開する事例を示唆しており、MCPの金融分野への普及を示す動向として注目できる。
+
+- **ソース**: [Hacker News MCP](https://nu-mcp.nubank.com.br)
+- **重要度**: 4/10
+- **タグ**: mcp, claude-api
 
 ---
 

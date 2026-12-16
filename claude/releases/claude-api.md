@@ -14,7 +14,7 @@ tags:
 - sonnet
 - 新機能
 date: '2026-04-08'
-updated: '2026-12-15'
+updated: '2026-12-16'
 sources:
 - url: https://www.reddit.com/r/ClaudeAI/comments/1sfzcyk/official_anthropic_introduces_claude_managed
   title: 'Official: Anthropic introduces Claude Managed Agents, everything you need
@@ -153,6 +153,9 @@ sources:
 - url: https://github.com/anthropics/claude-agent-sdk-typescript/releases/tag/v0.3.347
   title: v0.3.347
   date: '2026-12-15'
+- url: https://github.com/anthropics/claude-agent-sdk-typescript/releases/tag/v0.3.348
+  title: v0.3.348
+  date: '2026-12-16'
 ---
 
 
@@ -184,7 +187,20 @@ sources:
 
 
 
+
 # Claude Api
+
+---
+
+## 2026-12-16
+
+### v0.3.348
+
+Claude Agent SDK TypeScript の v0.3.348 リリースノート。UserPromptSubmitHookInput に attachments（画像・ドキュメント、画像にはファイルパス付き）が追加され、SDKAPIRetryMessage には無人リトライモード中の利用上限待機を示す usage_limit フィールドが追加された。includePartialMessages の message_stop の送信順序や Amazon Bedrock での anthropic-user-profile-id ヘッダーの不具合が修正され、auto mode と AskUserQuestion の挙動も変更された。Claude Code v2.1.348 と同等の内容に更新されている。
+
+- **ソース**: [Claude Agent SDK TS Releases](https://github.com/anthropics/claude-agent-sdk-typescript/releases/tag/v0.3.348)
+- **重要度**: 6/10
+- **タグ**: claude-api, release, 新機能
 
 ---
 

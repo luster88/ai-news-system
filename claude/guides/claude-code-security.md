@@ -14,7 +14,7 @@ tags:
 - setup
 - 新機能
 date: '2026-05-01'
-updated: '2026-12-13'
+updated: '2026-12-16'
 sources:
 - url: https://zenn.dev/yuzzzn/articles/45626e1ab08e3c
   title: AIコーディングエージェントをセキュアに使うためのハーネス設計
@@ -74,6 +74,9 @@ sources:
 - url: https://qiita.com/k-izumi/items/0be8e3c9756d32aa55ad
   title: Claude Code を牢に入れて働かせる手順
   date: '2026-12-13'
+- url: https://zenn.dev/parsetree/articles/claude-code-orca-automation-bypass-disable
+  title: Orcaの自動実行だけ権限をFull accessから替えたい。引数は弾かれたので、bypassを封じる設定で6回動かした
+  date: '2026-12-16'
 ---
 
 
@@ -94,7 +97,20 @@ sources:
 
 
 
+
 # Claude Code Security
+
+---
+
+## 2026-12-16
+
+### Orcaの自動実行だけ権限をFull accessから替えたい。引数は弾かれたので、bypassを封じる設定で6回動かした
+
+Orca の自動実行（automations）は既定で Claude Code を --dangerously-skip-permissions 付きで起動するため、無人の回だけ権限を替えたい場合の方法を検証した記事。自動実行の追加引数欄に --permission-mode を足すと、公式ドキュメントどおり権限系オプションは Orca に拒否された。代わりに Claude Code 側のリポジトリ設定 disableBypassPermissionsMode で bypass を封じて試し用リポジトリで6回実行したところ、封じた5回はいずれも bypass にならず、承認待ちで止まらずに完了した（Orca 1.4.308・Claude Code 2.1.336）。全体設定の変更やボット化、worktree ごとの切り替えといった他の道も整理しているが、一部は未検証である。
+
+- **ソース**: [Zenn claudecode](https://zenn.dev/parsetree/articles/claude-code-orca-automation-bypass-disable)
+- **重要度**: 5/10
+- **タグ**: claude-code, setup
 
 ---
 

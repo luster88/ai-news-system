@@ -10,7 +10,7 @@ tags:
 - pricing
 - 新機能
 date: '2026-04-29'
-updated: '2026-10-24'
+updated: '2026-12-16'
 sources:
 - url: https://the-decoder.com/white-house-moves-to-restore-anthropic-access-after-pentagon-standoff
   title: White House moves to restore Anthropic access after Pentagon standoff
@@ -27,12 +27,28 @@ sources:
   title: Sweden’s government is blocking ChatGPT and Claude on staff computers from
     Monday
   date: '2026-10-24'
+- url: https://the-decoder.com/anthropic-rejects-uk-parliaments-second-request-for-unredacted-ai-safety-report
+  title: Anthropic rejects UK Parliament's second request for unredacted AI safety
+    report
+  date: '2026-12-16'
 ---
 
 
 
 
+
 # Government Policy
+
+---
+
+## 2026-12-16
+
+### Anthropic rejects UK Parliament's second request for unredacted AI safety report
+
+Anthropic は、METR による AI 安全性レポートの未編集版を英国議会へ提出するよう求められたが、機密扱いでの提出を含め2度目の要請も拒否した。12月11日付の書簡で、編集済みの内容は他の AI 開発者の開発を加速させうるため、安全面とビジネス面の両方でリスクがあると説明している。代わりに、公開済みレポートと編集箇所について説明する非公開ブリーフィングを委員会委員長の Liam Byrne 氏らに提案した。METR は、編集された部分に Anthropic の開発ペースの実態に関する最重要の知見が含まれると述べており、Anthropic は Responsible Scaling Policy に沿って編集は最小限にとどめる方針だとしている。
+
+- **ソース**: [The Decoder Claude](https://the-decoder.com/anthropic-rejects-uk-parliaments-second-request-for-unredacted-ai-safety-report)
+- **重要度**: 5/10
 
 ---
 

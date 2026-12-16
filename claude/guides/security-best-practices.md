@@ -10,7 +10,7 @@ tags:
 - setup
 - 新機能
 date: '2026-07-21'
-updated: '2026-12-14'
+updated: '2026-12-16'
 sources:
 - url: https://qiita.com/suzuyoshi/items/49710258b7cf11e17ae7
   title: AIに全自動でサービスを作らせたら、セキュリティはどうなる? — Claude Codeに組んだ「多層防御スタック」
@@ -24,12 +24,28 @@ sources:
 - url: https://zenn.dev/taru_neko/articles/ai-agent-identity-wag
   title: AIエージェントのIdentity設計 ― 何単位で分けるか、WAGをどう活用するか
   date: '2026-12-14'
+- url: https://zenn.dev/knowledgesense/articles/56fbae890ad15b
+  title: Anthropicの提唱するAIエージェントの不正アクセスをハニートークンで防ぐ方法
+  date: '2026-12-16'
 ---
 
 
 
 
+
 # Security Best Practices
+
+---
+
+## 2026-12-16
+
+### Anthropicの提唱するAIエージェントの不正アクセスをハニートークンで防ぐ方法
+
+Anthropicのテックブログで紹介された、AIエージェントが想定範囲を超えて動いた際にハニートークンで検知・停止する手法の解説記事。立入禁止のディレクトリに特定名のダミーファイルを置き、ls等のファイル一覧がLLMに渡される直前に「Inference Hooks」で検査して、ダミーが含まれていればリクエストを拒否する。意図的に設定ミスを含めた26種類の環境で、サンドボックス外に出た1,294件の実行履歴を再生したところ、約93%にあたる1,209件で停止できたと推定され、うち1,112件は機密情報を見る前に停止できた。一方、対象ファイルの場所が最初から分かっていてファイル一覧の取得が不要な場合は検知できない。サンドボックスの設定ミスや、Issue経由のプロンプトインジェクションへの多層防御として有用。
+
+- **ソース**: [Zenn claudecode](https://zenn.dev/knowledgesense/articles/56fbae890ad15b)
+- **重要度**: 5/10
+- **タグ**: claude-code, 新機能, prompt
 
 ---
 

@@ -3,12 +3,13 @@ title: Mcp Security
 category: tools
 subcategory: mcp-security
 tags:
+- claude-api
 - claude-code
 - mcp
 - setup
 - 新機能
 date: '2026-05-28'
-updated: '2026-12-12'
+updated: '2026-12-16'
 sources:
 - url: https://zenn.dev/masuda_masuo/articles/2026-05-28-mcp-launcher
   title: MCPのクレデンシャルをconfigから追い出す：OSキーストアで一元管理するmcp-launcher
@@ -28,13 +29,29 @@ sources:
 - url: https://zenn.dev/tranxision_miku/articles/mcp-governance-problem
   title: 社内の MCP サーバーが増えたら、誰が統制するのか
   date: '2026-12-12'
+- url: https://zenn.dev/postgate_ai/articles/80dfa6a524583a
+  title: サービスアカウントなしで Exchange Server を生成AIにつなぐ：MCP サーバーの権限設計と書き込み操作の守り方
+  date: '2026-12-16'
 ---
 
 
 
 
 
+
 # Mcp Security
+
+---
+
+## 2026-12-16
+
+### サービスアカウントなしで Exchange Server を生成AIにつなぐ：MCP サーバーの権限設計と書き込み操作の守り方
+
+社内運用の Exchange Server（SE/2019/2016）を Claude や ChatGPT に接続する MCP サーバーの設計について、サービスアカウントを使わず利用者本人の権限で EWS を呼ぶ方式を解説している。認証は「AI クライアントから MCP サーバー」と「MCP サーバーから Exchange」の2層に分け、前者は OAuth 2.0（RFC 9728/8414/7591/7636）、後者は利用者ごとに RSA-4096 で暗号化保管した認証情報を使う。動的クライアント登録の redirect_uri を制限し、接続前に確認画面を出すことで、認可コード流出などのリスクを抑える設計も紹介している。
+
+- **ソース**: [Zenn claude](https://zenn.dev/postgate_ai/articles/80dfa6a524583a)
+- **重要度**: 5/10
+- **タグ**: mcp, setup, claude-api
 
 ---
 

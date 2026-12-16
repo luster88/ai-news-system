@@ -4,6 +4,7 @@ category: releases
 subcategory: claude-code-breaking-changes
 tags:
 - bugfix
+- claude-api
 - claude-code
 - mcp
 - release
@@ -11,7 +12,7 @@ tags:
 - windows
 - 新機能
 date: '2026-11-05'
-updated: '2026-12-11'
+updated: '2026-12-16'
 sources:
 - url: https://qiita.com/picnic/items/6984d8e59c0e8b52dfab
   title: Claude Code v2.1.318 破壊的変更まとめ：ランナーログ・IDE拡張・deniedMcpServers
@@ -33,12 +34,43 @@ sources:
   title: Claude Code v2.1.340 の主要アップデート - accept edits モードの mv 確認と lockedEffortLevel
     追加
   date: '2026-12-11'
+- url: https://qiita.com/picnic/items/3cd16f9e9e47f518c200
+  title: Claude API tracing拡張とTerraform・Managed Agentsの破壊的変更
+  date: '2026-12-16'
+- url: https://qiita.com/picnic/items/d3f4413d533966a327dd
+  title: Claude Code v2.1.348の破壊的変更と対応まとめ
+  date: '2026-12-16'
 ---
 
 
 
 
+
 # Claude Code Breaking Changes
+
+---
+
+## 2026-12-16
+
+### Claude API tracing拡張とTerraform・Managed Agentsの破壊的変更
+
+2026年12月15日・16日付のAnthropic更新で、対応が必要な破壊的変更が3件ありました。Terraform providerでは一部の引数・属性が文字列からオブジェクト型に変わり、文字列比較が残っているとエラーなしにリソースが変更・破棄・作成される恐れがあります。Managed Agentsのlimitedネットワークのサンドボックスでは、別組織のAPIキーを使った呼び出しなど、Claude APIが拒否する対象が段階的に拡大されます。API tracingはコンパクションの使用量の記録先をモデルリクエストのspanに変更し、Google Cloud (Anthropic managed)やMCPクライアントspanにも対応しました。移行準備が整うまではproviderのバージョン固定が推奨されています。
+
+- **ソース**: [Qiita claude](https://qiita.com/picnic/items/3cd16f9e9e47f518c200)
+- **重要度**: 8/10
+- **タグ**: claude-api, release, 新機能
+
+---
+
+### Claude Code v2.1.348の破壊的変更と対応まとめ
+
+変更点: Claude Code v2.1.348 は多数の不具合修正に加え、既存運用に影響する挙動変更を含む。Self-hosted runner の git 読み取り（クローンフィルターのスキップ、シンボリックリンクでの失敗、git ラッパーの要件）、MEMORY.md が厳守指示として扱われなくなった点、OpenTelemetry へのプラグイン名・スキル名の追加、claude -p のアカウント切り替えやパイプ引数付き ! シェル行の挙動、コンテナでのサインアウト時にホストもサインアウトされる点が変わった。2.1.347 のゲートウェイ通信失敗や MCP ツール消失のリグレッションも修正され、大規模リポジトリの git fetch は最大10分待つようになった。
+影響: CI や自動化で claude -p や Self-hosted runner を使う環境、独自の git ラッパーや部分クローンを使う環境に影響する。.credentials.json をコンテナにマウントしている場合はサインアウトの影響も受ける。MEMORY.md に書いた必須ルールは守られなくなる恐れがある。社内ゲートウェイ経由で使うチームには修正のメリットが大きい。Windows では Git Bash で直接書かれたホームフォルダーの rm を拒否するチェックが追加されたが、完全な保護ではない。
+必要な対応: Self-hosted runner の git ラッパー、部分クローン、シンボリックリンク構成を確認する。MEMORY.md の必須ルールは CLAUDE.md へ移す。アカウント切り替えが必要な場合は /fork、--fork-session、--allow-account-switch を使う。テレメトリにプラグイン名を含めたくない場合は除外設定を検討する。
+
+- **ソース**: [Qiita claude](https://qiita.com/picnic/items/d3f4413d533966a327dd)
+- **重要度**: 7/10
+- **タグ**: claude-code, release, bugfix
 
 ---
 

@@ -12,7 +12,7 @@ tags:
 - setup
 - 新機能
 date: '2026-03-22'
-updated: '2026-12-15'
+updated: '2026-12-16'
 sources:
 - url: https://qiita.com/souichirou/items/26f3c6fe731e710f62e3
   title: Claude Codeのexample-skillsを全部使いこなすガイド【17種類まとめ】
@@ -113,6 +113,12 @@ sources:
 - url: https://zenn.dev/mzsenavi/articles/bf67d385864954
   title: AIコーディングエージェントに医療データの扱いを教えるスキル「hipaa-guardrails-skill」を作った
   date: '2026-12-15'
+- url: https://zenn.dev/babyjob/articles/fact-question-claude-skill
+  title: 「使いづらいところはなかったですか？」と聞かないための、事実を聞くClaudeスキル
+  date: '2026-12-16'
+- url: https://zenn.dev/mugen_web/articles/claude-code-skill-fix-pairs-check-script
+  title: Claude Codeのスキルに「直しの組」を溜め、check.jsで文章の癖を機械で拾う
+  date: '2026-12-16'
 ---
 
 
@@ -143,7 +149,30 @@ sources:
 
 
 
+
 # Claude Code Skills
+
+---
+
+## 2026-12-16
+
+### 「使いづらいところはなかったですか？」と聞かないための、事実を聞くClaudeスキル
+
+BABY JOB株式会社のUI/UXデザイナーが、ユーザーインタビューで「使いやすいですか？」のような意見・感想を聞く質問を避け、過去に実際に起きた1回の出来事を聞く「事実質問」を作るためのClaudeスキルを紹介している。「明らかにしたいこと」「聞く相手」「直したい質問」の3つを入力すると、確認方法の提案、元の質問の問題点の指摘、質問・追加質問・読み取れることのセット、アンケート用の1問が出力される。課題管理ツールやドキュメントのURLからも質問を生成できる。スキルの実体は手順書となるMarkdown 2枚で、社内で試用中であり公開はされていない。
+
+- **ソース**: [Zenn claude](https://zenn.dev/babyjob/articles/fact-question-claude-skill)
+- **重要度**: 4/10
+- **タグ**: prompt, 新機能
+
+---
+
+### Claude Codeのスキルに「直しの組」を溜め、check.jsで文章の癖を機械で拾う
+
+Claude Codeに文章（LP・記事・メール文）を書かせる際の直しを、「直す前→直した後→理由→日付」の表としてスキル（SKILL.md）に溜める運用を紹介する記事。形で拾える癖（読点の数、禁止句21項目、敬語の過不足など）は112行のNode.js検査スクリプト check.js に任せ、引っかかると終了コード1を返す。CLAUDE.mdで「書く前にスキルを読み、見せる前にcheck.jsを通す」と指示し、「学習してください」と頼まれたら理由を1行で示して直しの組を足す手順にしている。check.jsが拾えるのは形だけで、「伝わるか」は人が読み直して確認する必要があり、禁止句の誤検出もあると限界も明記している。
+
+- **ソース**: [Zenn claudecode](https://zenn.dev/mugen_web/articles/claude-code-skill-fix-pairs-check-script)
+- **重要度**: 5/10
+- **タグ**: claude-code, prompt, 新機能
 
 ---
 
