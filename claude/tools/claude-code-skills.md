@@ -12,7 +12,7 @@ tags:
 - setup
 - 新機能
 date: '2026-07-11'
-updated: '2026-12-14'
+updated: '2026-12-17'
 sources:
 - url: https://ai-heartland.com/explain/ponytail-lazy-senior-dev
   title: Ponytail解説｜AIエージェントに『怠惰なシニア』を憑依させコードを54%削るClaude Codeスキル
@@ -44,6 +44,9 @@ sources:
 - url: https://ai-heartland.com/tool/gsap-skills
   title: GSAP Skillsとは｜AIにGSAPの正しい書き方を教える公式スキル8本の中身と導入
   date: '2026-12-14'
+- url: https://zenn.dev/yukurash/articles/44d7d59d71a85f
+  title: GitHub版「今年のハイライト」を出してくれるClaude Code Skillを作った
+  date: '2026-12-17'
 ---
 
 
@@ -55,7 +58,20 @@ sources:
 
 
 
+
 # Claude Code Skills
+
+---
+
+## 2026-12-17
+
+### GitHub版「今年のハイライト」を出してくれるClaude Code Skillを作った
+
+GitHubの一年分のアクティビティを集計し、Claudeが各スライドに一言コメントを添えたHTMLの「今年のハイライト」を生成するClaude Code Skill（kotoshi）の紹介記事。Node.js 20以上とログイン済みのgh CLIがあれば、プラグインとして2行で導入できる。Zennのユーザー名を渡すと、記事数やいいね数と月別コントリビューションを重ねた「コードと言葉の一年」も表示される。数値集計はスクリプトで行い、Claudeには数字をJSONにあるものだけに限ってつなぎ方と言い方を書かせる設計で、根拠のないコメントを防いでいる。Co-Authored-ByでAI共作者も判定する。
+
+- **ソース**: [Zenn claude](https://zenn.dev/yukurash/articles/44d7d59d71a85f)
+- **重要度**: 4/10
+- **タグ**: claude-code, setup, 新機能
 
 ---
 

@@ -10,7 +10,7 @@ tags:
 - setup
 - 新機能
 date: '2026-11-18'
-updated: '2026-11-29'
+updated: '2026-12-17'
 sources:
 - url: https://qiita.com/Ray_T/items/78598353ec1df33f899f
   title: 【第4回】ゼロから目指す! CCDV-F合格への道：LLMのしくみ
@@ -21,11 +21,27 @@ sources:
 - url: https://qiita.com/macha_soda7/items/1d8fef12891ed062eaf3
   title: 機械工学科の大学生がCCDV-F (Claude公式認定資格) に挑戦してみた
   date: '2026-11-29'
+- url: https://qiita.com/maskot1977/items/501e205ebf9d1ae57306
+  title: CCDV-F対策：Claude Agent SDKを実践する — 最小エージェントの実装と権限モード
+  date: '2026-12-17'
 ---
 
 
 
+
 # Ccdv Certification
+
+---
+
+## 2026-12-17
+
+### CCDV-F対策：Claude Agent SDKを実践する — 最小エージェントの実装と権限モード
+
+Claude Certified Developer – Foundations (CCDV-F) 対策として、Claude Agent SDK（Python）で最小エージェントを実装する方法を学習ノート形式で解説した記事。エージェントループ（AssistantMessage → ツール実行 → UserMessage → ResultMessage）、max_turns による error_max_turns、ResultMessage.subtype の確認、setting_sources=[] による再現性確保を説明する。権限モードでは評価順序（フック → 拒否ルール → 確認ルール → 権限モード → 許可ルール → can_use_tool）を示し、allowed_tools は「確認不要」であって「これだけ許可」ではない点、bypassPermissions でも disallowed_tools は有効な点、全件検査は PreToolUse フックで行う点など、間違えやすいポイントを整理している。
+
+- **ソース**: [Qiita claude](https://qiita.com/maskot1977/items/501e205ebf9d1ae57306)
+- **重要度**: 5/10
+- **タグ**: claude-api, claude-code, setup
 
 ---
 

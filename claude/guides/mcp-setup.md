@@ -4,10 +4,11 @@ category: guides
 subcategory: mcp-setup
 tags:
 - claude-code
+- mac
 - mcp
 - setup
 date: '2026-04-07'
-updated: '2026-09-20'
+updated: '2026-12-17'
 sources:
 - url: https://qiita.com/76Hata/items/6ce2cde9826f5c3a1de2
   title: MCP（Model Context Protocol）入門 — AIエージェントと外部ツールをつなぐ標準規格
@@ -30,6 +31,9 @@ sources:
 - url: https://qiita.com/Takuya__/items/d2a6c4b812504239a539
   title: MCPでClaudeに「外の道具」をつなぐ実践ガイド:コネクタ追加・Claude Code・Chrome操作・computer useまで(2026年9月版)
   date: '2026-09-20'
+- url: https://zenn.dev/satoshin21/articles/cf351392f7a72f
+  title: Xcode MCPの許可ダイアログが何度も表示されないようにする
+  date: '2026-12-17'
 ---
 
 
@@ -38,7 +42,20 @@ sources:
 
 
 
+
 # Mcp Setup
+
+---
+
+## 2026-12-17
+
+### Xcode MCPの許可ダイアログが何度も表示されないようにする
+
+Xcode MCPを使うと表示される許可ダイアログが、複数のworktreeで作業する際にworktreeごとに何度も出て煩わしい問題への対処法を紹介する記事。記事内のコマンドを実行すると、一度の承認で指定したフォルダ配下全体に許可が反映され、その配下に作成したworktreeにも自動で適用される。worktrunkを使う場合は、worktreeの作成先を設定で指定できるため運用しやすい。ただし広い範囲のフォルダを許可すると想定外のプロジェクトでもXcode MCPが使えてしまうため、worktree専用フォルダなど限定した範囲での運用が推奨されている。
+
+- **ソース**: [Zenn mcp](https://zenn.dev/satoshin21/articles/cf351392f7a72f)
+- **重要度**: 4/10
+- **タグ**: mcp, mac, setup
 
 ---
 

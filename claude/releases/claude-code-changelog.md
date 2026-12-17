@@ -12,7 +12,7 @@ tags:
 - sonnet
 - 新機能
 date: '2026-06-29'
-updated: '2026-12-14'
+updated: '2026-12-17'
 sources:
 - url: https://qiita.com/moha0918_/items/8bd90fc2c1391c4769a1
   title: Claude Code v0.2.21〜v2.1.195｜CLIからマルチエージェント基盤への全履歴｜毎日Changelog解説
@@ -74,6 +74,12 @@ sources:
 - url: https://dev.classmethod.jp/articles/20261212-cc-updates-v2-1-346
   title: Claude Code v2.1.346 の主要アップデート - OpenTelemetry スパンの拡充とサンドボックスの挙動変更
   date: '2026-12-14'
+- url: https://dev.classmethod.jp/articles/20261216-cc-updates-v2-1-348
+  title: Claude Code v2.1.348 の主要アップデート - フックへの attachments 追加と auto mode のプロンプト改善
+  date: '2026-12-17'
+- url: https://github.com/anthropics/claude-agent-sdk-typescript/releases/tag/v0.3.349
+  title: v0.3.349
+  date: '2026-12-17'
 ---
 
 
@@ -94,7 +100,32 @@ sources:
 
 
 
+
 # Claude Code Changelog
+
+---
+
+## 2026-12-17
+
+### Claude Code v2.1.348 の主要アップデート - フックへの attachments 追加と auto mode のプロンプト改善
+
+変更点: Claude Code v2.1.348 は104件の変更を含み、UserPromptSubmit フックの入力に attachments が追加され、送信した画像のファイルパスを受け取れるようになった。環境変数 CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP により、claude -p は ~/.claude.json が破損していても正常なバックアップから復元して継続できる。auto mode でブロックされたパイプや && を含むコマンドは、セッション中ずっと許可できるようになった。2.1.347 のリグレッションも修正され、短いネットワーク切断後に HTTP MCP サーバーのツールが失われる問題と、beta ヘッダーが 403 で拒否されて新モデルへのメッセージが全て失敗する問題が解消された。サブエージェント報告時にコミットやプッシュがバックグラウンド化され、コミットフック失敗で Claude の編集が消える問題も直った。セキュリティ面では、Windows の Git Bash でホームフォルダーへの rm を拒否するチェックが追加され、VS Code 拡張の許可プロンプトへの意図しない回答も修正された。
+影響: 2.1.347 で HTTP MCP ツールの消失やゲートウェイ経由の 403 失敗が出ていた環境は、更新で解消する。破壊的変更が8件あり、MEMORY.md に厳密なルールを書いている場合や、コンテナに .credentials.json をマウントしている場合は更新後に動作が変わる。Windows の rm チェックは bash -c、PowerShell、スクリプト経由の削除を対象外とするため、これだけでは防御にならない。
+必要な対応: 更新前に破壊的変更の節を確認し、MEMORY.md や .credentials.json のマウントを使っている場合は影響を点検する。2.1.347 利用者は 2.1.348 へ更新する。
+
+- **ソース**: [DevelopersIO claude-code](https://dev.classmethod.jp/articles/20261216-cc-updates-v2-1-348)
+- **重要度**: 7/10
+- **タグ**: claude-code, release, 新機能
+
+---
+
+### v0.3.349
+
+Claude Agent SDK TypeScript の v0.3.349 リリース。setMcpServers() が無効な command・args・url を持つサーバーでセッションを終了したり内部エラーを報告したりする問題や、args を省略した stdio MCP サーバーが起動しない問題を修正した。forkSession() による履歴欠落、context: fork を使うスキルの最終テキストが失われる問題、readMcpResource() の _meta.ui 欠落なども修正されている。また、query()・startup()・prewarm() が渡されたオプションをコピーするようになり、中止済みの abortController では Claude Code プロセスを起動しなくなるなど、動作の変更も含まれる。
+
+- **ソース**: [Claude Agent SDK TS Releases](https://github.com/anthropics/claude-agent-sdk-typescript/releases/tag/v0.3.349)
+- **重要度**: 6/10
+- **タグ**: claude-api, mcp, bugfix
 
 ---
 

@@ -12,7 +12,7 @@ tags:
 - prompt
 - vscode
 date: '2026-03-22'
-updated: '2026-12-12'
+updated: '2026-12-17'
 sources:
 - url: https://qiita.com/shockpan-web/items/852e962e14bdd2b98e70
   title: バイブコーディングでトークンを溶かさないための2つの工夫
@@ -50,6 +50,9 @@ sources:
 - url: https://qiita.com/yamadagenki/items/69575945df3003371c9d
   title: 「少ない言葉で足りるなら、多い言葉はいらない」— Claudeのトークン節約テクニック集（caveman ほか）
   date: '2026-12-12'
+- url: https://zenn.dev/student_blog/articles/mcp-tool-group-token-cost
+  title: MCPのツール定義、分け方で216から687トークンに
+  date: '2026-12-17'
 ---
 
 
@@ -63,7 +66,20 @@ sources:
 
 
 
+
 # Token Optimization
+
+---
+
+## 2026-12-17
+
+### MCPのツール定義、分け方で216から687トークンに
+
+MCPツール16個（通販問い合わせ用）を例に、ツール定義を一括で渡す場合と、名前一覧だけ先に見せて必要なグループの定義を後から読み込む場合のトークン数を、tiktoken（o200k_base）で実測した記事。同じ4個のツールを使う場合でも、業務別に分ければ216トークン、確認項目別に分ければ687トークンとなり、一括の632トークンを上回ることがある。つまり、分け方が仕事の形に合わないと、名前一覧の分だけ一括より長くなる。グループを誰が選ぶか（アプリ側かモデルか）によっても数えるべき入力は変わり、必要なツールが縦横に散らばる場合は個別に取り出す工夫が必要になると述べている。
+
+- **ソース**: [Zenn mcp](https://zenn.dev/student_blog/articles/mcp-tool-group-token-cost)
+- **重要度**: 5/10
+- **タグ**: mcp, performance, prompt
 
 ---
 

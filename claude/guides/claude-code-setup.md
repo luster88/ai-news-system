@@ -12,7 +12,7 @@ tags:
 - windows
 - 新機能
 date: '2026-04-04'
-updated: '2026-12-09'
+updated: '2026-12-17'
 sources:
 - url: https://qiita.com/taiki_i/items/2d75a882e0f3187f6bb8
   title: あなたの CLAUDE.md、ちゃんと機能してますか？作り方から公式プラグインで採点するまでの道のり
@@ -92,6 +92,9 @@ sources:
 - url: https://qiita.com/kisozaki/items/c03f9f4c775d6f123679
   title: Claude Code Self-Hosted EnvironmentsをEKSで試す：安全に使うために気にしたいこと
   date: '2026-12-09'
+- url: https://qiita.com/y-odagaki/items/660dc08693264112714d
+  title: 愉快なdevcontainerのコンテナに乗るclaudeたちの会話記録をホスト側にまとめる
+  date: '2026-12-17'
 ---
 
 
@@ -115,7 +118,20 @@ sources:
 
 
 
+
 # Claude Code Setup
+
+---
+
+## 2026-12-17
+
+### 愉快なdevcontainerのコンテナに乗るclaudeたちの会話記録をホスト側にまとめる
+
+VS Code の Dev Containers で複数の devcontainer を同時利用する際に、各コンテナ内の Claude Code の会話ログ（~/.claude）をホスト側の ~/.claude-containers にマウントして一箇所に集約する方法の紹介記事。.claude.json の保存先は環境変数 CLAUDE_CONFIG_DIR で .claude 配下にまとめ、projects 配下にコンテナごとの名前が重ならないディレクトリを用意する。これでコンテナを rebuild しても会話ログが消えず、エージェント同士が他コンテナの記録を参照しやすくなる。プロジェクト情報が共有されても問題ない同一企業の案件や個人開発向けの手法である。
+
+- **ソース**: [Qiita claudecode](https://qiita.com/y-odagaki/items/660dc08693264112714d)
+- **重要度**: 5/10
+- **タグ**: claude-code, setup, vscode
 
 ---
 

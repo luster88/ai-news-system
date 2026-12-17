@@ -15,7 +15,7 @@ tags:
 - windows
 - 新機能
 date: '2026-03-25'
-updated: '2026-12-16'
+updated: '2026-12-17'
 sources:
 - url: https://zenn.dev/rimon/articles/11a680c4b530ab
   title: 【Claude Codeから画像生成】画像生成MCPを作ってnpmに公開した — Gemini / OpenAI / FLUX対応
@@ -214,6 +214,9 @@ sources:
 - url: https://nu-mcp.nubank.com.br
   title: Brazil's Nubank will provide an MCP server for AI agents
   date: '2026-12-16'
+- url: https://zenn.dev/gugudata/articles/8c253012ef6736
+  title: 国税庁法人番号・インボイスT番号・国際制裁を Remote MCP（OAuth 2.1）で Claude / Cursor から一括照合する
+  date: '2026-12-17'
 ---
 
 
@@ -272,7 +275,20 @@ sources:
 
 
 
+
 # Mcp Server
+
+---
+
+## 2026-12-17
+
+### 国税庁法人番号・インボイスT番号・国際制裁を Remote MCP（OAuth 2.1）で Claude / Cursor から一括照合する
+
+国税庁の法人番号、インボイスT番号、gBizINFO、国際制裁リストを、Remote MCP（Streamable HTTP + OAuth 2.1/PKCE）経由で Claude Desktop や Cursor から1ツールで一括照合する方法を紹介する記事。GuGuData.AI の Remote MCP エンドポイントを使い、ローカルサーバーの起動や API キーの手動設定なしで接続できる。インボイスの登録照合と仕入税額控除の可否は分けて扱うべきだとし、LLM のハルシネーションを防ぐために verificationScope などの非断定フラグをレスポンスに含める設計を提案している。2026年10月以降の経過措置の段階的引き下げにも触れている。
+
+- **ソース**: [Zenn claude](https://zenn.dev/gugudata/articles/8c253012ef6736)
+- **重要度**: 4/10
+- **タグ**: mcp, claude-api, cursor
 
 ---
 

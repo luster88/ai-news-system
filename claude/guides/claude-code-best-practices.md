@@ -12,7 +12,7 @@ tags:
 - setup
 - 新機能
 date: '2026-04-11'
-updated: '2026-12-16'
+updated: '2026-12-17'
 sources:
 - url: https://ai-heartland.com/explain/claude-code-best-practice-guide-2026
   title: Claude Codeベストプラクティス完全ガイド2026年版｜使い方・Tips・効率化テクニック集
@@ -83,6 +83,9 @@ sources:
 - url: https://zenn.dev/uki27/articles/b296081f54dffb
   title: Claude Codeへの「お願い」はどこまで守られるのかフックと比べてみた
   date: '2026-12-16'
+- url: https://qiita.com/Simon_Zhang/items/69c7b9098c16c23de959
+  title: 【徹底解説】Addy Osmani「How I use Claude Code to build apps」── AIに"自分で検証させる"アプリ開発ワークフロー
+  date: '2026-12-17'
 ---
 
 
@@ -105,7 +108,20 @@ sources:
 
 
 
+
 # Claude Code Best Practices
+
+---
+
+## 2026-12-17
+
+### 【徹底解説】Addy Osmani「How I use Claude Code to build apps」── AIに"自分で検証させる"アプリ開発ワークフロー
+
+Claude Code チームの Addy Osmani 氏による「How I use Claude Code to build apps」を日本語で整理した解説記事。ブラウザゲーム『Shred The Halls』の開発を題材に、Claude に大きなタスクを丸ごと任せ、アプリを動かして試すなど自分で検証できる手段を与えるワークフローを10のTipsで紹介している。介入が必要になったら「Claude には何が足りなかったのか」を問い、CLAUDE.md、Skill、テストなどとして環境に蓄積していく考え方が中心。Claude が36回の滑走テストを約10秒で実行し、バランス問題を自力で発見した例が示されている。
+
+- **ソース**: [Qiita claude](https://qiita.com/Simon_Zhang/items/69c7b9098c16c23de959)
+- **重要度**: 6/10
+- **タグ**: claude-code, prompt, 新機能
 
 ---
 

@@ -3,6 +3,7 @@ title: Community Feedback
 category: ecosystem
 subcategory: community-feedback
 tags:
+- claude-api
 - claude-code
 - cowork
 - opus
@@ -11,7 +12,7 @@ tags:
 - sonnet
 - 新機能
 date: '2026-04-18'
-updated: '2026-12-14'
+updated: '2026-12-17'
 sources:
 - url: https://www.reddit.com/r/ClaudeAI/comments/1sp1mzs/look_how_they_massacred_my_boy
   title: Look how they massacred my boy
@@ -44,6 +45,9 @@ sources:
 - url: https://techcrunch.com/2026/12/13/claude-users-biggest-request-is-ai-safety
   title: Claude users’ biggest request is AI safety
   date: '2026-12-14'
+- url: https://jo3-l.dev/posts/chonky-sdk
+  title: The Anthropic and OpenAI SDKs blew up my Go binary size by 75 MB
+  date: '2026-12-17'
 ---
 
 
@@ -55,7 +59,20 @@ sources:
 
 
 
+
 # Community Feedback
+
+---
+
+## 2026-12-17
+
+### The Anthropic and OpenAI SDKs blew up my Go binary size by 75 MB
+
+Go で LLM API を使う小規模プロジェクトのバイナリが 100 MB 超になり、そのうち約 75 MB が Anthropic と OpenAI の公式 SDK に由来していたという調査記事。Anthropic SDK はビルドに 2 GB を要し、リポジトリのルートにファイルが大量にあるなど肥大化が目立つと指摘している。Go のデッドコード削除（DCE）が効かない原因は、ランタイムのリフレクション（メソッドを名前で参照する機能）を使うと Go リンカーの DCE 解析が阻害される既知の制約と、SDK 側の設計判断の両方にあるとしている。AWS など他社の Go SDK と比べても、基本機能だけで取り込む量が多いと述べている。
+
+- **ソース**: [Hacker News Claude](https://jo3-l.dev/posts/chonky-sdk)
+- **重要度**: 4/10
+- **タグ**: claude-api, performance
 
 ---
 

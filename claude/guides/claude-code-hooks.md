@@ -14,7 +14,7 @@ tags:
 - windows
 - 新機能
 date: '2026-03-23'
-updated: '2026-12-15'
+updated: '2026-12-17'
 sources:
 - url: https://qiita.com/pro-tein/items/49e5dbec705c3497dd51
   title: 【Claude Code】Hooks機能でデスクトップ通知を設定してみた
@@ -101,6 +101,9 @@ sources:
 - url: https://zenn.dev/kyujitsu_joshis/articles/claude-code-config-backup-sessionend
   title: Claude Codeの設定とメモリを、セッション終了時にGitHubへ自動バックアップする（Windows）
   date: '2026-12-15'
+- url: https://zenn.dev/ai_jikogakari/articles/710b728f667087
+  title: AIが書いた「12/18（木）」の曜日ずれを、Claude Code の PostToolUse フックで書いた直後に止める
+  date: '2026-12-17'
 ---
 
 
@@ -127,7 +130,20 @@ sources:
 
 
 
+
 # Claude Code Hooks
+
+---
+
+## 2026-12-17
+
+### AIが書いた「12/18（木）」の曜日ずれを、Claude Code の PostToolUse フックで書いた直後に止める
+
+AIが生成した文書で「12/18（木）」のように日付と曜日が食い違う問題に対し、Claude Code の PostToolUse フックで Write / Edit 直後に曜日を再計算して検証する方法を紹介した記事。CLAUDE.md に「照合すること」と書くだけでは防げなかったため、標準ライブラリのみの Python スクリプトで「M/D（曜）」形式を拾い、ずれがあれば {"decision": "block", "reason": ...} で Claude に知らせる。ただし年なしの日付は今日から前後180日で年を推定するため誤判定があり、「18日（木）」や「木曜」は拾えない。Claude が実際にどう直すかは未検証で、日付自体は人が確認する必要があると筆者は述べている。
+
+- **ソース**: [Zenn claudecode](https://zenn.dev/ai_jikogakari/articles/710b728f667087)
+- **重要度**: 5/10
+- **タグ**: claude-code, 新機能, setup
 
 ---
 

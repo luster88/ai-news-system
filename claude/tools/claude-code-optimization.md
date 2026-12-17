@@ -9,7 +9,7 @@ tags:
 - prompt
 - 新機能
 date: '2026-03-30'
-updated: '2026-08-25'
+updated: '2026-12-17'
 sources:
 - url: https://www.reddit.com/r/ClaudeAI/comments/1s7qu07/i_built_a_universal_claudemd_that_cuts_claude
   title: I built a universal CLAUDE.md that cuts Claude output tokens by 63% - validated
@@ -24,12 +24,28 @@ sources:
 - url: https://qiita.com/inoyu-qiita/items/5b36829f86d1d85a1ab7
   title: 丁寧すぎるClaude Codeを原始人にしたら、トークン使用量が3割減った
   date: '2026-08-25'
+- url: https://ai-heartland.com/agent/nanolize
+  title: nanolizeとは｜エージェントでコードを削るNVIDIAのOSS
+  date: '2026-12-17'
 ---
 
 
 
 
+
 # Claude Code Optimization
+
+---
+
+## 2026-12-17
+
+### nanolizeとは｜エージェントでコードを削るNVIDIAのOSS
+
+NVIDIA の研究部門 NVlabs が Apache-2.0 で公開した OSS「nanolize」の紹介記事。選んだ機能を保ったまま、Claude Code・Codex・Gemini など手元のコーディングエージェントにリポジトリを少ないコードで書き直させる。元のテスト結果を先に凍結し、テストを見ない担当に書き直させ、落ちたら修正させる仕組みで、公開結果では23本で1,318個の動作チェックがすべて通過した。編集部の実測では requests の src が 49,293 → 32,068 トークン（-34.9%）に減ったが、テスト通過は完全な等価ではなく、エージェントの利用料もかかると注意している。
+
+- **ソース**: [AI Heartland](https://ai-heartland.com/agent/nanolize)
+- **重要度**: 5/10
+- **タグ**: claude-code, mcp, performance
 
 ---
 

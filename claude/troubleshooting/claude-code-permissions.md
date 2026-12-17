@@ -6,11 +6,12 @@ tags:
 - bugfix
 - claude-code
 - cowork
+- mac
 - performance
 - setup
 - windows
 date: '2026-05-09'
-updated: '2026-10-12'
+updated: '2026-12-17'
 sources:
 - url: https://qiita.com/enomoso_pm/items/623bd77ce2bb89569e3d
   title: 「設定したのになぜ？」Claude Codeのパーミッションが効かない理由と、今すぐできる対策
@@ -40,6 +41,9 @@ sources:
 - url: https://zenn.dev/emilk1225/articles/73356c9b0e156d
   title: Claude Code の deny に `../` を書いたら、隣のフォルダへの書き込みが止まらなかった（2.1.296で実測）
   date: '2026-10-12'
+- url: https://dev.classmethod.jp/articles/claude-code-sandbox-pem-allowread
+  title: Claude Codeで .pem を拒否するならサンドボックスの allowRead で証明書を許可しよう
+  date: '2026-12-17'
 ---
 
 
@@ -50,7 +54,20 @@ sources:
 
 
 
+
 # Claude Code Permissions
+
+---
+
+## 2026-12-17
+
+### Claude Codeで .pem を拒否するならサンドボックスの allowRead で証明書を許可しよう
+
+Claude Codeで秘密鍵保護のためにRead(//**/*.pem)を拒否ルールに入れると、その拒否がBashサンドボックスのdenyReadにも反映されます。macOSではワイルドカードがルート証明書ファイル（/etc/ssl/cert.pemなど）にも一致し、サンドボックス内のcurl、git、Python、AWS CLIが証明書エラーで失敗します。拒否ルールは残したまま、sandbox.filesystem.allowReadに証明書ファイルのパスを6つ個別に追加すると解消します。ワイルドカードのdenyReadは広いallowReadディレクトリ内でも有効なため、ディレクトリ指定ではなくファイル単位で書く必要があります。この現象はmacOSで確認されたもので、LinuxやWSL2では未検証です。
+
+- **ソース**: [DevelopersIO claude-code](https://dev.classmethod.jp/articles/claude-code-sandbox-pem-allowread)
+- **重要度**: 5/10
+- **タグ**: claude-code, mac, setup
 
 ---
 

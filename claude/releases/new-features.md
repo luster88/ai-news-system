@@ -10,10 +10,11 @@ tags:
 - mac
 - mcp
 - opus
+- pricing
 - release
 - 新機能
 date: '2026-07-21'
-updated: '2026-12-15'
+updated: '2026-12-17'
 sources:
 - url: https://www.reddit.com/r/ClaudeAI/comments/1v2qdct/new_teach_claude_a_skill
   title: 'New: Teach Claude a skill'
@@ -48,6 +49,9 @@ sources:
 - url: https://the-decoder.com/claudes-new-widgets-hint-at-a-future-where-you-prompt-your-own-phone-os
   title: Claude's new widgets hint at a future where you prompt your own phone OS
   date: '2026-12-15'
+- url: https://gigazine.net/news/20261215-claude-widget
+  title: スマホのウィジェットを作れる機能がClaudeに追加される
+  date: '2026-12-17'
 ---
 
 
@@ -56,7 +60,20 @@ sources:
 
 
 
+
 # New Features
+
+---
+
+## 2026-12-17
+
+### スマホのウィジェットを作れる機能がClaudeに追加される
+
+AnthropicがClaudeアプリで、AndroidとiPhone向けのホーム画面ウィジェットを作成できるベータ機能を追加しました。Claudeに依頼するだけでウィジェットが作られ、会議予定の表示、リリースまでのカウントダウン、スコアボードなどを作れます。各ウィジェットはClaudeに接続したアプリ1つか許可したウェブサイトを利用でき、アプリを閉じていても通常15〜60分間隔で更新されます。ウィジェットの作成と、アプリを閉じている間に送信されるリクエストは各プランの利用上限にカウントされます。ベータ版のため初回で正しく作成できない場合があり、共有機能や、ほとんどのヘルスケア・金融系コネクタには未対応です。Androidではリストのスクロール、ウィジェットへの直接入力、壁紙に合わせたデザイン調整も可能です。
+
+- **ソース**: [Hatena Bookmark Claude](https://gigazine.net/news/20261215-claude-widget)
+- **重要度**: 7/10
+- **タグ**: 新機能, mcp, pricing
 
 ---
 

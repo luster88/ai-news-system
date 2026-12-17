@@ -10,7 +10,7 @@ tags:
 - pricing
 - prompt
 date: '2026-04-23'
-updated: '2026-10-25'
+updated: '2026-12-17'
 sources:
 - url: https://zenn.dev/ai_arai_ally/articles/20260422-1601-claude-code-prompt-caching-api
   title: Claude Code の Prompt Caching で API コスト 1/8 削減
@@ -24,12 +24,28 @@ sources:
 - url: https://qiita.com/songchong/items/7144594b0ad9529a168b
   title: トークン代 9 割減？プロンプトキャッシュの仕組みと効果の実測 — 保持時間が過ぎるとコスト 11 倍に
   date: '2026-10-25'
+- url: https://qiita.com/maskot1977/items/85b0d15ab6d2623f0699
+  title: CCDV-F対策：コスト最適化を実践する — プロンプトキャッシングとバッチの試算
+  date: '2026-12-17'
 ---
 
 
 
 
+
 # Prompt Caching Optimization
+
+---
+
+## 2026-12-17
+
+### CCDV-F対策：コスト最適化を実践する — プロンプトキャッシングとバッチの試算
+
+CCDV-F（Claude Certified Developer – Foundations）試験対策の学習ノートで、プロンプトキャッシングと Message Batches API を併用したときのコストを数値で判断する方法を整理した記事。キャッシュは「変わらない部分を前、変わる部分を後ろ」に置いたプレフィックスにしか効かず、書き込みはブレークポイント位置でのみ発生すること、損益分岐は5分TTLなら読み取り1回、1時間TTLなら読み取り2回であること、出力トークンには効かないため出力が長いと削減率が頭打ちになることを解説している。TTLの測り方や usage による計測方法にも触れる。本文は第4章のバッチ併用の手前で途切れており、料金は2026年12月15日時点の値とされている。
+
+- **ソース**: [Qiita claude](https://qiita.com/maskot1977/items/85b0d15ab6d2623f0699)
+- **重要度**: 5/10
+- **タグ**: claude-api, pricing, performance
 
 ---
 

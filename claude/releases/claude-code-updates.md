@@ -5,6 +5,7 @@ subcategory: claude-code
 tags:
 - bugfix
 - changelog
+- claude-api
 - claude-code
 - cowork
 - haiku
@@ -16,7 +17,7 @@ tags:
 - vscode
 - 新機能
 date: 2026-03-23
-updated: '2026-12-15'
+updated: '2026-12-17'
 sources:
 - url: https://github.com/anthropics/claude-code/releases
   title: Claude Code GitHub Releases
@@ -143,7 +144,20 @@ sources:
 - url: https://github.com/anthropics/claude-code/releases/tag/v2.1.347
   title: v2.1.347
   date: '2026-12-15'
+- url: https://github.com/anthropics/claude-code/releases/tag/v2.1.349
+  title: v2.1.349
+  date: '2026-12-17'
+- url: https://github.com/anthropics/claude-agent-sdk-typescript/releases/tag/v0.3.351
+  title: v0.3.351
+  date: '2026-12-17'
+- url: https://dev.classmethod.jp/articles/20261215-cc-updates-v2-1-347
+  title: Claude Code v2.1.347 の主要アップデート - /eval-builder の追加と auto mode の許可プロンプト
+  date: '2026-12-17'
+- url: https://github.com/anthropics/claude-agent-sdk-typescript/releases/tag/v0.3.350
+  title: v0.3.350
+  date: '2026-12-17'
 ---
+
 
 
 
@@ -225,6 +239,54 @@ Claude Code の主要なリリース・機能追加を時系列で記録する�
 
 - [セットアップガイド](../guides/setup.md)
 - [ツール比較](../tools/comparison.md)
+
+---
+
+## 2026-12-17
+
+### v2.1.349
+
+変更点: MCPサーバーからのイベント購読（Pro/Max/Ultraのオプトインベータ）、Claude APIドキュメントを検索する組み込みプラグイン「Claude Platform」、MCPサーバーやclaude.aiコネクタが認証を要求した際のサインインプロンプト、Web検索用モデルを指定する環境変数CLAUDE_CODE_WEB_SEARCH_MODELが追加された。あわせて、10,000文字超のBashコマンドが誤ってブロックされる問題（2.1.347の回帰）、Bedrock等でdeniedModelsがSonnetをブロックしてメッセージが失敗する問題（2.1.348の回帰）、サンドボックス有効時に$PWDが/に展開される問題（2.1.348の回帰）、クラッシュ後の再開時にコマンドや編集が再実行される問題、unicodeエスケープの誤変換、アイドル圧縮オフ時の会話要約、@メンションによる保存済み編集の上書きなど多数の不具合が修正された。
+影響: 2.1.347・2.1.348で発生した回帰の解消により、Bedrock/Google Cloud利用環境やdenyルール、サンドボックス運用での動作が安定する。サンドボックス有効時の$PWDは空のフォルダになる仕様に変わった。Claude Platformプラグインは対象プランの対話型ターミナルセッションでデフォルト有効になる。
+必要な対応: ダブルクォート内の$PWDをエイリアスで使っている場合、現在のフォルダを参照するにはシングルクォートに書き換える。Claude Platformプラグインが不要な場合は/pluginでオフにする。MCPイベント購読はオプトインのベータ機能のため、利用する場合は公式ドキュメントを参照し、フィードバックはGitHub Issuesへ送る。
+
+- **ソース**: [Claude Code Releases](https://github.com/anthropics/claude-code/releases/tag/v2.1.349)
+- **重要度**: 7/10
+- **タグ**: claude-code, mcp, release
+
+---
+
+### v0.3.351
+
+変更点: Claude Agent SDK for TypeScript の v0.3.351 がリリースされ、Claude Code v2.1.351 との機能パリティに更新された。個別の変更内容は本文に記載されていない。
+影響: SDK が Claude Code 本体の最新バージョンに追従するため、Claude Code v2.1.351 側の機能追加や修正が SDK 経由でも利用可能になると考えられる。具体的な影響範囲は不明。
+必要な対応: 最新機能や修正を利用したい場合は SDK を v0.3.351 へ更新する。詳細は Claude Code v2.1.351 のリリースノートで確認することが望ましい。
+
+- **ソース**: [Claude Agent SDK TS Releases](https://github.com/anthropics/claude-agent-sdk-typescript/releases/tag/v0.3.351)
+- **重要度**: 5/10
+- **タグ**: claude-code, release, claude-api
+
+---
+
+### Claude Code v2.1.347 の主要アップデート - /eval-builder の追加と auto mode の許可プロンプト
+
+変更点: Claude Code v2.1.347（2026-12-15公開）は109件の変更を含み、有料プラン向けベータの /eval-builder（過去のPRで /code-review を試し REVIEW.md の変更効果を確認）、auto mode がブロックした操作の許可プロンプト（ctrl+x y で選択コマンドのみ常時許可、ctrl+x o で1回のみ許可）、Bedrock・Vertex・Foundry やテレメトリー無効環境での PDF 読み取り改善（短い PDF は全体、長い PDF は最初の10ページ）が追加された。MEMORY.md の上書き問題、macOS でワイルドカード Read 拒否ルール使用時にサンドボックス内コマンドの開始が遅くなる 2.1.346 のリグレッション、VS Code 拡張の diff 編集消失も修正され、macOS・Linux・WSL ではスクリプト内でもホームフォルダーやディスク全体への rm を拒否するようになった。
+影響: 複数セッションの並行利用、Bedrock 等のクラウド経由利用、VS Code 拡張利用、macOS でのサンドボックス利用の各環境で安定性と安全性が向上する。auto mode では影響の大きいコマンドを1回だけ許可し、安全なコマンドだけ常時許可する使い分けができる。
+必要な対応: 本文には破壊的変更が5件あるとされ、CLAUDE_CONFIG_DIR、TLS 証明書、許可ルールを設定している場合は更新前に破壊的変更の節を確認すること。11ページ目以降の PDF が必要な場合はプロンプトでページ範囲を指定する。セルフホストランナーや一時的な設定フォルダーでの rm チェックの扱いは本文が途中で切れており未確認。
+
+- **ソース**: [DevelopersIO claude-code](https://dev.classmethod.jp/articles/20261215-cc-updates-v2-1-347)
+- **重要度**: 7/10
+- **タグ**: claude-code, release, 新機能
+
+---
+
+### v0.3.350
+
+変更点: Claude Agent SDK TypeScript の v0.3.350 がリリースされ、Claude Code v2.1.350 との機能パリティに更新された。本文に個別の変更内容の記載はない。影響: SDK の挙動が Claude Code v2.1.350 側の機能・修正に揃うため、SDK 経由でエージェントを構築しているアプリでも CLI 側の最新の改善が反映される。具体的な影響範囲は Claude Code v2.1.350 のリリースノートで確認が必要。必要な対応: なし（最新機能や修正を利用したい場合は SDK を v0.3.350 へ更新し、Claude Code v2.1.350 の変更点を確認する）。
+
+- **ソース**: [Claude Agent SDK TS Releases](https://github.com/anthropics/claude-agent-sdk-typescript/releases/tag/v0.3.350)
+- **重要度**: 5/10
+- **タグ**: claude-code, release, claude-api
 
 ---
 

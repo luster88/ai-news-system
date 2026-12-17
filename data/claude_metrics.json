@@ -6582,5 +6582,52 @@
       "total_items": 16,
       "active_penalties": 9
     }
+  },
+  "2026-12-17": {
+    "timestamp": "2026-12-17T02:01:47.760869+00:00",
+    "elapsed_seconds": 114.5,
+    "collection": {
+      "total_raw": 83,
+      "total_new": 49,
+      "total_seen": 34,
+      "total_penalized": 2,
+      "by_source": {
+        "Anthropic News": 8,
+        "Anthropic Engineering": 5,
+        "Anthropic Research": 5,
+        "Claude Code Releases": 3,
+        "Anthropic SDK Python Releases": 3,
+        "Claude Agent SDK TS Releases": 3,
+        "Claude Status": 3,
+        "Qiita claude": 4,
+        "Zenn claude": 6,
+        "Qiita claudecode": 2,
+        "AI Heartland": 4,
+        "Zenn mcp": 6,
+        "Zenn claudecode": 6,
+        "DevelopersIO claude-code": 6,
+        "Hatena Bookmark Claude": 6,
+        "Hacker News Claude": 6,
+        "Hacker News MCP": 2,
+        "The Decoder Claude": 4,
+        "TechCrunch Claude": 1
+      },
+      "sources_zero": []
+    },
+    "body_fetch": {
+      "total": 47,
+      "success": 46,
+      "empty": 1,
+      "skipped": 0,
+      "success_rate": 0.98
+    },
+    "summarization": {
+      "selected": 20,
+      "parse_failure_count": 0
+    },
+    "output": {
+      "total_items": 20,
+      "active_penalties": 5
+    }
   }
 }
