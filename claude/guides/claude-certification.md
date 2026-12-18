@@ -6,10 +6,11 @@ tags:
 - claude-api
 - claude-code
 - mcp
+- prompt
 - setup
 - 新機能
 date: '2026-08-11'
-updated: '2026-11-12'
+updated: '2026-12-18'
 sources:
 - url: https://qiita.com/alphajinsei/items/b8e54e2c6a860df8808f
   title: Claude certification 全冠した
@@ -20,11 +21,27 @@ sources:
 - url: https://zenn.dev/ray_keymaso/articles/ccdvf-after-ccaf
   title: CCA-F（CCAR-F）を学んだ人がCCDV-Fで新しく学ぶ範囲：配点の約半分はAPI・ソフトウェア工学・モデル選択
   date: '2026-11-12'
+- url: https://zenn.dev/ray_keymaso/books/passcraft-ccaof-practice
+  title: CCAO-F 対策問題集49問｜試験ガイドv1.1対応・全問図解付き
+  date: '2026-12-18'
 ---
 
 
 
+
 # Claude Certification
+
+---
+
+## 2026-12-18
+
+### CCAO-F 対策問題集49問｜試験ガイドv1.1対応・全問図解付き
+
+Zenn の書籍「PassCraft」による、Claude 関連の新しいAI資格「CCAO-F」向けの対策問題集で、全49問、試験ガイドv1.1に対応し、全問に図解が付く。英文問題・日本語解説・出典リンクの3点セットで構成され、公開資料のみを根拠に自作した演習問題である。実試験問題や受験者の記憶に基づく問題は扱わず、認定プログラムとは無関係の非公式な教材と明記されている。
+
+- **ソース**: [Zenn claude](https://zenn.dev/ray_keymaso/books/passcraft-ccaof-practice)
+- **重要度**: 4/10
+- **タグ**: claude-api, prompt
 
 ---
 

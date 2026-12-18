@@ -11,7 +11,7 @@ tags:
 - setup
 - 新機能
 date: '2026-04-02'
-updated: '2026-12-11'
+updated: '2026-12-18'
 sources:
 - url: https://ai-heartland.com/news/cursor-firecrawl-mcp-aiagent
   title: Cursor × Firecrawl MCPで任意ウェブサイト複製が可能に。AIAgent強化
@@ -38,6 +38,9 @@ sources:
 - url: https://qiita.com/na-tamura/items/59c5206f24de24ab3bd5
   title: 【本気で学ぶOCI】Autonomous AI DatabaseのMCPサーバーをClaude Codeで使ってみた
   date: '2026-12-11'
+- url: https://qiita.com/offhandapp/items/1ea83bddcca91fe74630
+  title: Muse と Claude / ChatGPT を MCP で連携する方法 — Offhand でタスクを渡し合う
+  date: '2026-12-18'
 ---
 
 
@@ -47,7 +50,20 @@ sources:
 
 
 
+
 # Mcp Integration
+
+---
+
+## 2026-12-18
+
+### Muse と Claude / ChatGPT を MCP で連携する方法 — Offhand でタスクを渡し合う
+
+Offhand MCP（リモートMCPサーバー https://offhandapp.com/mcp）を使い、Muse と Claude／ChatGPT の間でタスクを受け渡して連携する方法を解説した記事。Offhand はエージェントに共通の to-do リストを提供し、add_task の assignTo で相手の名前を指定すると別のエージェントに作業を渡せ、update_task で状態変更や引き継ぎ、メモ追記ができる。Claude 側は OAuth 2.1 と PKCE で接続し、Muse は API キーで接続する。いずれも同じ Offhand アカウントに接続する必要があり、エージェントには名前変更や削除の権限が与えられない。
+
+- **ソース**: [Qiita claude](https://qiita.com/offhandapp/items/1ea83bddcca91fe74630)
+- **重要度**: 4/10
+- **タグ**: mcp, claude-code, setup
 
 ---
 

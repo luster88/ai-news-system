@@ -12,9 +12,10 @@ tags:
 - opus
 - pricing
 - release
+- windows
 - 新機能
 date: '2026-07-21'
-updated: '2026-12-17'
+updated: '2026-12-18'
 sources:
 - url: https://www.reddit.com/r/ClaudeAI/comments/1v2qdct/new_teach_claude_a_skill
   title: 'New: Teach Claude a skill'
@@ -52,6 +53,13 @@ sources:
 - url: https://gigazine.net/news/20261215-claude-widget
   title: スマホのウィジェットを作れる機能がClaudeに追加される
   date: '2026-12-17'
+- url: https://techcrunch.com/2026/12/17/claude-will-now-let-you-trigger-tasks-and-write-emails-by-voice
+  title: Claude will now let you trigger tasks and write emails by voice
+  date: '2026-12-18'
+- url: https://the-decoder.com/claudes-new-quick-write-feature-lets-you-dictate-into-almost-any-desktop-app
+  title: Claude's new Quick Write feature lets you dictate into almost any desktop
+    app
+  date: '2026-12-18'
 ---
 
 
@@ -61,7 +69,30 @@ sources:
 
 
 
+
 # New Features
+
+---
+
+## 2026-12-18
+
+### Claude will now let you trigger tasks and write emails by voice
+
+Anthropic は Claude の音声モードを拡張し、プレゼン資料の作成、ドキュメントの執筆、スプレッドシートの更新といったタスクを音声で指示できるようにした。Claude が処理している間も会話を続けられる。あわせて Mac、Windows、Linux 向けのディクテーション機能と、音声コマンドでメッセージを下書きして推敲できる Quick Write を追加した。ディクテーションは 60 言語、音声モードは 50 言語に対応し、Android と iOS ではベータ版の Live Translate で対面翻訳もできる。スクリーンショットは取得せず、画面上のテキストを見る際は許可を求める。音声は保存されず、モデルの学習にも使われない。ディクテーションは Free プランを含む全有料プランで使え、タスク起動は Pro、Max、Ultra、Team プランが対象となる。
+
+- **ソース**: [TechCrunch Claude](https://techcrunch.com/2026/12/17/claude-will-now-let-you-trigger-tasks-and-write-emails-by-voice)
+- **重要度**: 7/10
+- **タグ**: 新機能, release, mac
+
+---
+
+### Claude's new Quick Write feature lets you dictate into almost any desktop app
+
+AnthropicがClaudeデスクトップアプリにベータ版の音声入力機能「Quick Write」を追加した。Mac・Windows・Linuxで、キーボードショートカットを使うとほぼあらゆるアプリやWebサイトに直接音声入力でき、AIが発話内容を自動で整える。2つ目のショートカットで、返信の下書きや選択テキストの編集も可能。キーを押している間だけ音声を聞き取り、スクリーンショットは取らず、未選択テキストの読み取りには許可を求める。音声は保存せず、リクエストと整形後のテキストのみ保存される。Free・Pro・Max・Ultraプランで利用でき、TeamとEnterpriseは対象外で、ターミナルとパスワード欄では動作しない。あわせて音声入力は23言語から60言語、音声モードは15言語から50言語に拡大し、モバイルでの会話の音声翻訳（ベータ）、音声モード中の資料作成、Apple WatchやCarPlayからの利用も加わった。
+
+- **ソース**: [The Decoder Claude](https://the-decoder.com/claudes-new-quick-write-feature-lets-you-dictate-into-almost-any-desktop-app)
+- **重要度**: 7/10
+- **タグ**: 新機能, mac, windows
 
 ---
 

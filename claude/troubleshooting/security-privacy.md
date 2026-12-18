@@ -12,7 +12,7 @@ tags:
 - prompt
 - setup
 date: '2026-03-26'
-updated: '2026-10-24'
+updated: '2026-12-18'
 sources:
 - url: https://www.reddit.com/r/ClaudeAI/comments/1s3ss8s/giving_claude_access_to_my_macbook_macos
   title: Giving Claude access to my MacBook / macOS
@@ -27,12 +27,28 @@ sources:
 - url: https://ai-heartland.com/explain/chatgpt-url-access-log
   title: 不審URLをAIに相談すると相手のサーバに足跡が残る｜ChatGPT-User・Claude-Userとアクセスログ
   date: '2026-10-24'
+- url: https://zenn.dev/week10labo/articles/fbb6f22db78ee3
+  title: Claude Codeにブラウザを任せたら、トークンが画面写真に写った。そのあと決めたルール
+  date: '2026-12-18'
 ---
 
 
 
 
+
 # Security Privacy
+
+---
+
+## 2026-12-18
+
+### Claude Codeにブラウザを任せたら、トークンが画面写真に写った。そのあと決めたルール
+
+Claude in Chrome拡張でブラウザ操作を任せていたところ、Threads投稿用アクセストークンの一部が写ったスクリーンショットをClaude Codeに撮られてしまった事故の記録。「トークンは見ない」という約束だけでは「いつ撮ってはいけないか」が伝わらず、伏せ字が外れた後の画面を撮ったことが原因と分析している。無効化では、テスターから外す方法は自動投稿も止めると考えていたが、許可を外しても同じアプリで再発行すると古いトークンが復活することを確認し、新アプリへの切り替えと旧アプリの許可解除で対処した。再発防止として、CLAUDE.mdに「撮る前に確かめる」という動作ベースのルールを追加し、手順書にも撮影禁止を明記した。
+
+- **ソース**: [Zenn claude](https://zenn.dev/week10labo/articles/fbb6f22db78ee3)
+- **重要度**: 5/10
+- **タグ**: claude-code, setup, prompt
 
 ---
 

@@ -17,7 +17,7 @@ tags:
 - vscode
 - 新機能
 date: 2026-03-23
-updated: '2026-12-17'
+updated: '2026-12-18'
 sources:
 - url: https://github.com/anthropics/claude-code/releases
   title: Claude Code GitHub Releases
@@ -156,7 +156,11 @@ sources:
 - url: https://github.com/anthropics/claude-agent-sdk-typescript/releases/tag/v0.3.350
   title: v0.3.350
   date: '2026-12-17'
+- url: https://github.com/anthropics/claude-agent-sdk-typescript/releases/tag/v0.3.352
+  title: v0.3.352
+  date: '2026-12-18'
 ---
+
 
 
 
@@ -239,6 +243,18 @@ Claude Code の主要なリリース・機能追加を時系列で記録する�
 
 - [セットアップガイド](../guides/setup.md)
 - [ツール比較](../tools/comparison.md)
+
+---
+
+## 2026-12-18
+
+### v0.3.352
+
+Claude Agent SDK TypeScript の v0.3.352 は、Claude Code v2.1.352 とのパリティ更新です。renameSession/tagSession/deleteSession が未発見セッションに対して code: 'SESSION_NOT_FOUND' を返すようになり、/context の構造化使用量の各カテゴリに id が追加されました。Google Cloud 上の Claude Models（Anthropic 管理）では fast mode に対応しています。結果の最終テキスト欠落、再開セッションで会話が失われる問題、空 content による prefill エラー、バックグラウンドサブエージェントが再開しない問題など、多数の不具合も修正されています。
+
+- **ソース**: [Claude Agent SDK TS Releases](https://github.com/anthropics/claude-agent-sdk-typescript/releases/tag/v0.3.352)
+- **重要度**: 6/10
+- **タグ**: claude-api, release, bugfix
 
 ---
 

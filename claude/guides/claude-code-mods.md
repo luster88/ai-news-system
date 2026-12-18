@@ -7,10 +7,11 @@ tags:
 - mcp
 - prompt
 - setup
+- sonnet
 - windows
 - 新機能
 date: '2026-09-19'
-updated: '2026-11-23'
+updated: '2026-12-18'
 sources:
 - url: https://ai-heartland.com/explain/claude-code-mods
   title: Claude Code modsとは｜AGENTS.md対応のagents-md modをソースで読み、4つのモードを実測
@@ -33,6 +34,9 @@ sources:
 - url: https://qiita.com/ussu_ussu_ussu/items/d2416096c85ab0d4a13a
   title: Claude Code の mods を入れる前に調べたこと（備忘録）
   date: '2026-11-23'
+- url: https://qiita.com/gakki--3/items/9577d92327bc2071021b
+  title: Claude Code と話していて「あの発言に戻りたい」を mod で解決した（一覧ペイン＋クリックでジャンプ）
+  date: '2026-12-18'
 ---
 
 
@@ -41,7 +45,20 @@ sources:
 
 
 
+
 # Claude Code Mods
+
+---
+
+## 2026-12-18
+
+### Claude Code と話していて「あの発言に戻りたい」を mod で解決した（一覧ペイン＋クリックでジャンプ）
+
+Claude Code の「mod」機能を使い、自分の発言一覧を会話横のペインに表示し、クリックでその発言までスクロールできる mod を作成した事例の紹介記事。Sonnet 5.5 に1文で依頼し、同梱の mod 作成スキルの読み込み、型定義の grep、3ファイルの作成、claude plugin validate での検査まで自動で進んだ。ui.render 内で状態を書き込むエラーや、ダークモードで文字が読みにくい問題も Sonnet 5.5 が自力で修正した。mod は読み取りと表示のみで、$.fs・$.process・$.http は使わない。ペインはターミナル幅が約110列未満だと表示されず、セッション専用フォルダから固定の場所へ移し、環境変数または --plugin-dir で読み込ませる必要がある。
+
+- **ソース**: [Qiita claude](https://qiita.com/gakki--3/items/9577d92327bc2071021b)
+- **重要度**: 5/10
+- **タグ**: claude-code, sonnet, 新機能
 
 ---
 

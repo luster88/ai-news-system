@@ -6,10 +6,12 @@ tags:
 - claude-api
 - claude-code
 - cowork
+- mac
+- prompt
 - setup
 - 新機能
 date: '2026-04-24'
-updated: '2026-06-11'
+updated: '2026-12-18'
 sources:
 - url: https://zenn.dev/ouchan_ip/articles/aimo-ai-usage-monitor
   title: Claude / Codex / ZAI / Ollama の使用量を一画面でまとめて見る「aimo」を作った
@@ -23,12 +25,28 @@ sources:
 - url: https://www.reddit.com/r/ClaudeAI/comments/1u324g0/turned_this_lamp_into_a_claude_usage_meter_and_cc
   title: Turned this lamp into a Claude usage meter and CC status indicator
   date: '2026-06-11'
+- url: https://zenn.dev/scalar_sol_blog/articles/20261218-012241-ccrec-guide
+  title: 'Claude Code のやりとりを全部残して見返す: ccrec の使い方'
+  date: '2026-12-18'
 ---
 
 
 
 
+
 # Usage Monitoring
+
+---
+
+## 2026-12-18
+
+### Claude Code のやりとりを全部残して見返す: ccrec の使い方
+
+Claude Code のやりとりを記録・閲覧するツール ccrec（claude-code-recorder）の使い方を解説した記事です。Claude Code は ~/.claude/projects に JSONL でトランスクリプトを保存しますが、既定 30 日で自動削除され、人が読みにくく横断集計もできません。ccrec はフックで応答ごとの差分を SQLite に記録し、セッションの閲覧、Markdown 書き出し、Skill・モデル・プロジェクト別の使用量と推定費用、外部通信の確認、プロンプトの振り返りレポートを提供します。macOS アプリ（.dmg）と CLI の 2 通りで導入でき、Apache License 2.0 で公開されています。
+
+- **ソース**: [Zenn claudecode](https://zenn.dev/scalar_sol_blog/articles/20261218-012241-ccrec-guide)
+- **重要度**: 5/10
+- **タグ**: claude-code, mac, prompt
 
 ---
 

@@ -5,12 +5,13 @@ subcategory: business-partnership
 tags:
 - claude-api
 - cowork
+- mcp
 - performance
 - pricing
 - release
 - 新機能
 date: '2026-05-04'
-updated: '2026-10-20'
+updated: '2026-12-18'
 sources:
 - url: https://the-decoder.com/anthropic-and-openai-now-agree-on-one-thing-selling-ai-requires-a-lot-more-than-just-the-ai
   title: 'Anthropic and OpenAI now agree on one thing: selling AI requires a lot more
@@ -23,11 +24,27 @@ sources:
   title: Nscale and Anthropic are reportedly in talks for yet another $45 billion
     compute deal
   date: '2026-10-20'
+- url: https://the-decoder.com/arm-and-anthropic-want-one-standard-for-ai-agents-in-robotics-and-industry
+  title: Arm and Anthropic want one standard for AI agents in robotics and industry
+  date: '2026-12-18'
 ---
 
 
 
+
 # Business Partnership
+
+---
+
+## 2026-12-18
+
+### Arm and Anthropic want one standard for AI agents in robotics and industry
+
+ArmはAnthropicおよびHHMI Janelia Research Campusと連携し、AIエージェントを物理デバイスに接続するための共通標準「Model Hardware Standard（MHS）」を研究室からロボティクス・産業オートメーションへ拡大すると発表した。モデル非依存の標準で、異なるメーカーのデバイスをネットワーク上で発見・協調させてコマンドを送れる。自然言語の記述から参照ファイルを生成し、未知のデバイスの機能や制約をエージェントに伝えるため、デバイスごとのカスタム統合が不要になる。ArmはDevice Connectを提供し、接続可能なエージェントや許可コマンドを運用者が指定でき、安全制限はデバイス側で強制される。AWS（Strands Agents）、Infineon、Universal Robotsが初期パートナーで、オープンソース化と詳細発表は2027年上半期の予定。
+
+- **ソース**: [The Decoder Claude](https://the-decoder.com/arm-and-anthropic-want-one-standard-for-ai-agents-in-robotics-and-industry)
+- **重要度**: 5/10
+- **タグ**: mcp
 
 ---
 

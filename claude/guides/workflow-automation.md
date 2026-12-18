@@ -14,7 +14,7 @@ tags:
 - windows
 - 新機能
 date: '2026-04-26'
-updated: '2026-12-16'
+updated: '2026-12-18'
 sources:
 - url: https://zenn.dev/saytooy_arch/articles/14-zenn-auto-publish-pipeline
   title: Zenn自動公開パイプラインをclaude -pで構築した話
@@ -73,6 +73,12 @@ sources:
 - url: https://zenn.dev/hanadev/articles/25a9a2adfa8244
   title: ブラウザでのデータ登録を安全に AI に任せるために試したこと（WebMCPっぽいことにトライ)
   date: '2026-12-16'
+- url: https://zenn.dev/imochuhai/articles/f6d8fa027ddc52
+  title: 小さな会社の仕事を、Claude Code でどこまで回せたか
+  date: '2026-12-18'
+- url: https://qiita.com/hc_terashima/items/e5ed917fa5c7d1a0e766
+  title: AIが7分で作った改善案を、私は11日寝かせている。PaseoとN個のループの記録
+  date: '2026-12-18'
 ---
 
 
@@ -92,7 +98,30 @@ sources:
 
 
 
+
 # Workflow Automation
+
+---
+
+## 2026-12-18
+
+### 小さな会社の仕事を、Claude Code でどこまで回せたか
+
+福井で小さな会社を営む著者が、Claude Code と Codex を使って業務のどこまでを AI に任せられたかを整理した Advent Calendar 記事。SNS 運用(Instagram・YouTube に毎日投稿、初月22本目まで予約済み)、動画編集(素材9本からリール5本を追加費用0円で制作)、MCP で接続した社内台帳(決定記録43件、自動テスト815件)などが本番で稼働している。台帳では AI が書けるのは「案」と「メモ」までで、採用・完了は人か決まりが付ける運用にしている。一方、AI の声の動画は本番利用0本で、文字起こしが噛みを直してしまう問題や Instagram 側の失敗による投稿停止、プロンプトインジェクション対策が完全ではない点など、うまくいかなかった部分も率直に共有している。
+
+- **ソース**: [Zenn claudecode](https://zenn.dev/imochuhai/articles/f6d8fa027ddc52)
+- **重要度**: 5/10
+- **タグ**: claude-code, mcp, cowork
+
+---
+
+### AIが7分で作った改善案を、私は11日寝かせている。PaseoとN個のループの記録
+
+筆者は、Claude が定期的に研究用台帳（手数料・証拠金率・仮説一覧のJSON）を見直し、約7分で改善候補を作る自己改善ループを運用している。別社のAI（Codex）が根拠を検証して通すものの、人間が読まないため候補は11日間積み上がり、ループ側は「前の候補が未読」と確認して何もせず止まる設計になっている。Paseo（Claude Code や Codex を一つの窓口で動かすOSS）の Schedule（毎回新規エージェント）と Heartbeat（同じ会話へ定期指示）の使い分け、15日ごとの振り返りの流れ、試行5回・定期実行1回の数字が報告されている。利益が出ると確認できた取引規則は0件で、「本当に良くなるか」にはまだ答えられないと明記している。
+
+- **ソース**: [Qiita claudecode](https://qiita.com/hc_terashima/items/e5ed917fa5c7d1a0e766)
+- **重要度**: 5/10
+- **タグ**: claude-code, prompt, 新機能
 
 ---
 

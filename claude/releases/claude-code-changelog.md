@@ -12,7 +12,7 @@ tags:
 - sonnet
 - 新機能
 date: '2026-06-29'
-updated: '2026-12-17'
+updated: '2026-12-18'
 sources:
 - url: https://qiita.com/moha0918_/items/8bd90fc2c1391c4769a1
   title: Claude Code v0.2.21〜v2.1.195｜CLIからマルチエージェント基盤への全履歴｜毎日Changelog解説
@@ -80,6 +80,9 @@ sources:
 - url: https://github.com/anthropics/claude-agent-sdk-typescript/releases/tag/v0.3.349
   title: v0.3.349
   date: '2026-12-17'
+- url: https://github.com/anthropics/claude-code/releases/tag/v2.1.352
+  title: v2.1.352
+  date: '2026-12-18'
 ---
 
 
@@ -101,7 +104,22 @@ sources:
 
 
 
+
 # Claude Code Changelog
+
+---
+
+## 2026-12-18
+
+### v2.1.352
+
+変更点: /code-review --stack によるスタックされたブランチの一括レビュー（--comment 指定で各ブランチの PR に個別コメント）、MCP ツールの個別パラメータに対する deny/ask ルール、pluginRedirects 管理設定、/diff のリポジトリ別タブ、macOS サンドボックスの sandbox.network.allowLocalPorts、Google Cloud 上の Claude モデルでの /fast モード（Opus 5.5 と最新の Fable 対象）、OTEL_LOG_TOOL_NAMES、/claude-api スキルの Rust 対応、CLAUDE_CONFIG_DIR が ~ で始まる場合の起動時警告、/doctor の macOS 警告を追加。2.1.349 で発生した Claude in Chrome のページ置換頻度の増加と、ホームフォルダが git リポジトリの場合に git コマンドが毎回確認を求める問題も修正。
+影響: スタック型ブランチ運用のレビュー効率や、MCP ツール権限の細かな制御、組織でのプラグイン管理、macOS サンドボックスでの localhost 接続が改善される。2.1.349 由来の回帰も解消される。
+必要な対応: CLAUDE_CONFIG_DIR を ~ で始まる値にしている場合は展開されないため、絶対パスへの変更が必要。それ以外は任意で、新しい設定や機能を必要に応じて利用する。
+
+- **ソース**: [Claude Code Releases](https://github.com/anthropics/claude-code/releases/tag/v2.1.352)
+- **重要度**: 7/10
+- **タグ**: claude-code, release, 新機能
 
 ---
 

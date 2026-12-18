@@ -5,6 +5,7 @@ subcategory: mcp-server
 tags:
 - claude-api
 - claude-code
+- claude-console
 - cowork
 - cursor
 - mac
@@ -15,7 +16,7 @@ tags:
 - windows
 - 新機能
 date: '2026-03-25'
-updated: '2026-12-17'
+updated: '2026-12-18'
 sources:
 - url: https://zenn.dev/rimon/articles/11a680c4b530ab
   title: 【Claude Codeから画像生成】画像生成MCPを作ってnpmに公開した — Gemini / OpenAI / FLUX対応
@@ -217,6 +218,9 @@ sources:
 - url: https://zenn.dev/gugudata/articles/8c253012ef6736
   title: 国税庁法人番号・インボイスT番号・国際制裁を Remote MCP（OAuth 2.1）で Claude / Cursor から一括照合する
   date: '2026-12-17'
+- url: https://zenn.dev/nanasess/articles/cloudflare-mcp-claude
+  title: Cloudflare 公式 MCP サーバーを Claude につないで、不正アクセスの調査を一度の質問で済ませる
+  date: '2026-12-18'
 ---
 
 
@@ -276,7 +280,20 @@ sources:
 
 
 
+
 # Mcp Server
+
+---
+
+## 2026-12-18
+
+### Cloudflare 公式 MCP サーバーを Claude につないで、不正アクセスの調査を一度の質問で済ませる
+
+Cloudflare が公式提供する統合版 MCP サーバー（mcp.cloudflare.com/mcp）を claude.ai / Claude Desktop に接続し、「example.net にはどんな不正アクセスが来ていますか?」と質問するだけでセキュリティイベントを集計・分析させる方法を紹介する記事。統合版は 2,500 以上の API を search と execute の 2 ツールで扱う Code Mode を採用し、ツール定義は約 1,000 トークンで済む（codemode=false だと約 24 万トークン）。製品ごとの旧サーバー（mcp-server-cloudflare）は非推奨で、新規設定は統合版だけで足りると整理している。Claude のコネクタ一覧にある「Cloudflare」と「Cloudflare Developer Platform」の違い、導入手順や ChatGPT 向け公式プラグインにも触れている。
+
+- **ソース**: [Zenn claude](https://zenn.dev/nanasess/articles/cloudflare-mcp-claude)
+- **重要度**: 5/10
+- **タグ**: mcp, claude-console, setup
 
 ---
 

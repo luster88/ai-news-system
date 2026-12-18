@@ -7,6 +7,7 @@ tags:
 - claude-code
 - claude-console
 - cowork
+- cursor
 - haiku
 - mac
 - mcp
@@ -19,7 +20,7 @@ tags:
 - windows
 - 新機能
 date: '2026-03-26'
-updated: '2026-12-16'
+updated: '2026-12-18'
 sources:
 - url: https://qiita.com/tatematsu-k/items/ac8a83b09b2aa17416c6
   title: claudecodeを使ってAIドリブン開発をする前に読みたかった
@@ -510,6 +511,12 @@ sources:
 - url: https://qiita.com/bgkim/items/ef8a6a3d1c1d89f5c55a
   title: バイブコーディング第8回：Claude CodeでECサイト作り、開発知識が必要だったのは別の場面でした
   date: '2026-12-16'
+- url: https://zenn.dev/aoken/articles/1f588daeaa0e71
+  title: Addy Osmaniの「How I use Claude Code to build apps」を読む：ハーネス・ループ設計の先にあった5
+  date: '2026-12-18'
+- url: https://qiita.com/Aoi1215/items/8e7ca96877af8b69fccd
+  title: 「あまり強い言葉を使うなよ、弱く見えるぞ」→Claude・Codex・Cursor「なん…だと…」
+  date: '2026-12-18'
 ---
 
 
@@ -635,7 +642,30 @@ sources:
 
 
 
+
 # Claude Code Workflow
+
+---
+
+## 2026-12-18
+
+### Addy Osmaniの「How I use Claude Code to build apps」を読む：ハーネス・ループ設計の先にあった5
+
+Anthropic の Claude Code チームに所属する Addy Osmani 氏の記事「How I use Claude Code to build apps」を、筆者が過去のハーネスエンジニアリング記事と照らして読み解いた解説記事。元記事は3Dスノボゲーム『Shred The Halls』を題材に、並列エージェント開発のボトルネックを人間の介入頻度と捉える10のコツを紹介している。特に新しい学びとして、Claude に TLA+ や Lean を書かせて、自動プレイテストでは見つからなかったイベント順序バグ（ゴール後の祝福演出中にリスタートするとスコアが消える）を4ステップの反例で発見した事例を詳しく取り上げている。抽象モデルが誤っている可能性があるため、人間が不変条件を確認し、反例を実コードで再現してから修正する運用が必要だと指摘している。さらに、使い捨て Artifacts や逆インタビューなど、事実検証と価値判断の境界に関する実戦知も扱う。
+
+- **ソース**: [Zenn claudecode](https://zenn.dev/aoken/articles/1f588daeaa0e71)
+- **重要度**: 5/10
+- **タグ**: claude-code, prompt, 新機能
+
+---
+
+### 「あまり強い言葉を使うなよ、弱く見えるぞ」→Claude・Codex・Cursor「なん…だと…」
+
+KATO IT代表の筆者が、Claude Code・Codex・Cursorを3台のMacで併用してきた1年間の運用ノウハウを紹介する記事。AIから受けた指摘を、AI自身にグローバルな1か所へ記録させ、同じテーマで3件たまったものや重要な指摘を週次でWikiに上げる仕組みを作っている。カーパシー氏のLLM Wikiを改造したもので、Wikiから全プロジェクト共通ルールへの反映だけは人が手動で行い、現在13項目を4分類で管理している。ルール本文は rules/dev-principles.md の1ファイルに集約してGit管理し、CLAUDE.mdでは @ による読み込み、Codexでは AGENTS.md への誘導で共通化している。Cursorだけは「読め」と書くだけでは読まずに作業することがあったと触れている。
+
+- **ソース**: [Qiita claudecode](https://qiita.com/Aoi1215/items/8e7ca96877af8b69fccd)
+- **重要度**: 5/10
+- **タグ**: claude-code, cursor, prompt
 
 ---
 

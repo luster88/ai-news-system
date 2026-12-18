@@ -3,6 +3,7 @@ title: Enterprise Adoption
 category: guides
 subcategory: enterprise-adoption
 tags:
+- claude-api
 - claude-code
 - claude-console
 - cowork
@@ -12,7 +13,7 @@ tags:
 - pricing
 - setup
 date: '2026-03-28'
-updated: '2026-12-15'
+updated: '2026-12-18'
 sources:
 - url: https://zenn.dev/kenji_harada/articles/ai-coding-revolution-2026
   title: AIコーディング革命の実態：スタートアップが先行する理由と大企業の課題
@@ -26,12 +27,29 @@ sources:
 - url: https://qiita.com/_it_/items/3bc61c3a95c1a4cd89cb
   title: 【Claude Enterprise × Entra ID】SCIM 連携で学んだ「誰が使えるか」と「どの部門か」を分けるグループ設計
   date: '2026-12-15'
+- url: https://qiita.com/kosuke_miyamoto/items/1ebd91b27b2a50bc58fe
+  title: Claude on Amazon Bedrock を組織に配る 3 つの方式を整理する ― ccwb / Claude apps gateway
+    / Amazon Bedrock Gateway（2026年12月版）
+  date: '2026-12-18'
 ---
 
 
 
 
+
 # Enterprise Adoption
+
+---
+
+## 2026-12-18
+
+### Claude on Amazon Bedrock を組織に配る 3 つの方式を整理する ― ccwb / Claude apps gateway / Amazon Bedrock Gateway（2026年12月版）
+
+Claude Code / Claude Desktop を Amazon Bedrock 経由で組織に配る3方式（ccwb、Claude apps gateway、Amazon Bedrock Gateway）を整理した記事。ccwb は IdP のサインイン結果を AWS STS の一時認証情報に交換して端末から Bedrock を直接呼ぶ方式で、「鍵の配り方」にあたる。一方、Claude apps gateway と Bedrock Gateway は通信の経路上に「関所」を置く方式とされる。2026年7月に Anthropic が Claude apps gateway を公開し、ccwb はメンテナンスモードに移行した。12月の re:Invent で AWS が Amazon Bedrock Gateway を gated preview で発表したが、料金・リージョン・対応クライアントは未公開で、他2方式との関係も明記されていない。
+
+- **ソース**: [Qiita claude](https://qiita.com/kosuke_miyamoto/items/1ebd91b27b2a50bc58fe)
+- **重要度**: 6/10
+- **タグ**: claude-code, claude-api, setup
 
 ---
 

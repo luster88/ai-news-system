@@ -12,7 +12,7 @@ tags:
 - setup
 - 新機能
 date: '2026-04-11'
-updated: '2026-12-17'
+updated: '2026-12-18'
 sources:
 - url: https://ai-heartland.com/explain/claude-code-best-practice-guide-2026
   title: Claude Codeベストプラクティス完全ガイド2026年版｜使い方・Tips・効率化テクニック集
@@ -86,6 +86,9 @@ sources:
 - url: https://qiita.com/Simon_Zhang/items/69c7b9098c16c23de959
   title: 【徹底解説】Addy Osmani「How I use Claude Code to build apps」── AIに"自分で検証させる"アプリ開発ワークフロー
   date: '2026-12-17'
+- url: https://zenn.dev/timnish/articles/withdrawing-a-policy-without-the-mistake-returning
+  title: 防いでいた失敗を呼び戻さずに、CLAUDE.md から方針を取り下げるには
+  date: '2026-12-18'
 ---
 
 
@@ -109,7 +112,20 @@ sources:
 
 
 
+
 # Claude Code Best Practices
+
+---
+
+## 2026-12-18
+
+### 防いでいた失敗を呼び戻さずに、CLAUDE.md から方針を取り下げるには
+
+CLAUDE.md に「ライブラリをバージョン4より上にアップグレードしない。バージョン5でチェックアウトが二度壊れた」という一行を書いた例を使い、古くなった方針を削除すると、その背後にある判断や事実まで失われ、防いでいた失敗が再発する問題を論じた記事。1行の中には「方針」「判断」「事実」の3層が積み重なっており、セキュリティ警告が終わらせるのは方針だけだと整理している。Claude Code のドキュメントが勧める「古い指示は取り除く」という定期見直しに従うと、判断と事実まで消える点が落とし穴になる。本文は問いを提示した後、解決策の手前で途切れている。
+
+- **ソース**: [Zenn claudecode](https://zenn.dev/timnish/articles/withdrawing-a-policy-without-the-mistake-returning)
+- **重要度**: 4/10
+- **タグ**: claude-code, prompt, setup
 
 ---
 
