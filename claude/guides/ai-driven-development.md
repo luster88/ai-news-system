@@ -7,12 +7,13 @@ tags:
 - copilot
 - cowork
 - cursor
+- mcp
 - prompt
 - setup
 - sonnet
 - 新機能
 date: '2026-04-23'
-updated: '2026-12-09'
+updated: '2026-12-19'
 sources:
 - url: https://qiita.com/tuvy22686/items/efd5e3ba573abb9914d6
   title: 【個人開発】AI（Claude / Gemini）に設計を任せて、AWS 上に完全自動の競馬予測システムを構築した話【AIDD】
@@ -41,6 +42,9 @@ sources:
 - url: https://zenn.dev/tildesleep/articles/cc-sdd-reading-notes
   title: cc-sdd を使ってみる - 読書記録サービスを題材として設計から実装まで
   date: '2026-12-09'
+- url: https://ai-heartland.com/agent/ai-native-sdlc-start
+  title: AIネイティブ SDLC の始め方｜全工程でなく1つの詰まりから直す
+  date: '2026-12-19'
 ---
 
 
@@ -51,7 +55,20 @@ sources:
 
 
 
+
 # Ai Driven Development
+
+---
+
+## 2026-12-19
+
+### AIネイティブ SDLC の始め方｜全工程でなく1つの詰まりから直す
+
+Anthropicの手引き「The path to an AI-native SDLC」を解説した記事。全工程を一度に自動化せず、着想から本番までで最も詰まっている工程を1つ選び、1チームだけで直す進め方を紹介している。週次でのエージェント利用、テストとビルドが1コマンドで走る状態、テレメトリの監視連携など6つの前提と、速さと質の指標設定・最長の待ち時間の特定・1チームで1つ直す、という3ステップを整理する。サンドボックスで到達範囲を制限すると許可確認が84%減ったことや、Claude Codeチームの実績（マージPR数が2倍超、revert率が40%以上減）も紹介されているが、いずれも1件の事例の数値である。
+
+- **ソース**: [AI Heartland](https://ai-heartland.com/agent/ai-native-sdlc-start)
+- **重要度**: 6/10
+- **タグ**: claude-code, mcp, setup
 
 ---
 

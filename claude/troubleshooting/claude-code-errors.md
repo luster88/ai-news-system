@@ -6,12 +6,13 @@ tags:
 - bugfix
 - claude-code
 - cowork
+- mac
 - mcp
 - opus
 - setup
 - vscode
 date: '2026-06-05'
-updated: '2026-12-10'
+updated: '2026-12-19'
 sources:
 - url: https://qiita.com/natume_nat/items/76fe608d570caebb4f4c
   title: Claude Codeで「The model's tool call could not be parsed」エラーを回避する方法
@@ -58,6 +59,9 @@ sources:
   title: Claude Code の MCP が「Failed to connect」になるとき、切り分ける順番（claude mcp get から curl・MCP_TIMEOUT
     まで）
   date: '2026-12-10'
+- url: https://zenn.dev/starken/articles/claude-code-sandbox-git-curl-fails
+  title: Claude Codeのサンドボックスでgitやcurlが失敗する2つの原因
+  date: '2026-12-19'
 ---
 
 
@@ -73,7 +77,20 @@ sources:
 
 
 
+
 # Claude Code Errors
+
+---
+
+## 2026-12-19
+
+### Claude Codeのサンドボックスでgitやcurlが失敗する2つの原因
+
+Claude Code のサンドボックス付き Bash で git や curl が失敗する原因が2つあると整理した記事。1つは HTTPS_PROXY の中継（127.0.0.1 のポート）が接続を断る通信失敗で、エラーは after 0 ms と出て、curl -w '%{http_code}' が 000 を返すことで確認できる。もう1つは書き込み許可に .git/config が含まれず config.lock を作れない設定失敗で、git checkout -b では枝が作られたのに切り替わらず、git branch -d では枝が消えても設定の節が残る。後者は git status -sb で現在の枝を確認して気づくのがよい。中継が断る理由は未解明で、通る日と落ちる日があった。
+
+- **ソース**: [Zenn claudecode](https://zenn.dev/starken/articles/claude-code-sandbox-git-curl-fails)
+- **重要度**: 5/10
+- **タグ**: claude-code, bugfix, mac
 
 ---
 

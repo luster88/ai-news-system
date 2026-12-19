@@ -11,7 +11,7 @@ tags:
 - windows
 - 新機能
 date: '2026-09-19'
-updated: '2026-12-18'
+updated: '2026-12-19'
 sources:
 - url: https://ai-heartland.com/explain/claude-code-mods
   title: Claude Code modsとは｜AGENTS.md対応のagents-md modをソースで読み、4つのモードを実測
@@ -37,6 +37,9 @@ sources:
 - url: https://qiita.com/gakki--3/items/9577d92327bc2071021b
   title: Claude Code と話していて「あの発言に戻りたい」を mod で解決した（一覧ペイン＋クリックでジャンプ）
   date: '2026-12-18'
+- url: https://zenn.dev/miyan/articles/claude-code-mods-guide
+  title: Claude Code Mods入門：JS/TSで画面とツール呼び出しを書き換える拡張
+  date: '2026-12-19'
 ---
 
 
@@ -46,7 +49,20 @@ sources:
 
 
 
+
 # Claude Code Mods
+
+---
+
+## 2026-12-19
+
+### Claude Code Mods入門：JS/TSで画面とツール呼び出しを書き換える拡張
+
+Claude Code の拡張機構「Mods」の入門記事。JavaScript/TypeScript のイベントハンドラ集として書くプラグインの一種で、画面描画の書き換えやイベントの肩代わり、フック間の状態共有など、設定フックやスキルでは実現できない内側からの拡張ができる。公式サンプルは token-weather、blast-radius など3つ公開されており、1セッションだけ読み込んで試すこともできる。一方で Mods はサンドボックスなしで利用者の権限のまま動くため、導入前に claude plugin validate での確認と出所の確認が欠かせない。
+
+- **ソース**: [Zenn claude](https://zenn.dev/miyan/articles/claude-code-mods-guide)
+- **重要度**: 6/10
+- **タグ**: claude-code, 新機能, setup
 
 ---
 

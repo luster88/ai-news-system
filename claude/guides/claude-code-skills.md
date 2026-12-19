@@ -12,7 +12,7 @@ tags:
 - setup
 - 新機能
 date: '2026-03-22'
-updated: '2026-12-16'
+updated: '2026-12-19'
 sources:
 - url: https://qiita.com/souichirou/items/26f3c6fe731e710f62e3
   title: Claude Codeのexample-skillsを全部使いこなすガイド【17種類まとめ】
@@ -119,6 +119,9 @@ sources:
 - url: https://zenn.dev/mugen_web/articles/claude-code-skill-fix-pairs-check-script
   title: Claude Codeのスキルに「直しの組」を溜め、check.jsで文章の癖を機械で拾う
   date: '2026-12-16'
+- url: https://qiita.com/joinclass/items/33fca920126ca0bda95e
+  title: Skill に check.sh を同梱して検証を自動化する — SKILL.md からの呼び方と exit code の設計
+  date: '2026-12-19'
 ---
 
 
@@ -150,7 +153,20 @@ sources:
 
 
 
+
 # Claude Code Skills
+
+---
+
+## 2026-12-19
+
+### Skill に check.sh を同梱して検証を自動化する — SKILL.md からの呼び方と exit code の設計
+
+Claude Code の Skill フォルダに check.sh を同梱し、SKILL.md から呼び出して AI の「完了しました」という自己申告をスクリプトで検証する手法を紹介する記事。検証ロジックはプロンプトに書かずスクリプトに集約し、パスはリポジトリルートからの相対パスで固定する。exit code は 0=合格、1=直せる不備、2=検証不能の3値に分け、直しても通らない失敗で Claude が存在しない不備を探して書き換えるのを防ぐ。著者の品質ゲートでの落とし穴（OK 文字列の grep で判定しない、NG は ng フラグに集約して最後に exit 1、set -e は付けない）も解説している。
+
+- **ソース**: [Qiita claudecode](https://qiita.com/joinclass/items/33fca920126ca0bda95e)
+- **重要度**: 5/10
+- **タグ**: claude-code, prompt, setup
 
 ---
 

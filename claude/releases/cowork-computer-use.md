@@ -4,11 +4,12 @@ category: releases
 subcategory: cowork-computer-use
 tags:
 - claude-code
+- claude-console
 - cowork
 - mac
 - 新機能
 date: '2026-03-24'
-updated: '2026-04-03'
+updated: '2026-12-19'
 sources:
 - url: https://qiita.com/taketsuyo/items/51130ee2457fe6d6fddf
   title: Claudeがついに「PCで仕事する人」になった。Antigravityとの違いまで整理してみる
@@ -19,11 +20,27 @@ sources:
 - url: https://qiita.com/DevMasatoman/items/bb76c2d856caad3b831d
   title: 【速報】Claude Code Computer Useが登場 — 5.9万いいねの衝撃機能でCLIからデスクトップを直接操作
   date: '2026-04-03'
+- url: https://zenn.dev/hrn_dev_work/articles/claude-chat-cowork-unified-meeting
+  title: 【図解】「もうCoworkに切り替えなくていいです」←これ何？Claudeの窓口が1つになった話
+  date: '2026-12-19'
 ---
 
 
 
+
 # Cowork Computer Use
+
+---
+
+## 2026-12-19
+
+### 【図解】「もうCoworkに切り替えなくていいです」←これ何？Claudeの窓口が1つになった話
+
+ClaudeのチャットとCoworkが1つの入力欄に統合され、ユーザーが窓口を切り替える必要がなくなったことを、会社の総合受付の例えで解説した記事。簡単な質問にはすぐ答え、大きな仕事はClaudeが手順を分けて進める。時間のかかる作業はクラウドで継続され、手元のファイルやアプリを使う作業ではデスクトップアプリを開いておく必要がある。個人向けプランでは元に戻せないこと、大きな作業ほど利用枠を消費すること、会話の枝分かれ操作が使えなくなったことなどの注意点も整理している。
+
+- **ソース**: [Zenn claude](https://zenn.dev/hrn_dev_work/articles/claude-chat-cowork-unified-meeting)
+- **重要度**: 7/10
+- **タグ**: cowork, 新機能, claude-console
 
 ---
 

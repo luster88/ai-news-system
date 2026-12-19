@@ -11,7 +11,7 @@ tags:
 - opus
 - performance
 date: '2026-03-25'
-updated: '2026-12-11'
+updated: '2026-12-19'
 sources:
 - url: https://www.reddit.com/r/ClaudeAI/comments/1s3b9fi/claude_status_update_elevated_errors_on_claudeai
   title: 'Claude Status Update : Elevated Errors on claude.ai on 2026-03-25T13:45:25.000Z'
@@ -58,6 +58,9 @@ sources:
   title: Elevated errors for Claude Fable 5.2, Claude Mythos 5.2 and Claude Opus 5.5
     fast mode
   date: '2026-12-11'
+- url: https://status.claude.com/incidents/2bh29nlrjdcv
+  title: Elevated errors for Claude Mythos 5.2 and Claude Fable 5.2
+  date: '2026-12-19'
 ---
 
 
@@ -71,7 +74,20 @@ sources:
 
 
 
+
 # Service Outage
+
+---
+
+## 2026-12-19
+
+### Elevated errors for Claude Mythos 5.2 and Claude Fable 5.2
+
+Claude Status にて、Claude Mythos 5.2 および Claude Fable 5.2 でエラー率が上昇しているインシデントが報告されました。本文にはタイトル以外の詳細（発生時間、原因、影響範囲、復旧状況）が含まれていないため、具体的な内容は確認できません。最新の状況は Claude Status のインシデントページで確認する必要があります。
+
+- **ソース**: [Claude Status](https://status.claude.com/incidents/2bh29nlrjdcv)
+- **重要度**: 4/10
+- **タグ**: claude-api
 
 ---
 

@@ -10,12 +10,13 @@ tags:
 - mac
 - mcp
 - opus
+- performance
 - pricing
 - release
 - windows
 - 新機能
 date: '2026-07-21'
-updated: '2026-12-18'
+updated: '2026-12-19'
 sources:
 - url: https://www.reddit.com/r/ClaudeAI/comments/1v2qdct/new_teach_claude_a_skill
   title: 'New: Teach Claude a skill'
@@ -60,6 +61,12 @@ sources:
   title: Claude's new Quick Write feature lets you dictate into almost any desktop
     app
   date: '2026-12-18'
+- url: https://qiita.com/Sidejob/items/9389fe5d56ad998b5169
+  title: Claude Projects 並列実行がTeam/Enterpriseでベータ開始——企業でのAI活用が変わる3つの使い方（2026年12月速報）
+  date: '2026-12-19'
+- url: https://www.itmedia.co.jp/news/article/2612/18/2000004168
+  title: Claude、ほぼ全てのPCアプリに声で文章を入力できる「クイック入力」 対面会話の音声翻訳も
+  date: '2026-12-19'
 ---
 
 
@@ -70,7 +77,30 @@ sources:
 
 
 
+
 # New Features
+
+---
+
+## 2026-12-19
+
+### Claude Projects 並列実行がTeam/Enterpriseでベータ開始——企業でのAI活用が変わる3つの使い方（2026年12月速報）
+
+2026年12月第1週に、AnthropicがClaude ProjectsのTeam/Enterpriseプラン向けに、1つのプロジェクト内で複数のリクエストを個別スレッドとして並列実行できる機能をベータ提供開始したと紹介する記事。従来は会話が1スレッドずつ順番に処理されていたが、長文要約と別文書のレビューの同時依頼や、5部門のレポート同時生成（時間を1/5に短縮と記載）、社内問い合わせの並列処理などに使えるとしている。並列スレッドはAPIのrate limitと共有されるため大量並列では制限に当たる可能性があり、システムプロンプトやドキュメントなどのプロジェクトのコンテキストはスレッド間で共有される。なお記事は個人の速報で、末尾にコンサルや自動化セットの宣伝を含み、公式情報での裏付けは本文からは確認できない。また「Copilotを展開しているチーム向け」という文脈の混在があり、記述の正確性には注意が必要。
+
+- **ソース**: [Qiita claude](https://qiita.com/Sidejob/items/9389fe5d56ad998b5169)
+- **重要度**: 6/10
+- **タグ**: 新機能, claude-api, performance
+
+---
+
+### Claude、ほぼ全てのPCアプリに声で文章を入力できる「クイック入力」 対面会話の音声翻訳も
+
+Anthropicは12月17日（現地時間）、Claudeデスクトップアプリにほぼ全てのPCアプリで音声による文章入力・編集ができる「クイック入力」（quick write）をβ版として追加した。Free、Pro、Max、Ultraの各プランで利用でき、macOS 14以降、Windows、Linux（X11）に対応する。右Command/右Ctrlキーを押している間だけ音声を聞き取り、言い直しを整えたり、Claudeにメール返信などを下書きさせたりできる。スマートフォンアプリには50言語対応のリアルタイム音声翻訳（有料プラン限定のβ版）も加わり、音声入力は60言語、音声モードは50言語に拡大した。OpenAIのSkydiveやGoogleのGeminiなど、競合の音声機能強化の動きにも触れている。
+
+- **ソース**: [Hatena Bookmark Claude](https://www.itmedia.co.jp/news/article/2612/18/2000004168)
+- **重要度**: 7/10
+- **タグ**: 新機能, mac, windows
 
 ---
 

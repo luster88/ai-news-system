@@ -16,7 +16,7 @@ tags:
 - windows
 - 新機能
 date: '2026-03-25'
-updated: '2026-12-18'
+updated: '2026-12-19'
 sources:
 - url: https://zenn.dev/rimon/articles/11a680c4b530ab
   title: 【Claude Codeから画像生成】画像生成MCPを作ってnpmに公開した — Gemini / OpenAI / FLUX対応
@@ -221,6 +221,9 @@ sources:
 - url: https://zenn.dev/nanasess/articles/cloudflare-mcp-claude
   title: Cloudflare 公式 MCP サーバーを Claude につないで、不正アクセスの調査を一度の質問で済ませる
   date: '2026-12-18'
+- url: https://zenn.dev/warifu_dev/articles/8beb6665ebe17b
+  title: ローカルLLM（35B-A3B）にコールグラフMCPを繋いだら、入力トークン合計-69.4%（中央値-90%）＆正答率2倍になった
+  date: '2026-12-19'
 ---
 
 
@@ -281,7 +284,20 @@ sources:
 
 
 
+
 # Mcp Server
+
+---
+
+## 2026-12-19
+
+### ローカルLLM（35B-A3B）にコールグラフMCPを繋いだら、入力トークン合計-69.4%（中央値-90%）＆正答率2倍になった
+
+ローカルLLM（Qwen4 35B-A3B Q5）に静的コールグラフMCP「NanoVec」を接続し、Prometheus・Vite・Celeryの3つの大型OSSで3アーム比較（6問×3アーム＝18ラン）を実施した検証記事。LLMを変えずにツール構成だけを変えた結果、全6問合計の入力トークンが-69.4%（中央値-90%）、正答率が2倍になったと報告している。一方でトークン数で負けた2問や0%で完敗したタスク、残存バグも公開している。フロンティアモデルの代替ではなく、rgで探索が迷走しやすい中量級ローカルモデル向けの効果検証であり、Claude Code等への応用も示唆される。
+
+- **ソース**: [Zenn mcp](https://zenn.dev/warifu_dev/articles/8beb6665ebe17b)
+- **重要度**: 4/10
+- **タグ**: mcp, claude-code, performance
 
 ---
 

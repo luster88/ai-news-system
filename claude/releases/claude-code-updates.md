@@ -17,7 +17,7 @@ tags:
 - vscode
 - 新機能
 date: 2026-03-23
-updated: '2026-12-18'
+updated: '2026-12-19'
 sources:
 - url: https://github.com/anthropics/claude-code/releases
   title: Claude Code GitHub Releases
@@ -159,7 +159,20 @@ sources:
 - url: https://github.com/anthropics/claude-agent-sdk-typescript/releases/tag/v0.3.352
   title: v0.3.352
   date: '2026-12-18'
+- url: https://github.com/anthropics/claude-code/releases/tag/v2.1.353
+  title: v2.1.353
+  date: '2026-12-19'
+- url: https://dev.classmethod.jp/articles/20261218-cc-updates-v2-1-352
+  title: Claude Code v2.1.352 の主要アップデート - /code-review --stack の追加と MCP ツールのパラメーター単位の権限ルール
+  date: '2026-12-19'
+- url: https://dev.classmethod.jp/articles/20261216-cc-updates-v2-1-351
+  title: Claude Code v2.1.349〜v2.1.351 の主要アップデート - Web 検索に使うモデル選択の追加とサンドボックスのネットワーク確認の変更
+  date: '2026-12-19'
+- url: https://github.com/anthropics/claude-agent-sdk-typescript/releases/tag/v0.3.353
+  title: v0.3.353
+  date: '2026-12-19'
 ---
+
 
 
 
@@ -243,6 +256,57 @@ Claude Code の主要なリリース・機能追加を時系列で記録する�
 
 - [セットアップガイド](../guides/setup.md)
 - [ツール比較](../tools/comparison.md)
+
+---
+
+## 2026-12-19
+
+### v2.1.353
+
+変更点: MCPサーバー由来のSkillsが一般提供（GA）となった。claude -p --output-format json に earlier_results が追加された。ctrl+x d でブロックされたサイトやコマンドを拒否して次のプロンプトへ進める。Ghostty/kitty でのフルスクリーン画像サムネイル、リンクのツールチップ、ボタンのハンドポインタが追加された。Claude Opus 4.1 の廃止警告（Bedrock は2027年1月8日、Vertex は2026年9月14日に廃止済み）が表示されるようになった。claude doctor には Claude in Chrome の組織ポリシー表示と、macOS/Linux での Windows 形式サンドボックスパスや managed の sandbox.enabled: false に関する警告が追加された。Mods の $.mcp.call に { asApp: true } オプションも追加された。バグ修正として、2.1.352 で発生した managed sandbox の無効値によるサンドボックス誤有効化と全サイトのブロック、プラグイン設定の誤削除、フォルダ名変更・削除後にサブエージェントが空フォルダで起動する問題（2.1.348 のリグレッション）、--teleport がクラウドセッションのブランチへ切り替えられない問題などが修正された。
+影響: macOS で managed sandbox に無効値を設定していた環境は、全サイトがブロックされる不具合から解消される。MCP サーバーの Skills を本番利用しやすくなり、自動化では earlier_results で過去ターンの結果も取得できる。Opus 4.1 利用者には廃止警告が表示される。
+必要な対応: Opus 4.1 を使っている場合は、廃止前に /model で別モデルへ切り替える。2.1.352 や 2.1.348 で該当不具合が出ていた場合は、2.1.353 へアップデートする。claude doctor の新しい警告が出たら、サンドボックス設定やパスを見直す。サムネイル表示が不要なら CLAUDE_CODE_IMAGE_THUMBNAILS=0 を設定する。
+
+- **ソース**: [Claude Code Releases](https://github.com/anthropics/claude-code/releases/tag/v2.1.353)
+- **重要度**: 7/10
+- **タグ**: claude-code, mcp, release
+
+---
+
+### Claude Code v2.1.352 の主要アップデート - /code-review --stack の追加と MCP ツールのパラメーター単位の権限ルール
+
+変更点: Claude Code v2.1.352 では全112件の変更が入り、内訳は新機能13件・改善10件・セキュリティ6件・修正73件・破壊的変更10件（予告1件を含む）。主な追加は、スタックしたブランチを1回で一括レビューする `/code-review --stack`、リポジトリごとのタブを持つ `/diff`、MCPツールのパラメーター単位の deny・ask ルール（例: `mcp__github__create_pull_request(repo:acme*)`）、macOS 向けの `sandbox.network.allowLocalPorts`。修正では、macOS のターミナルへ貼り付けるとセッションが終了する問題、Linux/WSL で worktree 削除時にマウント先のファイルまで消える問題、npm 更新中にダウンロードが途切れると起動不能になる問題、`X=1; ls` のような変数設定コマンドが `-p` で拒否される regression（v2.1.333 以降）が直った。
+影響: PRを積み重ねて開発する場合、スタック全体のレビューと、`--comment` による各ブランチのPRへの指摘投稿を1回で済ませられる。MCPツールはツール全体を拒否せず特定の値だけを制御できるため、権限設計をきめ細かくできる。Linux/WSL で worktree 内にディスクをマウントしている場合は、ファイル消失リスクが解消される。Bedrock・Vertex・Foundry やゲートウェイ経由の利用に関する変更が11件、VS Code 拡張が9件、Claude Code on the web が7件含まれる。
+必要な対応: 破壊的変更・予告が10件あるため、特にプロキシ経由の利用者、self-hosted runner や Claude apps ゲートウェイの利用者は、更新前に記事内の「破壊的変更・非推奨」の節を確認すること。Linux/WSL で worktree にマウントしている場合は早めに更新する。
+
+- **ソース**: [DevelopersIO claude-code](https://dev.classmethod.jp/articles/20261218-cc-updates-v2-1-352)
+- **重要度**: 7/10
+- **タグ**: claude-code, release, 新機能
+
+---
+
+### Claude Code v2.1.349〜v2.1.351 の主要アップデート - Web 検索に使うモデル選択の追加とサンドボックスのネットワーク確認の変更
+
+変更点: Claude Code v2.1.349〜v2.1.351（いずれも2026-12-17公開）で計89件の変更があり、うち87件がv2.1.349に含まれる。Web検索と要約に使うモデルを指定できる CLAUDE_CODE_WEB_SEARCH_MODEL が追加された。サンドボックスで許可していないサイトへの接続は即座に失敗し、確認カードがターン後に表示される。サブエージェントの同時実行上限は既定で20から64（メモリ4GB以下では32）に変更された。VS Code拡張での意図しない承認などセキュリティ2件、ファイル編集の上書きやUnicodeエスケープ変換、長いBashコマンドのブロック（2.1.347のリグレッション）などの修正も含まれる。
+影響: 会話のモデルを変えずに検索モデルだけを切り替えられるため、調査用途でコストを調整しやすい。サンドボックス、プラグイン、フックを使っている環境は破壊的変更12件の影響を受ける可能性がある。サブエージェントを並列利用する作業では、設定変更なしで同時実行数が増える。
+必要な対応: 更新前に「破壊的変更・非推奨」の節を確認する。サンドボックス、プラグイン、フックの利用者は特に注意する。サブエージェントの同時実行数を増やしたくない場合は CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS で上限を指定する。
+
+- **ソース**: [DevelopersIO claude-code](https://dev.classmethod.jp/articles/20261216-cc-updates-v2-1-351)
+- **重要度**: 7/10
+- **タグ**: claude-code, release, 新機能
+
+---
+
+### v0.3.353
+
+Claude Agent SDK TypeScript の v0.3.353 リリース。TaskUpdate ツールの tool_use_result に openBlockers フィールドが追加され、サブエージェントが起動した別のサブエージェントの結果にも tool_use_result が付くようになった。フォールバックモデルへの切り替え時に result が空になる問題、systemPrompt が空白のみのときに毎ターン 400 エラーになる問題、HTTP MCP サーバーの通知ストリーム切断による呼び出し失敗、interrupt() が Bash や MCP ツール呼び出しを終了しない問題など多数の不具合が修正された。auto 権限モードは settings のブロックルールと disallowedTools パターンを Claude に提示するよう変更され、Claude Code v2.1.353 と同等になった。
+変更点: TaskUpdate への openBlockers 追加、サブエージェント経由の tool_use_result 追加、auto 権限モードがブロックルールを Claude に提示するよう変更、多数のバグ修正（フォールバックモデル、空白 systemPrompt、MCP、interrupt()、PreToolUse/SubagentStop フック、Bedrock ヘッダー、resolveSettings() など）、Claude Code v2.1.353 と同等に更新。
+影響: 空の result や 400 エラーなどの不具合が解消され、MCP サーバー管理、フック、interrupt() の動作が安定する。auto 権限モードではブロック対象のツール呼び出しに当たる頻度が減る。SubagentStop フックは SubagentHandback で報告するサブエージェントをブロックできるようになり、last_assistant_message にその報告が入る。
+必要な対応: なし（SDK の更新を推奨）。
+
+- **ソース**: [Claude Agent SDK TS Releases](https://github.com/anthropics/claude-agent-sdk-typescript/releases/tag/v0.3.353)
+- **重要度**: 6/10
+- **タグ**: claude-api, release, bugfix
 
 ---
 

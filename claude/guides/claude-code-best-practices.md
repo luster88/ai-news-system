@@ -6,13 +6,14 @@ tags:
 - claude-code
 - claude-console
 - cowork
+- mac
 - opus
 - performance
 - prompt
 - setup
 - 新機能
 date: '2026-04-11'
-updated: '2026-12-18'
+updated: '2026-12-19'
 sources:
 - url: https://ai-heartland.com/explain/claude-code-best-practice-guide-2026
   title: Claude Codeベストプラクティス完全ガイド2026年版｜使い方・Tips・効率化テクニック集
@@ -89,6 +90,15 @@ sources:
 - url: https://zenn.dev/timnish/articles/withdrawing-a-policy-without-the-mistake-returning
   title: 防いでいた失敗を呼び戻さずに、CLAUDE.md から方針を取り下げるには
   date: '2026-12-18'
+- url: https://claude.dev/blog/rethinking-claude-code-best-practices
+  title: Rethinking Claude Code best practices / claude.dev Blog
+  date: '2026-12-19'
+- url: https://qiita.com/yuuki4135/items/8dc5d8959ee46fce59fb
+  title: Claude Code が出すコマンドは、スクリプトに置かせて `bash` の1行だけ打つ
+  date: '2026-12-19'
+- url: https://qiita.com/yuuki4135/items/9ab3151575335d272c2d
+  title: Claude Code が書いた手順書は、人に渡す前に Claude Code 自身に通させる
+  date: '2026-12-19'
 ---
 
 
@@ -113,7 +123,40 @@ sources:
 
 
 
+
 # Claude Code Best Practices
+
+---
+
+## 2026-12-19
+
+### Rethinking Claude Code best practices / claude.dev Blog
+
+Claude Code 公式ブログ（claude.dev）の記事で、ベストプラクティスの重心が「プロンプトの書き方」から「セットアップの設計」へ移ったと解説している。モデルの性能向上により数時間の長時間セッションが可能になったため、安全な実行環境、タスクからの逸脱防止、自前の検証を通過する高品質なコードを得るための設定が重要になるという。今年初めの Opus 4.5 時代は短い区切りで止まり、「続けて」と促したり CLAUDE.md に IMPORTANT を書き足したりし、ツール呼び出しも手動承認か --dangerously-skip-permissions に頼っていたと振り返る。記事は人と Claude の両方に向けた内容で、コピー可能なプロンプト例と、全体を一括でセットアップするプロンプトも載っている。
+
+- **ソース**: [Hatena Bookmark Claude](https://claude.dev/blog/rethinking-claude-code-best-practices)
+- **重要度**: 7/10
+- **タグ**: claude-code, setup, opus
+
+---
+
+### Claude Code が出すコマンドは、スクリプトに置かせて `bash` の1行だけ打つ
+
+Claude Code が出した複数行のコマンドをターミナルに貼ると、折り返しや字下げのずれ、全角空白の混入などで壊れる問題が起き、著者は API トークンの再作成にまで至った。その対策として、Claude Code にスクリプトファイルを置かせ、自分は `bash` で実行する1行だけを打つ運用に改めた。渡す前に構文チェックと全角空白の grep 検査を Claude Code に実行させ、秘密の値は `read -s` で入力して、実行後はスクリプトを削除する。この運用ルールは CLAUDE.md に1行ずつ追記して育てている。
+
+- **ソース**: [Qiita claudecode](https://qiita.com/yuuki4135/items/8dc5d8959ee46fce59fb)
+- **重要度**: 5/10
+- **タグ**: claude-code, setup, mac
+
+---
+
+### Claude Code が書いた手順書は、人に渡す前に Claude Code 自身に通させる
+
+Claude Code が書いた README や手順書は、Claude Code の手元環境では通っていても、読み手の PC では再現できるとは限らないという問題を扱っている。対策として、Docker の新しいコンテナと新規ユーザーを用意し、Claude Code 自身に手順を書いた順に打たせ、止まった所を手順に書き足して再度通させる方法を紹介している。ログインが必要な箇所や本物のアカウントに影響する箇所は、hook への JSON 入力や空の bare リポジトリで代替し、通せなかった手は「AI が通していない」と明記する運用にしている。この確認を促す1行を CLAUDE.md に命令形のルール（R-09）として追加している。
+
+- **ソース**: [Qiita claudecode](https://qiita.com/yuuki4135/items/9ab3151575335d272c2d)
+- **重要度**: 5/10
+- **タグ**: claude-code, setup, prompt
 
 ---
 

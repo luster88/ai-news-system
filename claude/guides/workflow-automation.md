@@ -14,7 +14,7 @@ tags:
 - windows
 - 新機能
 date: '2026-04-26'
-updated: '2026-12-18'
+updated: '2026-12-19'
 sources:
 - url: https://zenn.dev/saytooy_arch/articles/14-zenn-auto-publish-pipeline
   title: Zenn自動公開パイプラインをclaude -pで構築した話
@@ -79,6 +79,9 @@ sources:
 - url: https://qiita.com/hc_terashima/items/e5ed917fa5c7d1a0e766
   title: AIが7分で作った改善案を、私は11日寝かせている。PaseoとN個のループの記録
   date: '2026-12-18'
+- url: https://zenn.dev/kamezooo/articles/scheduled-task-two-stage
+  title: 定期タスクはチャットと使えるツールが違う。2段に分けてGoogleドライブで受け渡した
+  date: '2026-12-19'
 ---
 
 
@@ -99,7 +102,20 @@ sources:
 
 
 
+
 # Workflow Automation
+
+---
+
+## 2026-12-19
+
+### 定期タスクはチャットと使えるツールが違う。2段に分けてGoogleドライブで受け渡した
+
+Claudeの定期タスク（スケジュール実行）では、チャットと使えるツールが異なり、過去のやりとりを検索するツールが定期実行環境に入っていないことが判明した。筆者は検索可能なチャット側で毎朝5時半にメモを作ってGoogleドライブに置き、6時の下書きタスクがそれを読む2段構成で回避した。また、定期タスクは作成元のチャットにひもづくため別チャットからは書き換えられず、出力もファイル保存しない限りそのタスクのチャット内にしか残らない点を整理している。5時半タスクの精度は1回の試運転（6件）しか確認していない。
+
+- **ソース**: [Zenn claude](https://zenn.dev/kamezooo/articles/scheduled-task-two-stage)
+- **重要度**: 5/10
+- **タグ**: cowork, 新機能, setup
 
 ---
 

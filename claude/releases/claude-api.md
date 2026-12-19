@@ -14,7 +14,7 @@ tags:
 - sonnet
 - 新機能
 date: '2026-04-08'
-updated: '2026-12-16'
+updated: '2026-12-19'
 sources:
 - url: https://www.reddit.com/r/ClaudeAI/comments/1sfzcyk/official_anthropic_introduces_claude_managed
   title: 'Official: Anthropic introduces Claude Managed Agents, everything you need
@@ -156,6 +156,9 @@ sources:
 - url: https://github.com/anthropics/claude-agent-sdk-typescript/releases/tag/v0.3.348
   title: v0.3.348
   date: '2026-12-16'
+- url: https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.23.0
+  title: v2.23.0
+  date: '2026-12-19'
 ---
 
 
@@ -188,7 +191,20 @@ sources:
 
 
 
+
 # Claude Api
+
+---
+
+## 2026-12-19
+
+### v2.23.0
+
+Anthropic Python SDK v2.23.0 のリリースです。使用量・コストレポートの product フィルターに Claude Science が追加され、ユーザー分析にコネクタのファイルアップロード／ダウンロード数やタグ付きリクエスト数が加わりました。MCP ツール結果で画像を扱えるようになり、mcp-client-2026-11-21 ベータヘッダーを使用します。mcp_tool_result の content は text か image のブロックになるため、テキスト前提のコードは各項目の type を確認する必要があります。ほかに Workspace の safeguards_storage に none（ゼロデータ保持）が追加され、新しいエラーコード（organization_mcp_servers_disabled、organization_media_urls_disabled、schema_compilation_rate_limit_exceeded）の追加、Claude Tag 削除レスポンスの id 非推奨化、Bedrock での betas のリクエストボディ送信などが含まれます。
+
+- **ソース**: [Anthropic SDK Python Releases](https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.23.0)
+- **重要度**: 7/10
+- **タグ**: claude-api, mcp, release
 
 ---
 

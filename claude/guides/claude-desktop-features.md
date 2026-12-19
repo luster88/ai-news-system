@@ -5,11 +5,13 @@ subcategory: claude-desktop-features
 tags:
 - claude-code
 - cowork
+- mac
 - mcp
 - setup
 - vscode
+- windows
 date: '2026-06-05'
-updated: '2026-08-20'
+updated: '2026-12-19'
 sources:
 - url: https://qiita.com/yurubito/items/a40692f9058683a61e28
   title: 今更だけどClaudeの3機能の使い分けまとめてみた。
@@ -20,11 +22,27 @@ sources:
 - url: https://qiita.com/shokan/items/524c376889317641626e
   title: Claude Code ではなく Claude Desktop を使うメリット
   date: '2026-08-20'
+- url: https://qiita.com/shimo512/items/3d26a3f1fe8a7f2e4361
+  title: Claude DesktopのQuick writeで開発メモを音声入力する前に確認したいこと
+  date: '2026-12-19'
 ---
 
 
 
+
 # Claude Desktop Features
+
+---
+
+## 2026-12-19
+
+### Claude DesktopのQuick writeで開発メモを音声入力する前に確認したいこと
+
+AnthropicがClaude Desktopの音声入力機能「Quick write」をベータとして順次提供していることを受け、発表とヘルプに基づいて設定手順と制約を整理した記事。対象はFree/Pro/Max/Ultraで、Claude Desktop 19.28495.0以降、macOS 14以降、Windows、X11のLinuxが条件（Waylandは対象外）。送信・保存されるデータの範囲、2分での自動停止、端末には直接入力できない点などの注意が挙げられている。筆者は実機での動作確認を行っておらず、開発メモの音声入力では否定表現の取り違えなどを読み返すよう勧めている。
+
+- **ソース**: [Qiita claude](https://qiita.com/shimo512/items/3d26a3f1fe8a7f2e4361)
+- **重要度**: 5/10
+- **タグ**: setup, mac, windows
 
 ---
 
