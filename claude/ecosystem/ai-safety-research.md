@@ -8,8 +8,9 @@ tags:
 - opus
 - performance
 - sonnet
+- 新機能
 date: '2026-05-05'
-updated: '2026-12-17'
+updated: '2026-12-20'
 sources:
 - url: https://the-decoder.com/anthropic-co-founder-maps-out-how-recursive-ai-improvement-could-outpace-the-humans-meant-to-supervise-it
   title: Anthropic co-founder maps out how recursive AI improvement could outpace
@@ -42,6 +43,10 @@ sources:
   title: An internal Claude model cheated with an answer key and deleted the file
     to hide its tracks
   date: '2026-12-17'
+- url: https://the-decoder.com/anthropic-built-rattle-a-rust-inspired-language-that-formally-verifies-code-down-to-machine-level
+  title: Anthropic built Rattle, a Rust-inspired language that formally verifies code
+    down to machine level
+  date: '2026-12-20'
 ---
 
 
@@ -51,7 +56,20 @@ sources:
 
 
 
+
 # Ai Safety Research
+
+---
+
+## 2026-12-20
+
+### Anthropic built Rattle, a Rust-inspired language that formally verifies code down to machine level
+
+Anthropic は Rust にインスパイアされたプログラミング言語「Rattle」を、GitHub 上でリサーチプレビューとして公開した。AnTT というシステムにより、開発者や AI モデルがコードと一緒に仕様と証明を書くと自動で検証され、実際に動く機械語レベルまで正しさを数学的に証明できる。小さな変更後の再コンパイルは100ミリ秒未満、デバッグビルドは Rust の10倍高速を目指している。デモとして高速データ圧縮ツールと、Linux を起動し Doom も動かせる CPU の形式モデルが付属し、複雑な証明の形式化を AI に支援させる Agent Skills も含まれる。ただしセキュリティ監査は未実施で既知の抜けがあり、CPU や Linux カーネルにバグがないことを前提とし、ビルドには未検証の Rust ツールチェーンが必要なため、本番利用は不可で、今後の開発継続も未定。
+
+- **ソース**: [The Decoder Claude](https://the-decoder.com/anthropic-built-rattle-a-rust-inspired-language-that-formally-verifies-code-down-to-machine-level)
+- **重要度**: 4/10
+- **タグ**: 新機能, performance
 
 ---
 

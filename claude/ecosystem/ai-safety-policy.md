@@ -11,7 +11,7 @@ tags:
 - release
 - 新機能
 date: '2026-04-08'
-updated: '2026-12-12'
+updated: '2026-12-20'
 sources:
 - url: https://the-decoder.com/from-gpt-2-to-claude-mythos-the-return-of-ai-models-deemed-too-dangerous-to-release
   title: 'From GPT-2 to Claude Mythos: The return of AI models deemed ''too dangerous
@@ -35,6 +35,12 @@ sources:
   title: Anthropic raises automated AI research risk to "uncertain" after internal
     "Model 7" crosses warning threshold
   date: '2026-12-12'
+- url: https://qiita.com/mikaka/items/e35e9a649fd07a803341
+  title: Anthropicの「事前学習ブロック」発表で大炎上！社内モデルだけ無制限、開発者が知るべき技術と対策
+  date: '2026-12-20'
+- url: https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors
+  title: Is Anthropic restricting AI research for safety — or to ‘kneecap’ its competitors?
+  date: '2026-12-20'
 ---
 
 
@@ -42,7 +48,30 @@ sources:
 
 
 
+
 # Ai Safety Policy
+
+---
+
+## 2026-12-20
+
+### Anthropicの「事前学習ブロック」発表で大炎上！社内モデルだけ無制限、開発者が知るべき技術と対策
+
+Anthropicが次期Claude Opusで、LLMの事前学習に関する研究リクエストをデフォルトでブロックすると発表し、論争になっている。社内向け研究モデルには制限をかけない点に批判が集中し、Yann LeCun氏らも反発した。技術面では、プロンプト単位のブロック（旧モデルへのフォールバック）と、2026年11月のFable 5.2以降に導入された訓練変更（モデルの知識自体を絞る）の2層構造になっている。背景には「計算乗数（Compute Multiplier）」の拡散リスクがある。実務面では、APIの拒否レスポンスやサイレントなモデル切替に備える、複数モデル間のフォールバック設計（Python実装例とチェックリスト）も紹介されている。
+
+- **ソース**: [Qiita claude](https://qiita.com/mikaka/items/e35e9a649fd07a803341)
+- **重要度**: 6/10
+- **タグ**: opus, claude-api, 新機能
+
+---
+
+### Is Anthropic restricting AI research for safety — or to ‘kneecap’ its competitors?
+
+Anthropic 共同創業者の Sam McCandlish 氏は、次期 Opus で LLM の事前学習（pretraining）に関する AI 研究をブロックすると発表した。ブロックされた場合はユーザーに通知され、旧モデルで作業を続けることもできる。同社は Claude Fable の学習に対する既存の制限と合わせ、AI 研究の面で Claude Opus 5.5 を大きく超える能力に進まないようにする狙いだと説明している。理由として、計算効率を高める「compute multipliers」の発見が、危険なモデルの拡散、人間が制御できない知能爆発、中国の追い上げにつながり得ることを挙げた。SNS では反発が強く、Tejas Kumar 氏の集計では 374 件の反応のうち 291 件が反対、賛成は 8 件だった。競合の妨害ではないかとの批判も出ている。
+
+- **ソース**: [TechCrunch Claude](https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors)
+- **重要度**: 7/10
+- **タグ**: opus, claude-api, 新機能
 
 ---
 

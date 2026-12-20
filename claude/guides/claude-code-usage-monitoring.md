@@ -10,7 +10,7 @@ tags:
 - sonnet
 - windows
 date: '2026-08-23'
-updated: '2026-10-29'
+updated: '2026-12-20'
 sources:
 - url: https://zenn.dev/kazuhito/articles/97ef1df8ad4321
   title: メモ：Claude CodeのStatus Lineに5時間・週間制限の状況を常に表示する（Windows）
@@ -21,11 +21,27 @@ sources:
 - url: https://zenn.dev/crossclub_lab/articles/claude-code-usage-from-transcripts
   title: Claude Code の使用量を自分の会話記録から集計する — 最初の 1 週間で Opus が 58% を使っていた理由
   date: '2026-10-29'
+- url: https://zenn.dev/yusuke_shiki/articles/claude-code-jsonl-token-overcount
+  title: Claude Codeのログを数え直したら、出力が約121万トークンから約18万になった
+  date: '2026-12-20'
 ---
 
 
 
+
 # Claude Code Usage Monitoring
+
+---
+
+## 2026-12-20
+
+### Claude Codeのログを数え直したら、出力が約121万トークンから約18万になった
+
+Claude Codeのセッションログ(JSONL)から出力トークンを集計する自作ツール agent-cost で、同一メッセージが複数行に分かれ各行に usage が入るため二重計上が起き、約121万トークンが約18万に修正された事例を解説した記事。assistant の行は269行でメッセージは74件と、行数とメッセージ数が一致していなかった。0.2.0で message.id と requestId の組が一致する行をまとめる方式に変更し、stop_reason が入った最後の行を優先して採用する。片方のIDが欠けた行は identity_missing、完了行がない場合は output_lower_bound として区別する。3行のテストデータで新旧実装の結果の違いを再現している。ただし比較しているのはログ上のトークン数で、実際の請求額は分からない。
+
+- **ソース**: [Zenn claudecode](https://zenn.dev/yusuke_shiki/articles/claude-code-jsonl-token-overcount)
+- **重要度**: 5/10
+- **タグ**: claude-code, performance
 
 ---
 

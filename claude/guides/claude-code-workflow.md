@@ -20,7 +20,7 @@ tags:
 - windows
 - 新機能
 date: '2026-03-26'
-updated: '2026-12-18'
+updated: '2026-12-20'
 sources:
 - url: https://qiita.com/tatematsu-k/items/ac8a83b09b2aa17416c6
   title: claudecodeを使ってAIドリブン開発をする前に読みたかった
@@ -517,6 +517,9 @@ sources:
 - url: https://qiita.com/Aoi1215/items/8e7ca96877af8b69fccd
   title: 「あまり強い言葉を使うなよ、弱く見えるぞ」→Claude・Codex・Cursor「なん…だと…」
   date: '2026-12-18'
+- url: https://zenn.dev/yutaro1031/articles/claude-code-meta-repository
+  title: 複数リポジトリのチームで、Claude Code の起点を「メタリポジトリ」に一元化する
+  date: '2026-12-20'
 ---
 
 
@@ -643,7 +646,20 @@ sources:
 
 
 
+
 # Claude Code Workflow
+
+---
+
+## 2026-12-20
+
+### 複数リポジトリのチームで、Claude Code の起点を「メタリポジトリ」に一元化する
+
+複数リポジトリを持つチーム向けに、チーム横断のドメイン知識・スキル・運用ルールを集約した「メタリポジトリ」を作り、Claude Code の起動起点を常にそこに統一する運用方法を紹介した記事。作業対象のリポジトリへは git worktree で分岐するため、セッション履歴の散在やスキルの分散、CLAUDE.md の重複記述を避けられる。中核は、チーム内の通称を対象リポジトリに紐づけるドメイン用語辞書スキルで、依存更新や Issue 対応などのスキルもここに置く。作業中に辞書の不足や食い違いを見つけると修正案を出す「自己発火リマインダ」により、日常作業だけで知識ベースが育つ。
+
+- **ソース**: [Zenn claude](https://zenn.dev/yutaro1031/articles/claude-code-meta-repository)
+- **重要度**: 5/10
+- **タグ**: claude-code, setup, 新機能
 
 ---
 

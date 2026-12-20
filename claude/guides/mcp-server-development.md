@@ -3,13 +3,14 @@ title: Mcp Server Development
 category: guides
 subcategory: mcp-server-development
 tags:
+- claude-api
 - claude-code
 - mcp
 - performance
 - setup
 - 新機能
 date: '2026-04-07'
-updated: '2026-12-11'
+updated: '2026-12-20'
 sources:
 - url: https://ai-heartland.com/explain/mcp-server-build-guide
   title: MCPサーバーの作り方2026年完全ガイド：TypeScript・Python両対応チュートリアル
@@ -32,6 +33,9 @@ sources:
 - url: https://zenn.dev/tranxision_miku/articles/mcp-oauth-dcr-to-cimd
   title: MCP の OAuth は DCR から CIMD へ——2026 年改定で実装がどう変わるか
   date: '2026-12-11'
+- url: https://zenn.dev/penguin_2026/articles/05bbfa0ded00e6
+  title: 生データを返さなくても、出力から元データが推定され得る ―― 地理統計MCPの本番配備を見送った設計記録
+  date: '2026-12-20'
 ---
 
 
@@ -40,7 +44,20 @@ sources:
 
 
 
+
 # Mcp Server Development
+
+---
+
+## 2026-12-20
+
+### 生データを返さなくても、出力から元データが推定され得る ―― 地理統計MCPの本番配備を見送った設計記録
+
+個人開発の地理情報MCPサーバー「そらとちMLIT」で、高齢者の鉄道アクセス分析機能の初期案を本番配備しなかった設計記録。原典の座標や人口メッシュを本番側に置かず、利用者も本人限定にしていても、返す集計値が少数メッシュの寄与に偏ると、平均・中央値・90パーセンタイルが同じ値になるなど入力の地理的特徴を強く反映してしまう問題が配備前の監査で見つかった。著者は、集計だけを返す設計でも出力の情報量を評価する必要があると論じている。将来の公開やクラウド・AI経由の意図せぬ共有、外部文書による指示注入などの脅威も考慮し、本人限定という条件だけで評価を省略しない方針を取った。本文は途中で終わっており、改善候補や安全性を重視した代償の詳細は確認できない。
+
+- **ソース**: [Zenn mcp](https://zenn.dev/penguin_2026/articles/05bbfa0ded00e6)
+- **重要度**: 4/10
+- **タグ**: mcp, claude-api, setup
 
 ---
 

@@ -12,7 +12,7 @@ tags:
 - prompt
 - vscode
 date: '2026-03-22'
-updated: '2026-12-17'
+updated: '2026-12-20'
 sources:
 - url: https://qiita.com/shockpan-web/items/852e962e14bdd2b98e70
   title: バイブコーディングでトークンを溶かさないための2つの工夫
@@ -53,6 +53,9 @@ sources:
 - url: https://zenn.dev/student_blog/articles/mcp-tool-group-token-cost
   title: MCPのツール定義、分け方で216から687トークンに
   date: '2026-12-17'
+- url: https://zenn.dev/dmorita/articles/086470d452c73e
+  title: harnesstax で Claude Code と Codex のトークン費用の内訳を測った
+  date: '2026-12-20'
 ---
 
 
@@ -67,7 +70,20 @@ sources:
 
 
 
+
 # Token Optimization
+
+---
+
+## 2026-12-20
+
+### harnesstax で Claude Code と Codex のトークン費用の内訳を測った
+
+Claude Code と Codex のトークン費用の内訳を出すツール「harnesstax」を、著者が自分の Mac で 7 か月分・7,770 件の記録に対して実行した記事。1 行のコマンドで動き、モデルを呼ばないため分析に追加費用はかからない。換算額は 7,158 セッションで $50,041.19 で、そのうち 73% は毎回送り直している入力（Prefix と Accumulated context）、新しく書かせた出力は 15%、自分が打った文は 2% だった。ccusage や CodeBurn など既存ツールとの違いや、単価表の上書き方法、数字の読み方も解説している。
+
+- **ソース**: [Zenn claudecode](https://zenn.dev/dmorita/articles/086470d452c73e)
+- **重要度**: 5/10
+- **タグ**: claude-code, pricing, performance
 
 ---
 

@@ -14,7 +14,7 @@ tags:
 - windows
 - 新機能
 date: '2026-04-26'
-updated: '2026-12-19'
+updated: '2026-12-20'
 sources:
 - url: https://zenn.dev/saytooy_arch/articles/14-zenn-auto-publish-pipeline
   title: Zenn自動公開パイプラインをclaude -pで構築した話
@@ -82,6 +82,9 @@ sources:
 - url: https://zenn.dev/kamezooo/articles/scheduled-task-two-stage
   title: 定期タスクはチャットと使えるツールが違う。2段に分けてGoogleドライブで受け渡した
   date: '2026-12-19'
+- url: https://qiita.com/Sidejob/items/a5aadedf63513641362e
+  title: Cowork（Dispatch）終了後にClaudeを常駐エージェントにする3つの設定——2026年12月・代替手段まとめ
+  date: '2026-12-20'
 ---
 
 
@@ -103,7 +106,20 @@ sources:
 
 
 
+
 # Workflow Automation
+
+---
+
+## 2026-12-20
+
+### Cowork（Dispatch）終了後にClaudeを常駐エージェントにする3つの設定——2026年12月・代替手段まとめ
+
+Microsoft 365 Copilot の「Cowork（旧Dispatch）」が2026年12月7日から順次停止されるとして、Claude を PC 常駐エージェント的に使い続けるための代替手段を3つ紹介する記事。設定1は Claude Code（v2.1以降）を Windows タスクスケジューラから時刻指定で実行する方法。設定2は Claude API を Python から呼び出し、タスクスケジューラや cron で定期実行する構成。設定3は Google Apps Script の URLFetchApp で Claude API を呼び、スプレッドシートのデータ分析結果をセルに書き戻す方法。本文は断片的で手順の詳細が乏しく、コンサルや有料セットの宣伝を含む。Claude 公式の Cowork とは別製品の話である点にも注意が必要。
+
+- **ソース**: [Qiita claude](https://qiita.com/Sidejob/items/a5aadedf63513641362e)
+- **重要度**: 4/10
+- **タグ**: claude-code, claude-api, windows
 
 ---
 

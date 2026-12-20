@@ -16,7 +16,7 @@ tags:
 - windows
 - 新機能
 date: '2026-07-21'
-updated: '2026-12-19'
+updated: '2026-12-20'
 sources:
 - url: https://www.reddit.com/r/ClaudeAI/comments/1v2qdct/new_teach_claude_a_skill
   title: 'New: Teach Claude a skill'
@@ -67,6 +67,10 @@ sources:
 - url: https://www.itmedia.co.jp/news/article/2612/18/2000004168
   title: Claude、ほぼ全てのPCアプリに声で文章を入力できる「クイック入力」 対面会話の音声翻訳も
   date: '2026-12-19'
+- url: https://the-decoder.com/anthropic-to-block-claude-users-from-ai-pretraining-research-while-exempting-its-own-labs
+  title: Anthropic to block Claude users from AI pretraining research while exempting
+    its own labs
+  date: '2026-12-20'
 ---
 
 
@@ -78,7 +82,20 @@ sources:
 
 
 
+
 # New Features
+
+---
+
+## 2026-12-20
+
+### Anthropic to block Claude users from AI pretraining research while exempting its own labs
+
+Anthropic は次期 Opus モデルから、大規模言語モデルの事前学習（pretraining）に関するリクエストをブロックすると発表した。対象は事前学習データ、トークナイザー、モデルアーキテクチャ、オプティマイザー、スケーリングで、モデルの規模は問わない。2024年11月以降、公開版 Claude では学習段階でこれらの能力を抑える対応も行っている。目的は、公開モデルの LLM 研究能力を Claude Opus 5.5 より大きく伸ばさないことで、少ないチップ数で同等性能を出せる「compute multipliers」を懸念している。一般的なプログラミングや、金融モデリング・レコメンド・不正検知などの LLM 以外の従来型機械学習は対象外で、Anthropic 自身の研究にも制限は適用されない。
+
+- **ソース**: [The Decoder Claude](https://the-decoder.com/anthropic-to-block-claude-users-from-ai-pretraining-research-while-exempting-its-own-labs)
+- **重要度**: 7/10
+- **タグ**: claude-api, opus, 新機能
 
 ---
 

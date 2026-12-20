@@ -9,9 +9,10 @@ tags:
 - mcp
 - prompt
 - setup
+- windows
 - 新機能
 date: '2026-04-02'
-updated: '2026-11-15'
+updated: '2026-12-20'
 sources:
 - url: https://ai-heartland.com/ai/gemini/oh-my-gemini
   title: oh-my-gemini：Gemini CLIのマルチエージェント並列実行ツール
@@ -31,6 +32,9 @@ sources:
 - url: https://zenn.dev/coastlinedb/articles/c976a27eb7c127
   title: 窓口はひとつ、裏側は5経路 — Muse の環境で複数 AI エージェントを fail-closed に回す設計と運用
   date: '2026-11-15'
+- url: https://zenn.dev/unote/articles/orca-multi-agent-guide
+  title: Claude Code・Codex・Antigravityをまとめて使える「Orca」が便利すぎる
+  date: '2026-12-20'
 ---
 
 
@@ -38,7 +42,20 @@ sources:
 
 
 
+
 # Multi Agent Orchestration
+
+---
+
+## 2026-12-20
+
+### Claude Code・Codex・Antigravityをまとめて使える「Orca」が便利すぎる
+
+Orca は Claude Code・Codex・Antigravity を1つの画面で扱える MIT ライセンスのデスクトップアプリ（Windows/macOS/Linux 対応）で、アプリ本体は無料です。サイドバーで作業単位を管理し、同じ変更を見せたいなら別タブ、別々に編集させたいなら Git worktree を分けるという使い分けを解説しています。エージェント間のメッセージ送信や、実験的な Orchestration 機能、各サービスの利用状況とリセット時間の確認機能も紹介されています。Windows での導入手順や、Codex の実装を Claude Code にレビューさせる並行開発ワークフローの実例が参考になります。
+
+- **ソース**: [Zenn claudecode](https://zenn.dev/unote/articles/orca-multi-agent-guide)
+- **重要度**: 5/10
+- **タグ**: claude-code, windows, cowork
 
 ---
 

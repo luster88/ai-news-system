@@ -10,9 +10,10 @@ tags:
 - performance
 - prompt
 - setup
+- windows
 - 新機能
 date: '2026-03-22'
-updated: '2026-12-19'
+updated: '2026-12-20'
 sources:
 - url: https://qiita.com/souichirou/items/26f3c6fe731e710f62e3
   title: Claude Codeのexample-skillsを全部使いこなすガイド【17種類まとめ】
@@ -122,6 +123,9 @@ sources:
 - url: https://qiita.com/joinclass/items/33fca920126ca0bda95e
   title: Skill に check.sh を同梱して検証を自動化する — SKILL.md からの呼び方と exit code の設計
   date: '2026-12-19'
+- url: https://qiita.com/Ki2neudon/items/2026e91a400028a00f2c
+  title: Anthropic公式スキルの一覧(2/4：書類づくり)
+  date: '2026-12-20'
 ---
 
 
@@ -154,7 +158,20 @@ sources:
 
 
 
+
 # Claude Code Skills
+
+---
+
+## 2026-12-20
+
+### Anthropic公式スキルの一覧(2/4：書類づくり)
+
+Anthropic公式スキルの一覧を紹介する連載（全4回）の第2回で、書類作成系スキル（docx・xlsx・pptx・pdf）を取り上げた記事。Word作成スキル（anthropic-skills:docx）で見た目は整った文書が作れるが、章番号が箇条書き機能ではなく手書きの「1.」で入力されており、章を追加すると番号がずれる点を指摘している。ExcelとPowerPointはMicrosoft Copilotで足りると考え検証をスキップした。PDFスキルはPython未導入の環境でJavaScript版のpdf-libに切り替えて2つのPDFを結合でき、テキスト選択も保てたと報告している。
+
+- **ソース**: [Qiita claudecode](https://qiita.com/Ki2neudon/items/2026e91a400028a00f2c)
+- **重要度**: 5/10
+- **タグ**: claude-code, windows, 新機能
 
 ---
 

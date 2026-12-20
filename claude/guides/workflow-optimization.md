@@ -6,6 +6,7 @@ tags:
 - claude-code
 - cowork
 - cursor
+- mac
 - mcp
 - opus
 - performance
@@ -14,7 +15,7 @@ tags:
 - sonnet
 - 新機能
 date: '2026-05-05'
-updated: '2026-11-28'
+updated: '2026-12-20'
 sources:
 - url: https://zenn.dev/bentenweb_fumi/articles/fxyojdsgcwap
   title: AIで「手を動かす時間」を減らす：技術者のための時間投資戦略
@@ -50,6 +51,9 @@ sources:
 - url: https://qiita.com/NekoByte/items/173e96d65eeca4c743dc
   title: CLAUDE.mdに書いておくと開発が劇的に楽になる10の習慣
   date: '2026-11-28'
+- url: https://zenn.dev/genda_jp/articles/7c5facb879b9a1
+  title: Claudeとの記事推敲の高速化：人とAIが同じ原稿ファイルを直すことで得られる多くの副次効果
+  date: '2026-12-20'
 ---
 
 
@@ -62,7 +66,20 @@ sources:
 
 
 
+
 # Workflow Optimization
+
+---
+
+## 2026-12-20
+
+### Claudeとの記事推敲の高速化：人とAIが同じ原稿ファイルを直すことで得られる多くの副次効果
+
+技術記事の推敲で、AIが返す修正案を人が読み比べて原稿に書き写す往復に時間がかかり、会話と手元の原稿もずれていく問題があった。著者はこれを解消するため、Claudeに Desktop Commander 経由で Markdown 原稿ファイルを直接書き換えさせ、修正ごとに Git へコミット・push させている。原稿が常に一つになり、指示は行番号と一言で済み、コミット履歴で全ての直しを追跡できるという副次効果が得られた。記事全体の事実確認やタイトル決定、Zenn への保存までまとめて依頼するワークフローも紹介されている。
+
+- **ソース**: [Zenn claude](https://zenn.dev/genda_jp/articles/7c5facb879b9a1)
+- **重要度**: 5/10
+- **タグ**: mcp, prompt, mac
 
 ---
 

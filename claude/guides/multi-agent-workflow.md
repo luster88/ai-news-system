@@ -9,11 +9,12 @@ tags:
 - cursor
 - mcp
 - opus
+- performance
 - prompt
 - setup
 - 新機能
 date: '2026-03-29'
-updated: '2026-12-15'
+updated: '2026-12-20'
 sources:
 - url: https://www.reddit.com/r/ClaudeAI/comments/1s6jouf/anthropic_shares_how_to_make_claude_code_better
   title: Anthropic shares how to make Claude code better with a harness
@@ -60,6 +61,9 @@ sources:
 - url: https://zenn.dev/mappy55/articles/magi-games-devlog-15
   title: '道具の無い AI に「試走する」と3週約束させていた。Claude Code の3体は自分で捨てた（MAGI Games 開発記 #15）'
   date: '2026-12-15'
+- url: https://qiita.com/joinclass/items/7e1f18970b14205f8134
+  title: Claude Code の /fork と /subtask の違いと使い分け — 会話の複製とサブタスク切り出しを所要時間で比べる
+  date: '2026-12-20'
 ---
 
 
@@ -76,7 +80,20 @@ sources:
 
 
 
+
 # Multi Agent Workflow
+
+---
+
+## 2026-12-20
+
+### Claude Code の /fork と /subtask の違いと使い分け — 会話の複製とサブタスク切り出しを所要時間で比べる
+
+Claude Code の /fork（今の会話を丸ごと複製して引き継ぐ）と /subtask（文脈なしで新しいサブエージェントに作業を切り出す）の違いと使い分けを、実運用の経験から整理した記事。判断基準は「他人に頼むとき説明に5分以上かかるか」で、かかるなら /fork、かからないなら /subtask とする。レビューは先入観のない /subtask に任せるのがよいとし、/fork は見立てまで複製されるので同意に偏りやすいと指摘している。無人ジョブ用ラッパー claude_run の実装例（毎回新しい --session-id、--no-session-persistence、events.jsonl での所要時間計測）や、1回の呼び出しに約41,000トークンの固定費がある点、PIPESTATUS や --bare の落とし穴も紹介している。なおコマンド名や挙動はバージョンで変わるため /help での確認が必要と注記されている。
+
+- **ソース**: [Qiita claudecode](https://qiita.com/joinclass/items/7e1f18970b14205f8134)
+- **重要度**: 5/10
+- **タグ**: claude-code, performance, setup
 
 ---
 

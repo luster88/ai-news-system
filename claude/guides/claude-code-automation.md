@@ -13,7 +13,7 @@ tags:
 - setup
 - 新機能
 date: '2026-03-28'
-updated: '2026-12-12'
+updated: '2026-12-20'
 sources:
 - url: https://qiita.com/kenji_harada/items/58b8dbb395199bbe9f1e
   title: Claude Codeで「AI同士の会話」によるブログ自動生成システムを作ってみた
@@ -160,6 +160,9 @@ sources:
 - url: https://zenn.dev/wwwave/articles/1d3079b0c00dda
   title: 【Tips】Claude Codeの5時間利用枠を勤務時間に合わせる
   date: '2026-12-12'
+- url: https://zenn.dev/mizu_jun/articles/claude-code-vuln-scan-autofix-pr
+  title: 脆弱性の定期スキャンから修正 PR までを Claude Code に任せ、承認は人に残す設計
+  date: '2026-12-20'
 ---
 
 
@@ -203,7 +206,20 @@ sources:
 
 
 
+
 # Claude Code Automation
+
+---
+
+## 2026-12-20
+
+### 脆弱性の定期スキャンから修正 PR までを Claude Code に任せ、承認は人に残す設計
+
+OSV-Scanner、Semgrep、Gitleaks などの OSS スキャナを毎週定期実行し、検出結果を Claude Code に渡して修正 PR を作らせ、人は PR のレビューと承認、およびシークレット無効化だけを担う運用設計を紹介する記事。検出を AI に任せず決定的なスキャナに担わせることで、CVE や GHSA、ルール ID の消失を機械的に比較して修正を検証できる。各ツールの終了コードの挙動やライセンス（Semgrep ルールの別ライセンス、Opengrep の選択肢など）も整理している。著者は運用報告ではなく設計であると明言し、Gitleaks と Semgrep のみ手元で検証済みで、ワークフロー全体の通し実行はまだ行っていない。また、PR の承認が遅れれば修正は本番に届かないため、判断期限やロールバック担当は組織が決めるべきだと指摘している。
+
+- **ソース**: [Zenn claudecode](https://zenn.dev/mizu_jun/articles/claude-code-vuln-scan-autofix-pr)
+- **重要度**: 5/10
+- **タグ**: claude-code, setup, 新機能
 
 ---
 

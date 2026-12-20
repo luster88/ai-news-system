@@ -13,7 +13,7 @@ tags:
 - setup
 - 新機能
 date: '2026-04-11'
-updated: '2026-12-19'
+updated: '2026-12-20'
 sources:
 - url: https://ai-heartland.com/explain/claude-code-best-practice-guide-2026
   title: Claude Codeベストプラクティス完全ガイド2026年版｜使い方・Tips・効率化テクニック集
@@ -99,6 +99,9 @@ sources:
 - url: https://qiita.com/yuuki4135/items/9ab3151575335d272c2d
   title: Claude Code が書いた手順書は、人に渡す前に Claude Code 自身に通させる
   date: '2026-12-19'
+- url: https://qiita.com/inacyc_k/items/32b7cb15a8318720f657
+  title: AI活用あるあるが、いつのまにかAIの邪魔になっていた話― Claude Codeのベストプラクティスを読んで
+  date: '2026-12-20'
 ---
 
 
@@ -124,7 +127,20 @@ sources:
 
 
 
+
 # Claude Code Best Practices
+
+---
+
+## 2026-12-20
+
+### AI活用あるあるが、いつのまにかAIの邪魔になっていた話― Claude Codeのベストプラクティスを読んで
+
+AnthropicのブログRethinking Claude Code best practices（Lydia Hallie著）の要約記事。AI活用の重心が「頼み方の工夫」から「AIが長時間安全に働ける土台づくり」へ移ったと整理し、人が担ってきた指示・承認・確認・起動をモデル、auto mode、denyルール、テスト、CI、メインセッションへ任せる方針を紹介している。CLAUDE.mdの「IMPORTANT」や「必ず〜」といった強い表現は、新しいモデルでは逆効果になり得るため、不要な指示を見直すよう勧める。auto modeは2026年8月から既定の権限モードで、分類器モデルが危険な操作（強制プッシュやgit reset --hardなど）をブロックし、安全な操作だけを通す。
+
+- **ソース**: [Qiita claude](https://qiita.com/inacyc_k/items/32b7cb15a8318720f657)
+- **重要度**: 6/10
+- **タグ**: claude-code, setup, 新機能
 
 ---
 

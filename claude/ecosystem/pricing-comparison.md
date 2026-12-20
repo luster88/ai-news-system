@@ -13,7 +13,7 @@ tags:
 - pricing
 - sonnet
 date: '2026-04-16'
-updated: '2026-12-14'
+updated: '2026-12-20'
 sources:
 - url: https://ai-heartland.com/explain/claude-api-pricing-calculator-2026
   title: Claude API 料金を徹底比較｜Anthropic全モデル月額コスト計算シミュレーター【2026年版】
@@ -47,6 +47,9 @@ sources:
 - url: https://qiita.com/whitemarshall/items/60ae30141c113e95d731
   title: GPT-6.3 AstraとClaude Fable 5.2を比較する：長文入力とコード修正で変わるAPI費用
   date: '2026-12-14'
+- url: https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html
+  title: Don't Pay Claude API Rates
+  date: '2026-12-20'
 ---
 
 
@@ -57,7 +60,20 @@ sources:
 
 
 
+
 # Pricing Comparison
+
+---
+
+## 2026-12-20
+
+### Don't Pay Claude API Rates
+
+筆者が Claude API の料金は性能に見合わず割高だと主張するブログ記事。Artificial Analysis の Intelligence Index を使い、同等の知能水準でタスクあたりのコストを比較すると、Anthropic の API は他社モデルより大きく高く、プラットフォームとして使われる価格設定になっていないと指摘している。筆者は自身のベンチマーク分析から Claude を外したとしている。ベンチマークの限界や価格・モデルが変わりうる点にも触れているが、結論としては API 利用を避けるよう勧めている。
+
+- **ソース**: [Hacker News Claude](https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html)
+- **重要度**: 4/10
+- **タグ**: claude-api, pricing, opus
 
 ---
 

@@ -8,9 +8,11 @@ tags:
 - claude-code
 - claude-console
 - cowork
+- mac
+- mcp
 - prompt
 date: '2026-04-30'
-updated: '2026-09-01'
+updated: '2026-12-20'
 sources:
 - url: https://www.reddit.com/r/ClaudeAI/comments/1sztk86/claude_said_it_needs_to_rest_what
   title: Claude said it needs to rest.. What?
@@ -26,12 +28,28 @@ sources:
 - url: https://www.reddit.com/r/ClaudeAI/comments/1w3i0yv/claude_started_pirating_prey_from_fitgirl_while_i
   title: Claude started pirating PREY from Fitgirl while I wasnt looking 😆
   date: '2026-09-01'
+- url: https://zenn.dev/kaminariume/articles/voice-session-github-vs-notion
+  title: 音声の会話からはGitHubに書けず、Notionには書けた
+  date: '2026-12-20'
 ---
 
 
 
 
+
 # Unexpected Behavior
+
+---
+
+## 2026-12-20
+
+### 音声の会話からはGitHubに書けず、Notionには書けた
+
+iPhone アプリの音声会話では、直前の文字チャットで使えた GitHub リポジトリ追加ツール（add_repo）が使えず、GitHub への書き込みができなかった。一方、通話中に接続した Notion コネクタではページ作成・追記が1回で成功した。Todoist や Google カレンダーのツールは音声通話でも使えた。筆者は正本を GitHub に残しつつ、VPS から Notion へ10分ごとに片方向同期し、読みは GitHub か Notion の写し、書きは Notion とする運用に変えた。原因は仕様か不具合か未確認で、2026年11月時点の筆者環境での検証結果である。
+
+- **ソース**: [Zenn claude](https://zenn.dev/kaminariume/articles/voice-session-github-vs-notion)
+- **重要度**: 4/10
+- **タグ**: mcp, claude-code, mac
 
 ---
 

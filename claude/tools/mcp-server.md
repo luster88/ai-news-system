@@ -16,7 +16,7 @@ tags:
 - windows
 - 新機能
 date: '2026-03-25'
-updated: '2026-12-19'
+updated: '2026-12-20'
 sources:
 - url: https://zenn.dev/rimon/articles/11a680c4b530ab
   title: 【Claude Codeから画像生成】画像生成MCPを作ってnpmに公開した — Gemini / OpenAI / FLUX対応
@@ -224,6 +224,9 @@ sources:
 - url: https://zenn.dev/warifu_dev/articles/8beb6665ebe17b
   title: ローカルLLM（35B-A3B）にコールグラフMCPを繋いだら、入力トークン合計-69.4%（中央値-90%）＆正答率2倍になった
   date: '2026-12-19'
+- url: https://zenn.dev/veryon_sakai/articles/f0ac7d454e000c
+  title: Unity Editor を操作する MCP サーバー兼 CLI ツールを作った
+  date: '2026-12-20'
 ---
 
 
@@ -285,7 +288,20 @@ sources:
 
 
 
+
 # Mcp Server
+
+---
+
+## 2026-12-20
+
+### Unity Editor を操作する MCP サーバー兼 CLI ツールを作った
+
+Unity Editor を外部から操作する MCP サーバー兼 CLI ツール「UniCortex」の紹介記事。Unity Editor 内で HTTP サーバーを動かし、MCP サーバーや CLI がリクエストを送る仕組みで、100 個以上の組み込みツールを提供する。Claude Code や Codex CLI などの AI エージェントが、コンパイルエラー確認、テスト実行、Play Mode でのクリック操作やログ・画面確認を自力で行えるようになる。Unity 2022.3 以降に対応し、C# と .NET のみで実装、MCP サーバーは dotnet run で起動するためビルド不要。約 10 か月の業務運用で安定して動作している。
+
+- **ソース**: [Zenn mcp](https://zenn.dev/veryon_sakai/articles/f0ac7d454e000c)
+- **重要度**: 5/10
+- **タグ**: mcp, claude-code, setup
 
 ---
 

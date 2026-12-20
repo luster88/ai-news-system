@@ -4,12 +4,13 @@ category: guides
 subcategory: claude-code-settings
 tags:
 - claude-code
+- performance
 - prompt
 - setup
 - vscode
 - 新機能
 date: '2026-03-31'
-updated: '2026-12-09'
+updated: '2026-12-20'
 sources:
 - url: https://qiita.com/makoto-ogata@github/items/641a26f0d5d40aa1c0c4
   title: Claude Codeのsettings.jsonの設定をしよう
@@ -35,6 +36,9 @@ sources:
 - url: https://ai-heartland.com/tool/claude-code-feedback-drafts
   title: Claude-drafted feedback とは｜Claude Code の報告下書きと止め方
   date: '2026-12-09'
+- url: https://zenn.dev/miyan/articles/claude-code-autocompact-400k
+  title: Claude Codeのauto-compactが約400Kに：確認・判断・戻し方
+  date: '2026-12-20'
 ---
 
 
@@ -43,7 +47,20 @@ sources:
 
 
 
+
 # Claude Code Settings
+
+---
+
+## 2026-12-20
+
+### Claude Codeのauto-compactが約400Kに：確認・判断・戻し方
+
+Claude Code v2.1.334（2026年12月1日）で、ネイティブ1Mコンテキストを持つ現行モデルの auto-compact 窓の既定値（auto）が約400Kに変更された経緯と、その確認・判断・戻し方を解説した記事。実際の発動点は窓の約33K手前（窓400Kなら約367K、ステータスラインの使用率で約37%）で、表示が壊れているわけではない。現在値は /autocompact（引数なし）や /config の Auto-compact window 行で確認でき、公式推奨は auto のまま使うこと。巨大な読み込みを扱う作業のときだけ /autocompact 1M などで広げ、組織では managed settings で既定を配布する運用を提案している。変更はロールアウト中で、サードパーティープロバイダー利用時やテレメトリ無効時は先行して有効になっている。
+
+- **ソース**: [Zenn claude](https://zenn.dev/miyan/articles/claude-code-autocompact-400k)
+- **重要度**: 6/10
+- **タグ**: claude-code, performance, 新機能
 
 ---
 
