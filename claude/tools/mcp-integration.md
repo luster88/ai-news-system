@@ -11,7 +11,7 @@ tags:
 - setup
 - 新機能
 date: '2026-04-02'
-updated: '2026-12-18'
+updated: '2026-12-21'
 sources:
 - url: https://ai-heartland.com/news/cursor-firecrawl-mcp-aiagent
   title: Cursor × Firecrawl MCPで任意ウェブサイト複製が可能に。AIAgent強化
@@ -41,6 +41,9 @@ sources:
 - url: https://qiita.com/offhandapp/items/1ea83bddcca91fe74630
   title: Muse と Claude / ChatGPT を MCP で連携する方法 — Offhand でタスクを渡し合う
   date: '2026-12-18'
+- url: https://zenn.dev/zhiyuanvision/articles/ff6ee4e386926b
+  title: 【個人開発】単一入力欄のTODO分解・日付引用QA・ローカルMCPエージェント連携を1つにまとめたアプリ「NoteHandoff」実践ガイド
+  date: '2026-12-21'
 ---
 
 
@@ -51,7 +54,20 @@ sources:
 
 
 
+
 # Mcp Integration
+
+---
+
+## 2026-12-21
+
+### 【個人開発】単一入力欄のTODO分解・日付引用QA・ローカルMCPエージェント連携を1つにまとめたアプリ「NoteHandoff」実践ガイド
+
+個人開発者向けのローカル優先デスクトップアプリ「NoteHandoff」（macOS/Windows/Ubuntu対応）の実践ガイド。1つの入力欄に書いたメモをAIが種別・優先度・複数TODOに分解し、確認後に保存する。過去ノートへの質問では日付バッジ付きの引用で回答し、未記録なら打ち切る。整理したTODOはローカルMCP経由でコーディングエージェントへ引き渡せる構成で、データは ~/NoteHandoff にMarkdownで保存される。OpenAI、Claude、DeepSeek などの自前APIキーを利用できる。記事の本文は途中までで、MCP連携の詳細部分は確認できない。
+
+- **ソース**: [Zenn mcp](https://zenn.dev/zhiyuanvision/articles/ff6ee4e386926b)
+- **重要度**: 4/10
+- **タグ**: mcp, claude-api, setup
 
 ---
 

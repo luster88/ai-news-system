@@ -4,13 +4,14 @@ category: guides
 subcategory: claude-code-usage-monitoring
 tags:
 - claude-code
+- mac
 - opus
 - performance
 - setup
 - sonnet
 - windows
 date: '2026-08-23'
-updated: '2026-12-20'
+updated: '2026-12-21'
 sources:
 - url: https://zenn.dev/kazuhito/articles/97ef1df8ad4321
   title: メモ：Claude CodeのStatus Lineに5時間・週間制限の状況を常に表示する（Windows）
@@ -24,12 +25,38 @@ sources:
 - url: https://zenn.dev/yusuke_shiki/articles/claude-code-jsonl-token-overcount
   title: Claude Codeのログを数え直したら、出力が約121万トークンから約18万になった
   date: '2026-12-20'
+- url: https://qiita.com/A-nkt/items/26450d68aaa3d742484f
+  title: Claude Code の使用量を自分で見張る：ステータスライン・hook・ガードで上限の手前で止める
+  date: '2026-12-21'
 ---
 
 
 
 
+
 # Claude Code Usage Monitoring
+
+---
+
+## 2026-12-21
+
+### Claude Code の使用量を自分で見張る：ステータスライン・hook・ガードで上限の手前で止める
+
+Claude Code のステータスラインに渡される JSON の rate_limits（5時間枠・週枠の使用率と回復時刻）を使い、追加サービスなしで使用量を監視する手法を紹介する記事。Notification hook で許可待ち・入力待ちを macOS 通知で知らせ、PreToolUse hook で終了コード 2 を返して上限（例: 95%）の手前で Claude Code 自体を止めるガードも解説している。ステータスライン更新は使用中のみ、claude -p では更新されない、複数アカウントでは上書きされる、他のエージェントの枠は見られないといった限界も明記。末尾では、その限界を補う作者製のメニューバーアプリ「AgentMeter」を紹介している。
+
+- **ソース**: [Qiita claude](https://qiita.com/A-nkt/items/26450d68aaa3d742484f)
+- **重要度**: 5/10
+- **タグ**: claude-code, mac, performance
+
+---
+
+### Claude Code の使用量を自分で見張る：ステータスライン・hook・ガードで上限の手前で止める
+
+Claude Code のサブスクリプション利用時に、ステータスラインへ渡される JSON の rate_limits（5時間枠・週枠の使用率と回復時刻）を使い、外部サービスなしで使用量を監視する方法を解説した記事。Notification hook で許可待ちを macOS 通知で知らせる方法や、使用率が閾値（90〜95%）を超えたら終了コード 2 で止める PreToolUse hook のガードスクリプトも紹介している。限界として、ステータスライン更新時の値しか取れないこと、claude -p の非対話実行では更新されないこと、複数アカウントでは上書きされること、他エージェントの枠は見られないことを挙げる。後半は著者が作った Mac メニューバーアプリ「AgentMeter」の紹介で、これらの限界を補うとしている。
+
+- **ソース**: [Qiita claudecode](https://qiita.com/A-nkt/items/26450d68aaa3d742484f)
+- **重要度**: 5/10
+- **タグ**: claude-code, mac, setup
 
 ---
 

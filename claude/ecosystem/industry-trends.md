@@ -9,7 +9,7 @@ tags:
 - prompt
 - 新機能
 date: '2026-05-12'
-updated: '2026-12-15'
+updated: '2026-12-21'
 sources:
 - url: https://the-decoder.com/tokenmaxxing-spreads-at-amazon-as-employees-game-internal-ai-leaderboards
   title: '"Tokenmaxxing" spreads at Amazon as employees game internal AI leaderboards'
@@ -31,6 +31,9 @@ sources:
 - url: https://www.anthropic.com/institute/scaling-agents
   title: Evidence from scaling agents at Anthropic
   date: '2026-12-15'
+- url: https://the-decoder.com/openai-shows-the-ai-self-optimization-potential-anthropic-warned-about
+  title: OpenAI shows the AI self-optimization potential Anthropic warned about
+  date: '2026-12-21'
 ---
 
 
@@ -38,7 +41,20 @@ sources:
 
 
 
+
 # Industry Trends
+
+---
+
+## 2026-12-21
+
+### OpenAI shows the AI self-optimization potential Anthropic warned about
+
+OpenAIは、Etched社の専用AIチップ「Sohu」向けに、学習データに含まれない技術文書だけを頼りに、AIモデルがKimi K3用の計算カーネルを28時間で書き上げたと発表した。生成コードは当該演算の推定性能上限の97%に達したという。また、専門家とAIが共同で最適化済みのシステムに対しても、Kimi K3の入力処理スループットを30時間で14.2%向上させ、Deepseek-V3.1の出力生成を並列度に応じて27〜116%高速化した。記事は、AIがAI自身の開発を加速するというAnthropicの警告してきたフィードバックループを示す事例だと位置づけている。Anthropicが外部ユーザーによるこの種のタスクを制限していることの是非にも触れているが、Claude自体の機能変更ではなく、競合他社の動向と業界の議論に関する記事である。
+
+- **ソース**: [The Decoder Claude](https://the-decoder.com/openai-shows-the-ai-self-optimization-potential-anthropic-warned-about)
+- **重要度**: 4/10
+- **タグ**: performance
 
 ---
 

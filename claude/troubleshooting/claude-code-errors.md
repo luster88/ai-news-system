@@ -12,7 +12,7 @@ tags:
 - setup
 - vscode
 date: '2026-06-05'
-updated: '2026-12-19'
+updated: '2026-12-21'
 sources:
 - url: https://qiita.com/natume_nat/items/76fe608d570caebb4f4c
   title: Claude Codeで「The model's tool call could not be parsed」エラーを回避する方法
@@ -62,6 +62,9 @@ sources:
 - url: https://zenn.dev/starken/articles/claude-code-sandbox-git-curl-fails
   title: Claude Codeのサンドボックスでgitやcurlが失敗する2つの原因
   date: '2026-12-19'
+- url: https://qiita.com/masamitsu_sera/items/9009ad8b83a1a18bff10
+  title: Claude Code と launchd が Drive のファイルを読めない ― 親から受け継ぐ「取りに行かない」I/O ポリシー
+  date: '2026-12-21'
 ---
 
 
@@ -78,7 +81,20 @@ sources:
 
 
 
+
 # Claude Code Errors
+
+---
+
+## 2026-12-21
+
+### Claude Code と launchd が Drive のファイルを読めない ― 親から受け継ぐ「取りに行かない」I/O ポリシー
+
+Mac の Google Drive for desktop 配下のファイルを Claude Code の Bash や launchd ジョブから読む・書くと、Resource deadlock avoided (EDEADLK) で即失敗し、cp では 0 バイトのファイルが残る問題の記録。macOS にはプロセスやスレッドごとに「未ダウンロードのファイルを読み出し時に取りに行くか」を決める I/O ポリシーがあり、子プロセスは親の値を継承するため、launchd 起動のジョブでは OFF になり失敗する。著者は値の測定方法、OFF での再現、子プロセス内だけで setiopolicy_np により実体化を許可する対処、launchd ジョブでの設定方法を紹介している。当初の「Claude Code が OFF にしている」という診断が再測で言い切れなくなった経緯も記録している。
+
+- **ソース**: [Qiita claudecode](https://qiita.com/masamitsu_sera/items/9009ad8b83a1a18bff10)
+- **重要度**: 4/10
+- **タグ**: claude-code, mac, bugfix
 
 ---
 

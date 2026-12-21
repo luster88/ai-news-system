@@ -8,7 +8,7 @@ tags:
 - mcp
 - setup
 date: '2026-04-07'
-updated: '2026-12-17'
+updated: '2026-12-21'
 sources:
 - url: https://qiita.com/76Hata/items/6ce2cde9826f5c3a1de2
   title: MCP（Model Context Protocol）入門 — AIエージェントと外部ツールをつなぐ標準規格
@@ -34,6 +34,9 @@ sources:
 - url: https://zenn.dev/satoshin21/articles/cf351392f7a72f
   title: Xcode MCPの許可ダイアログが何度も表示されないようにする
   date: '2026-12-17'
+- url: https://zenn.dev/davidai311/articles/chrome-146-devtools-mcp-autoconnect
+  title: Chrome 146 で AI がついに「本物のブラウザ」を操作できるようになった — Google ログインも突破
+  date: '2026-12-21'
 ---
 
 
@@ -43,7 +46,20 @@ sources:
 
 
 
+
 # Mcp Setup
+
+---
+
+## 2026-12-21
+
+### Chrome 146 で AI がついに「本物のブラウザ」を操作できるようになった — Google ログインも突破
+
+Chrome 146 で追加された DevTools MCP の autoConnect 機能により、Claude Code が別プロファイルではなく、ユーザーが普段使っている Chrome に直接接続できるようになった。従来は --user-data-dir による空のプロファイルが使われ、クッキーやセッションがないうえ Google OAuth ログインも弾かれていた。chrome://inspect/#remote-debugging で autoConnect を有効にし、chrome-devtools-mcp を導入する手順を解説している。Windows では npx.cmd の解決の都合で設定に注意が必要で、--browserUrl=http://localhost:9222 の指定も必要。セキュリティ面から、autoConnect は必要な時だけオンにし、信頼できる AI のみに接続させることを推奨している。
+
+- **ソース**: [Zenn claudecode](https://zenn.dev/davidai311/articles/chrome-146-devtools-mcp-autoconnect)
+- **重要度**: 6/10
+- **タグ**: claude-code, mcp, setup
 
 ---
 

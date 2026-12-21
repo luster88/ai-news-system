@@ -13,7 +13,7 @@ tags:
 - setup
 - 新機能
 date: '2026-03-28'
-updated: '2026-12-20'
+updated: '2026-12-21'
 sources:
 - url: https://qiita.com/kenji_harada/items/58b8dbb395199bbe9f1e
   title: Claude Codeで「AI同士の会話」によるブログ自動生成システムを作ってみた
@@ -163,6 +163,9 @@ sources:
 - url: https://zenn.dev/mizu_jun/articles/claude-code-vuln-scan-autofix-pr
   title: 脆弱性の定期スキャンから修正 PR までを Claude Code に任せ、承認は人に残す設計
   date: '2026-12-20'
+- url: https://zenn.dev/job/articles/claude-code-push-to-phone
+  title: Claude Code の作業が終わったら、スマホに通知してもらう
+  date: '2026-12-21'
 ---
 
 
@@ -207,7 +210,20 @@ sources:
 
 
 
+
 # Claude Code Automation
+
+---
+
+## 2026-12-21
+
+### Claude Code の作業が終わったら、スマホに通知してもらう
+
+Claude Code の作業完了時や判断が必要な場面で、スマホの Claude アプリに通知を送らせる設定方法を紹介した記事。/config で「Push when Claude decides」と「Push when actions required」をオンにし、/remote-control（/rc）で PC のセッションとスマホをつなぐ。さらに CLAUDE.md に通知のタイミングを書いておくと毎回頼まなくてよい。通知をタップすると Claude アプリの Code タブで該当セッションが開き、スマホから続きの指示も出せる。Remote Control が未接続だと通知は届かず、接続中のターミナルで入力している間も送られない点に注意が必要。
+
+- **ソース**: [Zenn claude](https://zenn.dev/job/articles/claude-code-push-to-phone)
+- **重要度**: 5/10
+- **タグ**: claude-code, setup, 新機能
 
 ---
 

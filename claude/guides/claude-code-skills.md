@@ -13,7 +13,7 @@ tags:
 - windows
 - 新機能
 date: '2026-03-22'
-updated: '2026-12-20'
+updated: '2026-12-21'
 sources:
 - url: https://qiita.com/souichirou/items/26f3c6fe731e710f62e3
   title: Claude Codeのexample-skillsを全部使いこなすガイド【17種類まとめ】
@@ -126,6 +126,9 @@ sources:
 - url: https://qiita.com/Ki2neudon/items/2026e91a400028a00f2c
   title: Anthropic公式スキルの一覧(2/4：書類づくり)
   date: '2026-12-20'
+- url: https://qiita.com/hatyibei/items/4d150661a031bc08eac4
+  title: Claude CodeのSKILL.mdに「6小節に1つ」と書いたら、12小節の曲が採点で落ちた
+  date: '2026-12-21'
 ---
 
 
@@ -159,7 +162,30 @@ sources:
 
 
 
+
 # Claude Code Skills
+
+---
+
+## 2026-12-21
+
+### Claude CodeのSKILL.mdに「6小節に1つ」と書いたら、12小節の曲が採点で落ちた
+
+Claude Code の自作スキル claude-bgm の SKILL.md で「メロディの何小節かは違う形にする」という割合ルールを書き直し、12曲ずつ生成して採点した検証記事。「6小節に1つ」と書くと、12小節の曲では違う形の小節がちょうど2つしか許されず余裕がゼロになり、採点器が「繰り返し」と数えた1曲が反復率 91.7%（上限 85%）で不合格になった。割合で書くなら、最短ケースの整数と検査側の数え方まで明記すべきだという結論で、12月19日版では「切り上げ」「outro の繰り返しも数える」「モチーフの写しは違う形に数えない」を追記し、落ちた件数は0件になった。ただし1ラウンド12曲のためばらつきと分離できず、人の耳での評価も未確認と著者自身が断っている。
+
+- **ソース**: [Qiita claude](https://qiita.com/hatyibei/items/4d150661a031bc08eac4)
+- **重要度**: 5/10
+- **タグ**: claude-code, prompt, performance
+
+---
+
+### Claude CodeのSKILL.mdに「6小節に1つ」と書いたら、12小節の曲が採点で落ちた
+
+自作スキル claude-bgm の SKILL.md に「メロディの何小節かは違う形にする」と割合で書いたところ、12小節のテック曲で採点が落ちた事例の検証記事。Claude が「違う形」のつもりで書いた4小節が、採点器ではモチーフの写しや outro の繰り返しとして「同じ形」に数えられ、反復率が91.7%となり上限85%を超えた。12小節では「6小節に1つ」がちょうど2小節で余裕がなく、8〜11・14〜17・21〜23小節では切り捨てると不足する。対策として「切り上げる」「outro の繰り返しも数に入れる」「モチーフの写しは違う形に数えない」を追記し、12曲の再生成で不合格は0件になった。ただし1ラウンド12曲のため文言の効果と生成ごとのばらつきは分離できていない。
+
+- **ソース**: [Qiita claudecode](https://qiita.com/hatyibei/items/4d150661a031bc08eac4)
+- **重要度**: 4/10
+- **タグ**: claude-code, prompt, 新機能
 
 ---
 

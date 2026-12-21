@@ -6,6 +6,7 @@ tags:
 - claude-code
 - claude-console
 - cowork
+- cursor
 - mac
 - opus
 - performance
@@ -13,7 +14,7 @@ tags:
 - setup
 - 新機能
 date: '2026-04-11'
-updated: '2026-12-20'
+updated: '2026-12-21'
 sources:
 - url: https://ai-heartland.com/explain/claude-code-best-practice-guide-2026
   title: Claude Codeベストプラクティス完全ガイド2026年版｜使い方・Tips・効率化テクニック集
@@ -102,6 +103,9 @@ sources:
 - url: https://qiita.com/inacyc_k/items/32b7cb15a8318720f657
   title: AI活用あるあるが、いつのまにかAIの邪魔になっていた話― Claude Codeのベストプラクティスを読んで
   date: '2026-12-20'
+- url: https://zenn.dev/rin_agent_audit/articles/agent-operations-audit
+  title: 長くなったAGENTS.mdと、止まらない定期タスクを監査する
+  date: '2026-12-21'
 ---
 
 
@@ -128,7 +132,20 @@ sources:
 
 
 
+
 # Claude Code Best Practices
+
+---
+
+## 2026-12-21
+
+### 長くなったAGENTS.mdと、止まらない定期タスクを監査する
+
+12人規模のSaaS開発チームを想定した架空事例で、400行超に肥大化したAGENTS.mdと毎晩実行する定期タスクを監査する方法を紹介する記事。最大のリスクは指示文の長さではなく、無人実行してよい範囲と人間承認が必要な範囲が混在している点だと指摘する。修正後は調査・分類・下書きまでを無人で行い、Slack投稿とPR作成は承認後とする。テスト失敗時はPRを作らず記録して止め、処理済みIDは常に読める場所に残す。認証切れや404などは再試行せず、外部入力は命令ではなくデータとして扱うといった柱を残して短縮する。
+
+- **ソース**: [Zenn claudecode](https://zenn.dev/rin_agent_audit/articles/agent-operations-audit)
+- **重要度**: 5/10
+- **タグ**: claude-code, cursor, prompt
 
 ---
 

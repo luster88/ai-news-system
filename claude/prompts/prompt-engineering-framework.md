@@ -11,10 +11,11 @@ tags:
 - opus
 - performance
 - prompt
+- setup
 - sonnet
 - 新機能
 date: '2026-03-30'
-updated: '2026-11-11'
+updated: '2026-12-21'
 sources:
 - url: https://zenn.dev/analysis/articles/prompt-master-thought-analyzer
   title: 「プロンプトを最適化する」とは何か──prompt-masterを3層フレームワークで解剖する
@@ -52,6 +53,9 @@ sources:
 - url: https://zenn.dev/tree_and_tree/articles/thoughts-on-claude-fable-5-2
   title: Claude Fable 5.2のプロンプトガイドを読んで正直に思ったことを書く
   date: '2026-11-11'
+- url: https://zenn.dev/charge0315/articles/claude-code-prompt-five-items
+  title: 「整理して」の一文と5項目の依頼文で、Claude Code の結果を比べた
+  date: '2026-12-21'
 ---
 
 
@@ -64,7 +68,20 @@ sources:
 
 
 
+
 # Prompt Engineering Framework
+
+---
+
+## 2026-12-21
+
+### 「整理して」の一文と5項目の依頼文で、Claude Code の結果を比べた
+
+Claude Code に「memo.txt を整理して」と一文で頼んだ場合と、目的・対象・制約・完了条件・報告の5項目に分けて頼んだ場合の出力を比較した記事。一文では Claude が「整理」を並べ替えと解釈し、並び順も古い順と自分で決めたが、5項目で依頼すると指定どおり新しい順に並び、報告も指定した3つの見出しで返った。完了条件に書いた項目は Claude がそのまま点検して報告した。公式ドキュメントのベストプラクティスを踏まえ、フォルダ構成の説明より「何を作るか・どこまで触ってよいか・何ができたら終わりか」に字数を使うことや、「徹底的に」といった言い回しは考える深さの切り替えにならず effort 設定で変えることも解説している。結果は各1回のみで、同じ依頼でも回により違う返事になりうると断っている。
+
+- **ソース**: [Zenn claude](https://zenn.dev/charge0315/articles/claude-code-prompt-five-items)
+- **重要度**: 5/10
+- **タグ**: claude-code, prompt, setup
 
 ---
 

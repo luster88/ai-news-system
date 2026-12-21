@@ -12,7 +12,7 @@ tags:
 - prompt
 - vscode
 date: '2026-03-22'
-updated: '2026-12-20'
+updated: '2026-12-21'
 sources:
 - url: https://qiita.com/shockpan-web/items/852e962e14bdd2b98e70
   title: バイブコーディングでトークンを溶かさないための2つの工夫
@@ -56,6 +56,12 @@ sources:
 - url: https://zenn.dev/dmorita/articles/086470d452c73e
   title: harnesstax で Claude Code と Codex のトークン費用の内訳を測った
   date: '2026-12-20'
+- url: https://zenn.dev/a_nkt/articles/claude-code-usage-breakdown-30days
+  title: Claude Code の枠を何が食っていたのか、30日・3.6万回の応答をログで分解した
+  date: '2026-12-21'
+- url: https://zenn.dev/tomonari01/articles/94346d209817fd
+  title: Claude Code の会話1本で、週の枠の半分を使っていた話
+  date: '2026-12-21'
 ---
 
 
@@ -71,7 +77,30 @@ sources:
 
 
 
+
 # Token Optimization
+
+---
+
+## 2026-12-21
+
+### Claude Code の枠を何が食っていたのか、30日・3.6万回の応答をログで分解した
+
+Claude Code の直近30日分のログ（36,402回の応答、API換算約3,400ドル）を集計し、5時間枠の消費要因を分解した記事。403セッションのうち13セッションで全体の半分を占め、最大の作業1つで23%、その81%がサブエージェントによる消費だった。金額内訳はキャッシュ書き込み38%・読み込み36%・出力26%で、席を外した後のキャッシュ切れは書き込み全体の5%にとどまり、75%は作業中の細かな書き込みの積み重ねだった。上限に達した日は平常日の2〜3.4倍使っており、「今日の平常比ペース」を見れば上限到達を予測できると指摘している。ログの集計用スクリプトや ccusage の利用方法にも触れている。
+
+- **ソース**: [Zenn claude](https://zenn.dev/a_nkt/articles/claude-code-usage-breakdown-30days)
+- **重要度**: 6/10
+- **タグ**: claude-code, performance, pricing
+
+---
+
+### Claude Code の会話1本で、週の枠の半分を使っていた話
+
+Claude Code のデスクトップアプリで1本の会話を何日も続けた結果、文脈が約44万トークンまで膨らみ、週の使用量枠の約53%（前週は約51%）をその1会話だけで消費していた事例の報告記事。公式の Manage costs effectively ページにある通り、Claude Code は毎回のやり取りで会話全体を送信するため、長い会話では短い質問でも使用量が大きくなる。対策として、話題が変わったら /clear で新規に開始し、覚えておきたい内容は話題ごとのメモに書き出して次回読ませる運用に変更した。あわせて /usage と /context での確認、会話が長くなったら通知するフックの自作、CLAUDE.md を4,022字から2,744字へ約3割削減した点も紹介している。
+
+- **ソース**: [Zenn claude](https://zenn.dev/tomonari01/articles/94346d209817fd)
+- **重要度**: 6/10
+- **タグ**: claude-code, performance, pricing
 
 ---
 

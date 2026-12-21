@@ -9,8 +9,9 @@ tags:
 - opus
 - prompt
 - sonnet
+- 新機能
 date: '2026-04-12'
-updated: '2026-08-04'
+updated: '2026-12-21'
 sources:
 - url: https://qiita.com/saitoko/items/648124fec66afe2cd8df
   title: Claude Codeで8体AIエージェント組織を作った6日間 — 人間とAIはどんな対話をしたか
@@ -26,12 +27,28 @@ sources:
 - url: https://zenn.dev/chisatom/articles/d6881ea76ada27
   title: 執事とメイドを雇ったら、AIエージェントが暴走しなくなった話
   date: '2026-08-04'
+- url: https://zenn.dev/kumukumu/articles/aiplay-wordwolf-claude-p
+  title: claude -p でAIたちにワードウルフを300戦させて、反省メモだけで強くしている仕組み
+  date: '2026-12-21'
 ---
 
 
 
 
+
 # Multi Agent Orchestration
+
+---
+
+## 2026-12-21
+
+### claude -p でAIたちにワードウルフを300戦させて、反省メモだけで強くしている仕組み
+
+claude -p をゲームのプレイヤーとして使い、人格を持つAIたちにワードウルフを334試合・約1万発言ぶん遊ばせた仕組みの解説記事。1人1会話を --session-id と --resume で維持して差分だけを渡す設計、--setting-sources '' や --strict-mcp-config、--tools '' で開発環境の設定を遮断する方法、試合後に書かせる反省メモ（学び帳）だけで市民側が強くなった結果を紹介している。サーバーは Node 標準モジュールのみの約1,500行の1ファイルで、判定や点数計算はAIを使わない通常のコードに任せている。--tools が可変長引数のため、プロンプトは stdin で渡すというハマりどころも共有している。
+
+- **ソース**: [Zenn claudecode](https://zenn.dev/kumukumu/articles/aiplay-wordwolf-claude-p)
+- **重要度**: 5/10
+- **タグ**: claude-code, prompt, 新機能
 
 ---
 

@@ -12,7 +12,7 @@ tags:
 - vscode
 - 新機能
 date: '2026-03-29'
-updated: '2026-10-29'
+updated: '2026-12-21'
 sources:
 - url: https://zenn.dev/noprogllama/articles/d6a34cce09b66d
   title: AIに人格と記憶を与えたら、常につながる手段が欲しくなって自前のWeb UIを作ることになった
@@ -57,6 +57,9 @@ sources:
 - url: https://zenn.dev/sarukani/articles/claude-code-butler-memory
   title: Claude Code に、経緯を覚えている「専属バトラー」を作る
   date: '2026-10-29'
+- url: https://zenn.dev/kisaburo_y/articles/jibundev-overview
+  title: JibunDev の全体像 ―― AI に「指示」ではなく「憲法」を渡す
+  date: '2026-12-21'
 ---
 
 
@@ -72,7 +75,20 @@ sources:
 
 
 
+
 # Claude Code Customization
+
+---
+
+## 2026-12-21
+
+### JibunDev の全体像 ―― AI に「指示」ではなく「憲法」を渡す
+
+JibunDev は、Claude Code に自分の考え方・規則・判断を「憲法」（規則と理由）と「判例」（判断記録）として渡し、自分専用の道具を育てていく環境の全体像を紹介する記事である。憲法は S 式の正本から CLAUDE.md を生成し、1 行ごとに人が「認めた」印を付け、ずれはプログラムで検知し、更新しても利用者の修正が残る。手順はスクリプト化して AI の利用料を抑え、判断だけを AI に任せる設計になっている。「不満を言うのは人、案を書くのは AI、比べて認めるのは人」という運用で、返答が39%短くなった事例も示される。
+
+- **ソース**: [Zenn claudecode](https://zenn.dev/kisaburo_y/articles/jibundev-overview)
+- **重要度**: 5/10
+- **タグ**: claude-code, prompt, 新機能
 
 ---
 

@@ -16,7 +16,7 @@ tags:
 - windows
 - 新機能
 date: '2026-03-25'
-updated: '2026-12-20'
+updated: '2026-12-21'
 sources:
 - url: https://zenn.dev/rimon/articles/11a680c4b530ab
   title: 【Claude Codeから画像生成】画像生成MCPを作ってnpmに公開した — Gemini / OpenAI / FLUX対応
@@ -227,6 +227,12 @@ sources:
 - url: https://zenn.dev/veryon_sakai/articles/f0ac7d454e000c
   title: Unity Editor を操作する MCP サーバー兼 CLI ツールを作った
   date: '2026-12-20'
+- url: https://zenn.dev/pricegate/articles/56d32f4f27aa03
+  title: APIキー不要・1行で使えるClaude Code用無料リモートMCP（RLS・DBロック・T番号検証）
+  date: '2026-12-21'
+- url: https://zenn.dev/chataclaw/articles/17349f24314440
+  title: 'LLMに暗算をさせない: 計算、日付、乱数を21個のツールに任せるcalc-mcp'
+  date: '2026-12-21'
 ---
 
 
@@ -289,7 +295,30 @@ sources:
 
 
 
+
 # Mcp Server
+
+---
+
+## 2026-12-21
+
+### APIキー不要・1行で使えるClaude Code用無料リモートMCP（RLS・DBロック・T番号検証）
+
+Claude Code や Cursor によるAI開発で起きやすい事故（Supabase の RLS 無効化や USING (true) の穴、PostgreSQL の本番テーブルロック、Stripe/Creem Webhook の署名検証漏れ）を、LLM の推測ではなく決定論的なルールエンジン（2ms 未満）で検出する無料リモート MCP サーバーの紹介記事。公式 MCP Registry 掲載済みで、APIキーや会員登録なしに URL を指定するだけで接続でき、入力データは Cloudflare Workers のメモリ上で評価後に破棄される。日本のインボイス制度の T番号とチェックデジット、適格請求書 XML の検証にも対応する。ローカル CLI スキャナーや有料キット（$19〜$59）も併せて配布されているため、記事には販促の側面もある。
+
+- **ソース**: [Zenn mcp](https://zenn.dev/pricegate/articles/56d32f4f27aa03)
+- **重要度**: 4/10
+- **タグ**: mcp, claude-code, cursor
+
+---
+
+### LLMに暗算をさせない: 計算、日付、乱数を21個のツールに任せるcalc-mcp
+
+LLMが苦手とする計算・日付・乱数・エンコード・ハッシュなどを21個のツールとして提供するMCPサーバー「calc-mcp」の紹介記事。JavaScriptの通常数値型では丸まってしまう大きな整数や浮動小数点も正確に計算でき、処理はすべてローカルで完結し外部通信やAPIキーも不要。Claude Codeのプラグイン、Claude Desktop、Cursor、Windsurf、VS Code の GitHub Copilot、Dockerイメージなど多様なクライアントでの設定方法と、引数のzod検証・エラー処理の仕組み、トラブル対処も解説している。
+
+- **ソース**: [Zenn mcp](https://zenn.dev/chataclaw/articles/17349f24314440)
+- **重要度**: 5/10
+- **タグ**: mcp, claude-code, cursor
 
 ---
 
