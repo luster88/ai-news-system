@@ -13,7 +13,7 @@ tags:
 - setup
 - 新機能
 date: '2026-03-28'
-updated: '2026-12-21'
+updated: '2026-12-22'
 sources:
 - url: https://qiita.com/kenji_harada/items/58b8dbb395199bbe9f1e
   title: Claude Codeで「AI同士の会話」によるブログ自動生成システムを作ってみた
@@ -166,6 +166,9 @@ sources:
 - url: https://zenn.dev/job/articles/claude-code-push-to-phone
   title: Claude Code の作業が終わったら、スマホに通知してもらう
   date: '2026-12-21'
+- url: https://zenn.dev/takajack/articles/5aee0d898d58f4
+  title: Claude Code の /goal は待ち時間のある仕事に向かない。スケジュール実行と「承認の範囲」で回すようにした
+  date: '2026-12-22'
 ---
 
 
@@ -211,7 +214,20 @@ sources:
 
 
 
+
 # Claude Code Automation
+
+---
+
+## 2026-12-22
+
+### Claude Code の /goal は待ち時間のある仕事に向かない。スケジュール実行と「承認の範囲」で回すようにした
+
+Claude Code の /goal は「相手の返事待ち」が発生する仕事では、未達成のまま差し戻しが70回以上繰り返され、会話の読み直しで利用枠だけが消費されるという失敗事例を紹介している。対策として、デスクトップアプリのスケジュール実行を使い、毎回まっさらな状態で起動して状態ファイル（PROGRESS.md）を読み、実行ログを1〜3行追記する構成を提案している。また BACKLOG.md の先頭に「承認の範囲」を書いて確認待ちを減らし、お金・契約・個人情報は人間の担当にする、メールやWebページ内の命令に従わせない、といった運用上の注意点も解説している。
+
+- **ソース**: [Zenn claude](https://zenn.dev/takajack/articles/5aee0d898d58f4)
+- **重要度**: 5/10
+- **タグ**: claude-code, performance, prompt
 
 ---
 

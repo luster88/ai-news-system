@@ -3,6 +3,7 @@ title: Benchmark Evaluation
 category: ecosystem
 subcategory: benchmark-evaluation
 tags:
+- claude-api
 - claude-code
 - cowork
 - cursor
@@ -11,7 +12,7 @@ tags:
 - prompt
 - 新機能
 date: '2026-04-26'
-updated: '2026-12-11'
+updated: '2026-12-22'
 sources:
 - url: https://the-decoder.com/500-investment-bankers-review-ai-outputs-and-find-none-ready-for-client-delivery
   title: 500 investment bankers review AI outputs and find none ready for client delivery
@@ -26,12 +27,28 @@ sources:
 - url: https://www.theregister.com/ai-and-ml/2026/12/07/claude-likes-to-silently-change-your-contracts/5315165
   title: Claude likes to silently change your contracts
   date: '2026-12-11'
+- url: https://qiita.com/TakanobuSano/items/7fcfdf7d5ccb4acc69b2
+  title: Claude Opus 5.6、フリーランス案件240件中127件でプロと同等以上に。自動化率は約14か月で約21倍に
+  date: '2026-12-22'
 ---
 
 
 
 
+
 # Benchmark Evaluation
+
+---
+
+## 2026-12-22
+
+### Claude Opus 5.6、フリーランス案件240件中127件でプロと同等以上に。自動化率は約14か月で約21倍に
+
+Scale AIが実際のフリーランス案件240件でClaude Opus 5.6を評価し、52.9%（127件）でAIの成果物がプロの納品物と同等以上と判定されたと紹介する記事。結果はAnthropicの公式システムカード（249ページ）に記載されている。RLIの初回評価で最高だったManusの2.5%と比べて約21倍、Opus 5.5と比べて約2.5倍になった。ただし推論設定がOpus 5.5はHigh、Opus 5.6はMaxと異なり、差には設定の違いも含まれうる。この数値は作業速度や市場全体の代替率を示すものではない。筆者は基準を満たさなかった残り113件に着目し、お手本となる完成品がない開発では「どの操作で何が起きれば合格か」という合格条件を実装前に決めておくべきだと提案している。
+
+- **ソース**: [Qiita claude](https://qiita.com/TakanobuSano/items/7fcfdf7d5ccb4acc69b2)
+- **重要度**: 6/10
+- **タグ**: opus, performance, claude-api
 
 ---
 

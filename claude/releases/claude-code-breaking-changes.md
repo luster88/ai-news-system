@@ -12,7 +12,7 @@ tags:
 - windows
 - 新機能
 date: '2026-11-05'
-updated: '2026-12-16'
+updated: '2026-12-22'
 sources:
 - url: https://qiita.com/picnic/items/6984d8e59c0e8b52dfab
   title: Claude Code v2.1.318 破壊的変更まとめ：ランナーログ・IDE拡張・deniedMcpServers
@@ -40,13 +40,31 @@ sources:
 - url: https://qiita.com/picnic/items/d3f4413d533966a327dd
   title: Claude Code v2.1.348の破壊的変更と対応まとめ
   date: '2026-12-16'
+- url: https://ai-heartland.com/news/claude-code-2-1-334-update
+  title: Claude Code 2.1.334｜REVIEW.md対応と起動が止まる変更
+  date: '2026-12-22'
 ---
 
 
 
 
 
+
 # Claude Code Breaking Changes
+
+---
+
+## 2026-12-22
+
+### Claude Code 2.1.334｜REVIEW.md対応と起動が止まる変更
+
+変更点: Claude Code 2.1.333/2.1.334（2026-12-01公開）で、/code-review が REVIEW.md に従うようになった（2.1.333はリポジトリ直下、2.1.334はコミット済み変更があるファイルの上位フォルダ単位）。読まれるのは origin のデフォルトブランチ上のものに限られる。また、--allowedTools と --tools を複数値で渡した一部のリストや、リスト後ろに置いた指示文で起動が止まる破壊的変更が2.1.333で入り、2.1.334では自動コンパクトの auto 設定が現行1Mモデルで約1Mから約400Kに下がった。
+影響: 作業ブランチにだけ REVIEW.md を置いても効かず、未コミット変更のみのフォルダや tests・examples・vendor などは対象外になる。既存スクリプトで --allowedTools を複数値指定していると起動が止まる恐れがあり、長時間セッションでは自動コンパクトが早く働く。
+必要な対応: --allowedTools/--tools は1つの値にカンマ区切りでまとめ、指示文は前に置く。古いツール名や単独の「*」で止まる問題は2.1.337で修正済みなので更新を検討する。従来のコンパクト挙動に戻すなら /autocompact 1M を実行する。REVIEW.md はデフォルトブランチにコミットして使う。
+
+- **ソース**: [AI Heartland](https://ai-heartland.com/news/claude-code-2-1-334-update)
+- **重要度**: 7/10
+- **タグ**: claude-code, release, 新機能
 
 ---
 

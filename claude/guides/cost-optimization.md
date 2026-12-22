@@ -14,7 +14,7 @@ tags:
 - setup
 - sonnet
 date: '2026-04-03'
-updated: '2026-11-06'
+updated: '2026-12-22'
 sources:
 - url: https://zenn.dev/heki1224/articles/b849cc85a330aa
   title: Claude Codeで”トークン破産”しないためのコスト最適化とコンテキスト防衛術
@@ -78,6 +78,9 @@ sources:
 - url: https://zenn.dev/wataru823/articles/747e24518d22d9
   title: OpenCode Go × dshで月$10 — Opus 5.5で計画し、DeepSeek V4.1 Flashに大量実行させる
   date: '2026-11-06'
+- url: https://zenn.dev/imochuhai/articles/0ccc6b91d1c0d5
+  title: Claude Code の長い会話を --resume すると、1時間の前と後で費用が約10倍ちがった
+  date: '2026-12-22'
 ---
 
 
@@ -98,7 +101,20 @@ sources:
 
 
 
+
 # Cost Optimization
+
+---
+
+## 2026-12-22
+
+### Claude Code の長い会話を --resume すると、1時間の前と後で費用が約10倍ちがった
+
+Claude Code で約14万トークンの長い会話を --resume すると、10分後は約0.058ドル、70分後は約0.567ドルと約10倍の差が出た測定記録。差の原因は prompt cache から読めたか、TTL（この環境では1時間）切れで書き直しになったかによる。--resume 時の total_cost_usd は会話開始からの累計である点にも注意が必要。最後の動きから55分以内なら元の会話に戻し、長い会話で時間が過ぎていれば引き継ぎ書を作って新規セッションを始める、という運用基準を紹介している。
+
+- **ソース**: [Zenn claude](https://zenn.dev/imochuhai/articles/0ccc6b91d1c0d5)
+- **重要度**: 6/10
+- **タグ**: claude-code, performance, pricing
 
 ---
 

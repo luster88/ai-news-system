@@ -11,7 +11,7 @@ tags:
 - setup
 - windows
 date: '2026-05-09'
-updated: '2026-12-17'
+updated: '2026-12-22'
 sources:
 - url: https://qiita.com/enomoso_pm/items/623bd77ce2bb89569e3d
   title: 「設定したのになぜ？」Claude Codeのパーミッションが効かない理由と、今すぐできる対策
@@ -44,6 +44,9 @@ sources:
 - url: https://dev.classmethod.jp/articles/claude-code-sandbox-pem-allowread
   title: Claude Codeで .pem を拒否するならサンドボックスの allowRead で証明書を許可しよう
   date: '2026-12-17'
+- url: https://dev.classmethod.jp/articles/claude-code-bash-permission-rule-compound-command
+  title: Claude Code の Bash の権限ルールは公式ドキュメントと違う仕組みで照合されている
+  date: '2026-12-22'
 ---
 
 
@@ -55,7 +58,20 @@ sources:
 
 
 
+
 # Claude Code Permissions
+
+---
+
+## 2026-12-22
+
+### Claude Code の Bash の権限ルールは公式ドキュメントと違う仕組みで照合されている
+
+Claude Code の Bash 権限ルールは、公式ドキュメントの説明（複合コマンドをサブコマンドに分割して照合）とは異なる挙動をすることを検証した記事。deny/ask ルールは、行の先頭コマンドがルールのコマンドと一致する場合に、行末までの文字列全体と照合される。このため `rm draft.tmp && git status --short` のように、無関係な `--short` の `-` と `r` に反応して誤って確認が出る。allow ルールはドキュメント通りサブコマンドごとに照合される。対策は、ask 対象のコマンドを他のコマンドと連結せず単独で実行すること。ただしファイル名による誤判定は避けられない。検証環境は macOS の Claude Code v2.1.348。
+
+- **ソース**: [DevelopersIO claude-code](https://dev.classmethod.jp/articles/claude-code-bash-permission-rule-compound-command)
+- **重要度**: 5/10
+- **タグ**: claude-code, bugfix, mac
 
 ---
 

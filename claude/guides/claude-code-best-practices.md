@@ -12,9 +12,10 @@ tags:
 - performance
 - prompt
 - setup
+- sonnet
 - 新機能
 date: '2026-04-11'
-updated: '2026-12-21'
+updated: '2026-12-22'
 sources:
 - url: https://ai-heartland.com/explain/claude-code-best-practice-guide-2026
   title: Claude Codeベストプラクティス完全ガイド2026年版｜使い方・Tips・効率化テクニック集
@@ -106,6 +107,9 @@ sources:
 - url: https://zenn.dev/rin_agent_audit/articles/agent-operations-audit
   title: 長くなったAGENTS.mdと、止まらない定期タスクを監査する
   date: '2026-12-21'
+- url: https://zenn.dev/itoken_lab/articles/always-read-habits-as-skill
+  title: 毎回読ませる指示を Skill に移し、CLAUDE.md には1行だけ置いてみた結果
+  date: '2026-12-22'
 ---
 
 
@@ -133,7 +137,20 @@ sources:
 
 
 
+
 # Claude Code Best Practices
+
+---
+
+## 2026-12-22
+
+### 毎回読ませる指示を Skill に移し、CLAUDE.md には1行だけ置いてみた結果
+
+CLAUDE.md や AGENTS.md に毎回読ませる指示を詰め込む代わりに、共通の習慣を1本の Skill に移し、指示ファイルには案内1行と「現場の事情」6行だけを残す構成を Claude Code（Sonnet 実行、Opus 採点）で比較した記事。汎用規則を追加しすぎると小さな依頼で返事が長くなり、点数が 89/90 から 80/90 に下がった。共通の習慣を Skill に移しても他の Skill が呼ばれなくなる現象は起きず（6/6 回で開かれ）、現場の事情6行を残すと 141/174 から 162/174 に改善した。結論として、指示ファイル・共通の習慣 Skill・依頼ごとの Skill の3層に役割を分ける形を提案している。
+
+- **ソース**: [Zenn claude](https://zenn.dev/itoken_lab/articles/always-read-habits-as-skill)
+- **重要度**: 5/10
+- **タグ**: claude-code, prompt, sonnet
 
 ---
 

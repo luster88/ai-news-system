@@ -3,11 +3,13 @@ title: Mcp Server Development
 category: tools
 subcategory: mcp-server-development
 tags:
+- claude-api
 - claude-code
 - mcp
 - setup
+- 新機能
 date: '2026-04-10'
-updated: '2026-10-15'
+updated: '2026-12-22'
 sources:
 - url: https://zenn.dev/hittskapi/articles/e215e34c04143e
   title: タニタの体重・体脂肪データをClaudeから呼べるようにした話
@@ -16,10 +18,26 @@ sources:
   title: I built an MCP server with Claude Code that lets Claude search and apply
     to jobs. Here’s how the build went (and what you can learn)
   date: '2026-10-15'
+- url: https://zenn.dev/hakshu/articles/hono-mcp-vs-mcp-sdk-v2
+  title: '@hono/mcp は役目を終えたか：MCP SDK v2 と比較して分かった使い分け'
+  date: '2026-12-22'
 ---
 
 
+
 # Mcp Server Development
+
+---
+
+## 2026-12-22
+
+### @hono/mcp は役目を終えたか：MCP SDK v2 と比較して分かった使い分け
+
+Hono で MCP サーバーを作る際、@hono/mcp は公式 MCP TypeScript SDK v2 の @modelcontextprotocol/hono で不要になるのかを、実際に動かして比較した記事。結論は、古いクライアント向けのセッション維持が不要で認可を外部サービスに任せるなら、新規サーバーは SDK v2 だけで足りるというもの。@hono/mcp は SDK v1（^1.32.2）上で動き、2025-11-25 版までの対応であるのに対し、SDK v2 は MCP 2026-07-28 版（_meta、server/discover、subscriptions/listen）に対応している。@hono/mcp の使いどころは、独自機能に依存する既存サーバーと、Hono 上に OAuth 認可サーバーまで立てる場合の2つとされる。
+
+- **ソース**: [Zenn mcp](https://zenn.dev/hakshu/articles/hono-mcp-vs-mcp-sdk-v2)
+- **重要度**: 5/10
+- **タグ**: mcp, claude-api, 新機能
 
 ---
 

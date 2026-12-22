@@ -14,7 +14,7 @@ tags:
 - windows
 - 新機能
 date: '2026-03-23'
-updated: '2026-12-17'
+updated: '2026-12-22'
 sources:
 - url: https://qiita.com/pro-tein/items/49e5dbec705c3497dd51
   title: 【Claude Code】Hooks機能でデスクトップ通知を設定してみた
@@ -104,6 +104,9 @@ sources:
 - url: https://zenn.dev/ai_jikogakari/articles/710b728f667087
   title: AIが書いた「12/18（木）」の曜日ずれを、Claude Code の PostToolUse フックで書いた直後に止める
   date: '2026-12-17'
+- url: https://zenn.dev/ai_jikogakari/articles/f3564688ac0494
+  title: Claude Code の rm -rf と git push --force を、実行前に PreToolUse フックで止める
+  date: '2026-12-22'
 ---
 
 
@@ -131,7 +134,20 @@ sources:
 
 
 
+
 # Claude Code Hooks
+
+---
+
+## 2026-12-22
+
+### Claude Code の rm -rf と git push --force を、実行前に PreToolUse フックで止める
+
+Claude Code の PreToolUse フックを使い、rm -rf や git push --force など取り返しのつかないコマンドを承認画面に届く前に止める Python スクリプト（標準ライブラリのみ）を紹介する記事。終了コード2と標準エラーで日本語の理由を Claude に返す方式を採用し、コマンドを字句分解して grep "rm -rf" のような文字列含有だけの例は止めない。bash -c の中身、xargs、ssh、psql の DROP TABLE などにも対応する。変数展開による回避は防げず、本体の rm 確認（2.1.347 で追加）との併用時の動作や Claude の再考動作は実機未検証と明記されている。
+
+- **ソース**: [Zenn claudecode](https://zenn.dev/ai_jikogakari/articles/f3564688ac0494)
+- **重要度**: 6/10
+- **タグ**: claude-code, setup, 新機能
 
 ---
 

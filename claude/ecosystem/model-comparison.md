@@ -15,7 +15,7 @@ tags:
 - sonnet
 - 新機能
 date: '2026-03-24'
-updated: '2026-12-13'
+updated: '2026-12-22'
 sources:
 - url: https://qiita.com/AI-SKILL-LAB/items/78136cc0ca7a98b624d1
   title: AIコーディングモデルの「正解なき時代」到来 — 2026年3月ベンチマークが教える賢い選び方とマルチモデルルーティング戦略
@@ -108,6 +108,9 @@ sources:
 - url: https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence
   title: GPT-6.3 Astra is 1 point behind Claude Fable 5.2 at ~4x lower cost per task
   date: '2026-12-13'
+- url: https://qiita.com/matt_cheegyuu/items/e8f65f15f74048cc98ac
+  title: Opus 5.6と5.5に同じ課題を66回解かせて比べた結果
+  date: '2026-12-22'
 ---
 
 
@@ -137,7 +140,20 @@ sources:
 
 
 
+
 # Model Comparison
+
+---
+
+## 2026-12-22
+
+### Opus 5.6と5.5に同じ課題を66回解かせて比べた結果
+
+Claude Opus 5.6とOpus 5.5に同じ課題（バグ探し・グラフ読み取り・3D画面生成）を合計66回解かせた比較検証記事。バグ探しではdocstringのない関数のバグ（マイナス金額表示）は両モデルとも20回中1度も発見できず、一方で改行入りJSONやリトライ履歴のバグは5.6の方が検出率が高かった。グラフの座標読み取りは5.5でも十分な精度で、3D画面生成では5.6の方が仕上がりが良い反面、GPUなし環境で約3fpsまで落ちる点に注意が必要。誤報はバグなしコードに対し両モデルとも10回すべて「バグなし」と回答しており、プロンプトで範囲を絞り「バグがなければ空リスト」と逃げ道を示すのが有効としている。
+
+- **ソース**: [Qiita claude](https://qiita.com/matt_cheegyuu/items/e8f65f15f74048cc98ac)
+- **重要度**: 5/10
+- **タグ**: opus, claude-code, performance
 
 ---
 

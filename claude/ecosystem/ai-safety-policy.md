@@ -11,7 +11,7 @@ tags:
 - release
 - 新機能
 date: '2026-04-08'
-updated: '2026-12-20'
+updated: '2026-12-22'
 sources:
 - url: https://the-decoder.com/from-gpt-2-to-claude-mythos-the-return-of-ai-models-deemed-too-dangerous-to-release
   title: 'From GPT-2 to Claude Mythos: The return of AI models deemed ''too dangerous
@@ -41,6 +41,9 @@ sources:
 - url: https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors
   title: Is Anthropic restricting AI research for safety — or to ‘kneecap’ its competitors?
   date: '2026-12-20'
+- url: https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html
+  title: Anthropic to block Claude from being used to pretrain new AI models
+  date: '2026-12-22'
 ---
 
 
@@ -49,7 +52,20 @@ sources:
 
 
 
+
 # Ai Safety Policy
+
+---
+
+## 2026-12-22
+
+### Anthropic to block Claude from being used to pretrain new AI models
+
+CNBCの報道によれば、Anthropicは次期Opusモデルで、LLMの事前学習データ、トークナイザー、モデルアーキテクチャ、オプティマイザー、スケーリングに関する作業を、あらゆるモデルサイズで支援しない方針を示した。共同創業者のSam McCandlishがブログで発表し、危険なモデルの開発や人間が制御できない知能爆発を助長しないことが目的だと説明している。一部のAI業界幹部は、正当なAI研究が遅れ、業界の権力が集中するとして批判した。記事ではAnthropicの上場や時価総額が2兆ドルを超えた点にも触れている。なお、記事本文は途中で切れており、詳細な適用条件は確認できない。
+
+- **ソース**: [Hacker News Claude](https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html)
+- **重要度**: 8/10
+- **タグ**: opus, claude-api, 新機能
 
 ---
 

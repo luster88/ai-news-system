@@ -11,13 +11,14 @@ tags:
 - haiku
 - mac
 - mcp
+- opus
 - release
 - setup
 - sonnet
 - vscode
 - 新機能
 date: 2026-03-23
-updated: '2026-12-19'
+updated: '2026-12-22'
 sources:
 - url: https://github.com/anthropics/claude-code/releases
   title: Claude Code GitHub Releases
@@ -171,7 +172,14 @@ sources:
 - url: https://github.com/anthropics/claude-agent-sdk-typescript/releases/tag/v0.3.353
   title: v0.3.353
   date: '2026-12-19'
+- url: https://dev.classmethod.jp/articles/20261222-cc-updates-v2-1-354
+  title: Claude Code v2.1.354 の主要アップデート - Opus 5.6・Sonnet 5.6 の追加と既定モデルの変更
+  date: '2026-12-22'
+- url: https://dev.classmethod.jp/articles/20261219-cc-updates-v2-1-353
+  title: Claude Code v2.1.353 の主要アップデート - MCP サーバーのスキルの GA と auto mode で Claude にブロックルールを伝える変更
+  date: '2026-12-22'
 ---
+
 
 
 
@@ -256,6 +264,32 @@ Claude Code の主要なリリース・機能追加を時系列で記録する�
 
 - [セットアップガイド](../guides/setup.md)
 - [ツール比較](../tools/comparison.md)
+
+---
+
+## 2026-12-22
+
+### Claude Code v2.1.354 の主要アップデート - Opus 5.6・Sonnet 5.6 の追加と既定モデルの変更
+
+変更点: Claude Code v2.1.354（2026-12-22公開）で160件の変更が入り、Claude Opus 5.6（claude-opus-5-6）とSonnet 5.6（claude-sonnet-5-6）が追加され、多くのプランとプロバイダーで既定のOpus/Sonnetになった。コンテキストは1M、料金は100万トークンあたりOpus 5.6が$4/$20、Sonnet 5.6が$2/$10。ほかにローカルファイルをコネクタへ送信する機能、Shift+Up/Downでのeffort設定、バックグラウンドセッション削除時に別セッションの未コミット変更が消える不具合の修正などが含まれる。破壊的変更は19件で、うち11件がモデル切り替え関連。
+影響: 既定モデルが5.6に変わるため、Amazon Bedrockなどクラウド経由の利用者や5.5を使い続けたい人に影響する。Pro、Max、Ultra、Teamプランでは1月3日午後4時（太平洋時間）まで利用枠が最大2倍になる。
+必要な対応: 5.5を使い続ける場合は、更新前に「破壊的変更・非推奨」の節にある固定方法を確認してモデルを固定する。TeamとEnterpriseでコネクタへのファイル送信を使うには、オーナーがFile transfersをオンにする必要がある。
+
+- **ソース**: [DevelopersIO claude-code](https://dev.classmethod.jp/articles/20261222-cc-updates-v2-1-354)
+- **重要度**: 9/10
+- **タグ**: claude-code, opus, sonnet
+
+---
+
+### Claude Code v2.1.353 の主要アップデート - MCP サーバーのスキルの GA と auto mode で Claude にブロックルールを伝える変更
+
+変更点: Claude Code v2.1.353 は137件の変更を含み、MCPサーバーが提供するスキル（Skills over MCP）が一般提供（GA）になった。スキルは <server>:<skill> 形式で /docs:pdf のように実行でき、deny に Skill(mcp__docs__*) を追加するとブロックできる。claude -p --output-format json の出力には earlier_results が追加され、バックグラウンド処理で別ターンが始まった際に以前のターンの回答を取得できる。そのほか新機能13件、改善22件、セキュリティ5件、修正90件（うち7件はファイル・データの削除や上書き関連）、破壊的変更5件、非推奨2件が含まれる。
+影響: MCPサーバーのスキルは Pro・Max・Ultra プランで有効。Team・Enterprise プランでは組織が有効化するまで無効で、2027年1月21日に既定で有効になる。claude -p と Agent SDK では使えない。プロキシ経由で ANTHROPIC_AUTH_TOKEN を使っている場合や mcp_tool フックを使っている場合は破壊的変更の影響を受ける可能性がある。
+必要な対応: 更新前に「破壊的変更・非推奨」の節を確認すること。スキルはClaudeにコード実行を指示できるため、信頼できるMCPサーバーのみ追加する。claude -p の JSON をスクリプトで処理している場合は earlier_results の活用を検討する。
+
+- **ソース**: [DevelopersIO claude-code](https://dev.classmethod.jp/articles/20261219-cc-updates-v2-1-353)
+- **重要度**: 7/10
+- **タグ**: claude-code, mcp, release
 
 ---
 

@@ -10,9 +10,10 @@ tags:
 - cowork
 - mac
 - mcp
+- opus
 - prompt
 date: '2026-04-30'
-updated: '2026-12-20'
+updated: '2026-12-22'
 sources:
 - url: https://www.reddit.com/r/ClaudeAI/comments/1sztk86/claude_said_it_needs_to_rest_what
   title: Claude said it needs to rest.. What?
@@ -31,13 +32,29 @@ sources:
 - url: https://zenn.dev/kaminariume/articles/voice-session-github-vs-notion
   title: 音声の会話からはGitHubに書けず、Notionには書けた
   date: '2026-12-20'
+- url: https://qiita.com/mikaka/items/98356a328c47c571e00b
+  title: Claude Opus 5.6がトークナイザーを書けない件――AnthropicのAI研究制限と実務への対策
+  date: '2026-12-22'
 ---
 
 
 
 
 
+
 # Unexpected Behavior
+
+---
+
+## 2026-12-22
+
+### Claude Opus 5.6がトークナイザーを書けない件――AnthropicのAI研究制限と実務への対策
+
+Claude Opus 5.6 以降で、LLM 事前学習（データ、トークナイザー、アーキテクチャ、オプティマイザ、スケーリング）の支援がモデルサイズを問わず安全分類器でブロックされる方針が導入され、「トークナイザーを書いて」と依頼すると応答が途中で停止する事例が共有チャットで話題になっている。誤検知による通常業務の停止、拒否レスポンスでも発生し得る API 課金、30日間のデータ保持要件など、業務利用者にも影響する構造的な変化だと指摘している。同じプロンプトでも通る人と落ちる人がいる不安定さや、安全性か競合排除かをめぐる賛否も紹介されている。API 利用者には stop_reason: "refusal" の分岐処理、サーバーサイドフォールバック、ハーネスのベンダーロックイン回避を前提とした設計見直しを促している。価格は Opus 5.6 が入力 4 ドル／出力 20 ドル、Sonnet 5.6 が入力 2 ドル／出力 10 ドル（100万トークンあたり）で 5.5 世代から据え置きで、コーディング性能は向上している。
+
+- **ソース**: [Qiita claude](https://qiita.com/mikaka/items/98356a328c47c571e00b)
+- **重要度**: 7/10
+- **タグ**: opus, claude-api, bugfix
 
 ---
 

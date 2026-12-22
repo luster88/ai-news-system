@@ -14,7 +14,7 @@ tags:
 - sonnet
 - 新機能
 date: '2026-04-08'
-updated: '2026-12-19'
+updated: '2026-12-22'
 sources:
 - url: https://www.reddit.com/r/ClaudeAI/comments/1sfzcyk/official_anthropic_introduces_claude_managed
   title: 'Official: Anthropic introduces Claude Managed Agents, everything you need
@@ -159,6 +159,12 @@ sources:
 - url: https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.23.0
   title: v2.23.0
   date: '2026-12-19'
+- url: https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.24.0
+  title: v2.24.0
+  date: '2026-12-22'
+- url: https://github.com/anthropics/claude-agent-sdk-typescript/releases/tag/v0.3.354
+  title: v0.3.354
+  date: '2026-12-22'
 ---
 
 
@@ -192,7 +198,34 @@ sources:
 
 
 
+
 # Claude Api
+
+---
+
+## 2026-12-22
+
+### v2.24.0
+
+変更点: Anthropic Python SDK v2.24.0 で、新モデル claude-opus-5-6 と claude-sonnet-5-6、停止理由 schema_enforcement_failed、thinking titles（ベータ）が追加された。あわせて、削除レスポンスにリソース名付きID フィールドを追加し従来の id を非推奨化、Academy enrollments のサポート、メッセージ作成での cmek_not_approved エラーコード追加が行われた。一方、Admin API キーを削除するエンドポイントは廃止された。Google Cloud クライアントは webhook_key を受け付けるようになり、frontier_llm 拒否カテゴリの説明も更新された。
+影響: 新モデルや新しい停止理由を SDK 経由で利用できる。削除レスポンスの id を参照しているコードは、非推奨化の影響を受ける。Admin API キー削除エンドポイントに依存する処理は動作しなくなる。
+必要な対応: 削除レスポンスの id 参照を、新しいリソース名付きID フィールドへ移行する。Admin API キー削除エンドポイントを使っている場合は代替手段に切り替える。新しい停止理由 schema_enforcement_failed と cmek_not_approved エラーのハンドリングを必要に応じて追加する。
+
+- **ソース**: [Anthropic SDK Python Releases](https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.24.0)
+- **重要度**: 7/10
+- **タグ**: claude-api, release, 新機能
+
+---
+
+### v0.3.354
+
+変更点: Claude Agent SDK TypeScript v0.3.354 では、Grep/Glob の出力に stoppedByMessage が追加され、中断された検索で timedOut が true になるようになった。また、0.3.353 で入ったコンテンツフィルタ停止時の構造化出力の誤った成功報告、バックグラウンドサブエージェントの回答消失、10分での強制停止、outputFormat の structured_output 欠落、forkSession のスキル指示や /goal の欠落、プロンプトキャッシュミス、/fast 切替の不具合、キュー済みメッセージの @ メンションや ultrathink の無視など、多数のバグが修正された。0.3.353 で追加された SubagentStop フックによる構造化出力のブロックや参照は取り消された。Google Cloud の Agent Platform で fastMode を指定したセッションは、新デフォルトの Opus 5.6 で高速実行され、fast mode 料金で課金される。persistSession: false では、Claude Code プロセスが正常終了した際にバックグラウンドタスクの output_file が削除される。Claude Code v2.1.354 と同等の内容に更新された。
+影響: 構造化出力やバックグラウンドサブエージェントを使うアプリケーションの信頼性が上がる。SubagentStop フックで構造化出力を制御していた場合は動作が変わる。Google Cloud 上で fastMode を使う場合は課金額が変わる。persistSession: false を使う場合は、出力ファイルの保持期間が短くなる。
+必要な対応: SubagentStop フックで構造化出力をブロックまたは参照していた場合は、StructuredOutput に対する PreToolUse フックへ移行する。persistSession: false で background task の output_file が必要な場合は、セッション終了前に読み取る。Google Cloud の Agent Platform で fastMode を使っている場合は、新しい料金を確認する。
+
+- **ソース**: [Claude Agent SDK TS Releases](https://github.com/anthropics/claude-agent-sdk-typescript/releases/tag/v0.3.354)
+- **重要度**: 7/10
+- **タグ**: claude-api, release, bugfix
 
 ---
 
