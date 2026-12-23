@@ -7,13 +7,15 @@ tags:
 - cowork
 - cursor
 - mcp
+- opus
 - performance
 - prompt
 - setup
+- sonnet
 - windows
 - 新機能
 date: '2026-03-22'
-updated: '2026-12-21'
+updated: '2026-12-23'
 sources:
 - url: https://qiita.com/souichirou/items/26f3c6fe731e710f62e3
   title: Claude Codeのexample-skillsを全部使いこなすガイド【17種類まとめ】
@@ -129,6 +131,9 @@ sources:
 - url: https://qiita.com/hatyibei/items/4d150661a031bc08eac4
   title: Claude CodeのSKILL.mdに「6小節に1つ」と書いたら、12小節の曲が採点で落ちた
   date: '2026-12-21'
+- url: https://zenn.dev/itoken_lab/articles/claude-5-6-vs-5-5-skills
+  title: Claude 5.6 でも Skill は必要？ 5.5・Gemini との比較結果
+  date: '2026-12-23'
 ---
 
 
@@ -163,7 +168,20 @@ sources:
 
 
 
+
 # Claude Code Skills
+
+---
+
+## 2026-12-23
+
+### Claude 5.6 でも Skill は必要？ 5.5・Gemini との比較結果
+
+Claude Opus 5.6 / Sonnet 5.6 と 5.5 を、Skill を読ませる場合と読ませない場合で比較した検証記事です。21場面・計840回を実施し、見落としやすい作業では 5.6 でも Skill により点数が上がる（最小の Opus 5.6 でも +12点）一方、普通の作業では差がほとんどなく費用は約2倍になると報告しています。5.6 は Skill なしでも見落としが約11点減り、返答が短くなり、範囲外の不具合を修正せず報告して確認する挙動が見られました。ただし Skill なしの 5.6 は Skill を読ませた 5.5 には届いていません。
+
+- **ソース**: [Zenn claude](https://zenn.dev/itoken_lab/articles/claude-5-6-vs-5-5-skills)
+- **重要度**: 6/10
+- **タグ**: opus, sonnet, performance
 
 ---
 

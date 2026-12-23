@@ -14,7 +14,7 @@ tags:
 - sonnet
 - 新機能
 date: '2026-04-08'
-updated: '2026-12-22'
+updated: '2026-12-23'
 sources:
 - url: https://www.reddit.com/r/ClaudeAI/comments/1sfzcyk/official_anthropic_introduces_claude_managed
   title: 'Official: Anthropic introduces Claude Managed Agents, everything you need
@@ -165,6 +165,9 @@ sources:
 - url: https://github.com/anthropics/claude-agent-sdk-typescript/releases/tag/v0.3.354
   title: v0.3.354
   date: '2026-12-22'
+- url: https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.25.0
+  title: v2.25.0
+  date: '2026-12-23'
 ---
 
 
@@ -199,7 +202,22 @@ sources:
 
 
 
+
 # Claude Api
+
+---
+
+## 2026-12-23
+
+### v2.25.0
+
+変更点: Anthropic Python SDK v2.25.0 では、beta の stop_details 型に schema_enforcement_failed が追加された。Claude Tag Bundle の作成・名前変更、認証情報とドメインの扱いにも対応した。resumption-2026-10-08 beta による応答の再開(resumption)と、サーバー処理時間を指定する server_timeout_minutes が追加された。BetaAutoResumeMiddleware が追加され、ストリーミングでは途中で打ち切られたブロックを表す BetaIncompleteContentBlock を扱える。thread のターンをトークンから再開できるようになった。クラウドプラットフォーム向けクライアントでは常に raw リクエストを送信し、非対応メソッドは非表示になった。ローカルファイル処理のリグレッションも修正され、tool runner はツール変更や compaction の送信前に一時停止中のターンを継続する。
+影響: beta の stop_details が union 型になったため、refusal のフィールドを読む既存コードは型の確認なしでは動かない可能性がある。ストリーミング処理も content_block_stop の content_block が BetaIncompleteContentBlock になる場合を考慮する必要がある。Bedrock/Vertex などのクラウドクライアントは、利用できないメソッドが見えなくなる。
+必要な対応: beta の stop_details を使っている場合は、refusal のフィールドにアクセスする前に型をチェックするよう修正する。resumption を使う場合は beta ヘッダーを送信して有効化し、必要に応じて BetaAutoResumeMiddleware を導入する。ストリーミングで resumption を有効にするなら、不完全ブロックの処理を追加する。
+
+- **ソース**: [Anthropic SDK Python Releases](https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.25.0)
+- **重要度**: 7/10
+- **タグ**: claude-api, release, 新機能
 
 ---
 

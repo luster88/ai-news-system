@@ -10,7 +10,7 @@ tags:
 - vscode
 - 新機能
 date: '2026-03-28'
-updated: '2026-07-29'
+updated: '2026-12-23'
 sources:
 - url: https://zenn.dev/okamyuji/articles/engram-claude-code-local-memory
   title: Engram - Claude Codeの会話を自動記録し、過去の記憶を検索・注入するローカル長期記憶システム
@@ -21,11 +21,27 @@ sources:
 - url: https://zenn.dev/yukurash/articles/5ac67eada8c3bb
   title: Claude Code のステータスラインをドラクエ風にした
   date: '2026-07-29'
+- url: https://zenn.dev/iroha_labs/articles/ed0ec9dd83103b
+  title: 断った案を AI エージェントがまた出すので、理由ごと覚えさせた
+  date: '2026-12-23'
 ---
 
 
 
+
 # Claude Code Memory
+
+---
+
+## 2026-12-23
+
+### 断った案を AI エージェントがまた出すので、理由ごと覚えさせた
+
+Claude Code と Codex 向けのプラグイン「Sphica」の紹介記事。過去に断った案（例: Redis）とその理由を、ユーザー自身の発言の引用つきで SQLite に記録し、新しいセッションで同じ案が出たときに AI が実行前に確認するようにする。Claude Code 標準の自動メモリは目次の先頭200行/25KBまでしか毎回読み込まれないため、Sphica は全件を読み込まず必要時に検索する方式を採る。プロンプトインジェクション対策、データの外部送信なし、署名付きビルドなどセキュリティ面にも配慮している。Node.js 24.15 以上と git が必要で、記録作成時にはトークンを消費する。
+
+- **ソース**: [Zenn mcp](https://zenn.dev/iroha_labs/articles/ed0ec9dd83103b)
+- **重要度**: 5/10
+- **タグ**: claude-code, mcp, setup
 
 ---
 

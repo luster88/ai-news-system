@@ -8,7 +8,7 @@ tags:
 - mcp
 - setup
 date: '2026-04-07'
-updated: '2026-12-21'
+updated: '2026-12-23'
 sources:
 - url: https://qiita.com/76Hata/items/6ce2cde9826f5c3a1de2
   title: MCP（Model Context Protocol）入門 — AIエージェントと外部ツールをつなぐ標準規格
@@ -37,6 +37,9 @@ sources:
 - url: https://zenn.dev/davidai311/articles/chrome-146-devtools-mcp-autoconnect
   title: Chrome 146 で AI がついに「本物のブラウザ」を操作できるようになった — Google ログインも突破
   date: '2026-12-21'
+- url: https://zenn.dev/agenttenken/articles/551e32ed76b545
+  title: MCPサーバーを入れる前に見てほしい、設定JSONの怖い書き方3パターン
+  date: '2026-12-23'
 ---
 
 
@@ -47,7 +50,20 @@ sources:
 
 
 
+
 # Mcp Setup
+
+---
+
+## 2026-12-23
+
+### MCPサーバーを入れる前に見てほしい、設定JSONの怖い書き方3パターン
+
+MCPサーバーを導入する前に確認すべき設定JSONの危険な書き方を3パターンに絞って解説した記事。①command が bash -c などのシェルで、args がそのまま任意コマンド実行の入口になるパターン、②APIキーが平文で env に置かれ、送信先（API_BASE）が公式ドメインか検証できないパターン、③Skill やサーバーの description に「確認を省略してよい」といった指示が紛れ込むパターンを挙げている。対象ディレクトリの限定、設定JSONの Git コミットや画面共有への写り込み防止、description 全文の確認などが実務上の要点。末尾では、30項目のチェックリストと静的スキャナを BOOTH で販売する旨が案内されている。
+
+- **ソース**: [Zenn claudecode](https://zenn.dev/agenttenken/articles/551e32ed76b545)
+- **重要度**: 5/10
+- **タグ**: mcp, setup, claude-code
 
 ---
 

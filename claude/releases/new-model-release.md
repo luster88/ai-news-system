@@ -11,7 +11,7 @@ tags:
 - sonnet
 - 新機能
 date: '2026-06-12'
-updated: '2026-12-22'
+updated: '2026-12-23'
 sources:
 - url: https://www.anthropic.com/news/claude-fable-5-mythos-5
   title: Claude Fable 5 and Claude Mythos 5 Announcements Jun 9, 2026 Our next generation
@@ -41,12 +41,64 @@ sources:
 - url: https://simonwillison.net/2026/Dec/21/claude-5-6
   title: Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you
   date: '2026-12-22'
+- url: https://forest.watch.impress.co.jp/docs/news/2166715.html
+  title: Anthropic、「Claude Opus 5.6」「Claude Sonnet 5.6」を発表 ～視覚・空間認識が大きく向上／年末年始は有料プランの利用上限が最大2倍
+  date: '2026-12-23'
+- url: https://zenn.dev/takuh/articles/afb2b6e845fd7f
+  title: Claude Opus 5.6 と Sonnet 5.6 は前のモデルから何が変わった？
+  date: '2026-12-23'
+- url: https://zenn.dev/ai_kowaza_lab/articles/fc3eefd7c366f6
+  title: Claude 5.6が出た ― 一般ユーザーに関係ある変更だけ、3点
+  date: '2026-12-23'
 ---
 
 
 
 
+
 # New Model Release
+
+---
+
+## 2026-12-23
+
+### Anthropic、「Claude Opus 5.6」「Claude Sonnet 5.6」を発表 ～視覚・空間認識が大きく向上／年末年始は有料プランの利用上限が最大2倍
+
+Anthropicは12月21日（現地時間）、Opus 5.5・Sonnet 5.5の後継となる「Claude Opus 5.6」と「Claude Sonnet 5.6」を発表した。視覚・空間認識が大きく向上し、コーディング、分析、デザインの能力も高まった。トークン単価は先代から据え置きで、API価格は Opus 5.6 が入力4ドル／出力20ドル、Sonnet 5.6 が入力2ドル／出力10ドル（100万トークンあたり）。Pro/Max/Ultraプラン向けにベータ版の3Dモデル作成機能「Claude 3D Builds」も提供される。サイバーセキュリティ・生物学・暗号解読に加え、Opus 5.6 ではLLMの事前学習研究もセーフガードの制限対象となり、該当する依頼の多くは旧モデルへ切り替えて処理される。両モデルでは思考（thinking）が常に有効で、オフにするリクエストはエラーになる。年末年始は有料プランの利用上限が最大2倍になるキャンペーンも実施される。
+
+- **ソース**: [Hatena Bookmark Claude](https://forest.watch.impress.co.jp/docs/news/2166715.html)
+- **重要度**: 10/10
+- **タグ**: opus, sonnet, claude-api
+
+---
+
+### Claude Opus 5.6 と Sonnet 5.6 は前のモデルから何が変わった？
+
+Zenn の記事で、2026年12月21日に公開された Claude Opus 5.6 と Sonnet 5.6 の変更点を、公式発表・276ページのシステムカード・開発者向け文書に基づいて6点に絞って解説している。単価は据え置きのまま、BenchCAD 2.1 で Opus が 65.3→91.4%、AutomationBench 1.5 で Opus が 27→63% など、ベンチマークは大きく伸びた。一方で Sonnet の Terminal-Bench 4.1 は 68.8→67.9% とほぼ横ばいで、AutomationBench 1.5 では Gemini 4 Neon（71%）が Opus 5.6（63%）を上回る。Claude Code では effort を medium から始めると、max や xhigh を使っていた人は費用を減らせる可能性がある。API 利用者は 5.5 用のコードが 5.6 でエラーになることがあるため、モデル名を書き換える前に確認が必要。公開に合わせて有料プランの利用枠が期間限定で増えている。なお本文は途中で途切れており、筆者自身の検証ではなく公式情報に基づく解説である。
+
+- **ソース**: [Zenn claude](https://zenn.dev/takuh/articles/afb2b6e845fd7f)
+- **重要度**: 8/10
+- **タグ**: opus, sonnet, release
+
+---
+
+### Claude 5.6が出た ― 一般ユーザーに関係ある変更だけ、3点
+
+2026年12月21日、Anthropicが新モデル「Claude Opus 5.6」と「Claude Sonnet 5.6」を発表した。この記事は公式発表の整理で、一般ユーザーに関係する3点に絞っている。(1) 無料プランの標準モデルが Sonnet 5.6 に切り替わり、有料プランでは上位の Opus 5.6 も使える。料金は前世代から据え置き。(2) 画像・図表・文書の読み取り精度が向上し、文書内の誤りの検出やスライド修正指示の反映が改善したと紹介されている。(3) 対象の有料プランは2027年1月3日まで使用量上限が最大2倍になり、既存ユーザーには利用上限のリセット1回分が配布される場合がある（期限は日本時間2026年12月25日16:59）。実測は別記事の予定で、本記事は公式情報の整理にとどまる。
+
+- **ソース**: [Zenn claude](https://zenn.dev/ai_kowaza_lab/articles/fc3eefd7c366f6)
+- **重要度**: 9/10
+- **タグ**: opus, sonnet, release
+
+---
+
+### Claude Opus 5.6 と Sonnet 5.6 は前のモデルから何が変わった？
+
+2026年12月21日に公開された Claude Opus 5.6 と Sonnet 5.6 の変更点を、公式発表・システムカード・開発者向け文書に基づいて6点に絞って解説する記事です。約3か月ぶりの更新で単価は据え置きのまま、BenchCAD 2.1（Opus 65.3→91.4%）、RoboDojo Sim（39.4→82.2%）、AutomationBench 1.5（27→63%）、FrontierCode 2.0（47.3→57.6%）などで大きく性能が向上しています。一方、AutomationBench 1.5 では Gemini 4 Neon の71%が Opus 5.6 の63%を上回り、Sonnet の Terminal-Bench 4.1 は 68.8→67.9% とほぼ横ばいでした。Claude Code では effort を medium から始めると費用を大きく減らせる可能性があり、API 利用者は 5.5 用のコードが 5.6 でエラーになることがあるため、モデル名変更前に確認が必要です。公開に合わせて有料プランの利用枠が期間限定で増えています。
+
+- **ソース**: [Zenn claudecode](https://zenn.dev/takuh/articles/afb2b6e845fd7f)
+- **重要度**: 8/10
+- **タグ**: opus, sonnet, release
 
 ---
 

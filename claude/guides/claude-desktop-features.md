@@ -4,14 +4,17 @@ category: guides
 subcategory: claude-desktop-features
 tags:
 - claude-code
+- claude-console
 - cowork
 - mac
 - mcp
+- prompt
 - setup
 - vscode
 - windows
+- 新機能
 date: '2026-06-05'
-updated: '2026-12-19'
+updated: '2026-12-23'
 sources:
 - url: https://qiita.com/yurubito/items/a40692f9058683a61e28
   title: 今更だけどClaudeの3機能の使い分けまとめてみた。
@@ -25,12 +28,28 @@ sources:
 - url: https://qiita.com/shimo512/items/3d26a3f1fe8a7f2e4361
   title: Claude DesktopのQuick writeで開発メモを音声入力する前に確認したいこと
   date: '2026-12-19'
+- url: https://qiita.com/suwa_nobu/items/356c5560772f3ec2e644
+  title: Claude にカメラを使うアプリを頼むと、許可はどこで求められるのか
+  date: '2026-12-23'
 ---
 
 
 
 
+
 # Claude Desktop Features
+
+---
+
+## 2026-12-23
+
+### Claude にカメラを使うアプリを頼むと、許可はどこで求められるのか
+
+2026年12月22日にClaudeDevsが発表した、アーティファクトでカメラとマイクが使えるようになった機能の許可確認がどこで出るかを、筆者が実際に検証した記事。手動モードでは作成中にチャット欄で「今回のみ許可」などの確認が出る。自動モードではチャット欄には出ず、アプリ内のボタンを押したときにアプリ上で確認が出た。Chrome自体の確認は一度だけだった。公式投稿では、Web版・デスクトップ版の全プランで使え（Enterpriseはオプトイン）、Opus 5.6は不要とされている。なお、確認時点では更新履歴やヘルプ記事に記載がなかった。
+
+- **ソース**: [Qiita claude](https://qiita.com/suwa_nobu/items/356c5560772f3ec2e644)
+- **重要度**: 6/10
+- **タグ**: 新機能, claude-console, prompt
 
 ---
 

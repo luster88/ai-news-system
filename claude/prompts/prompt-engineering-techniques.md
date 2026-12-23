@@ -6,10 +6,11 @@ tags:
 - claude-api
 - claude-code
 - cowork
+- opus
 - prompt
 - 新機能
 date: '2026-03-27'
-updated: '2026-05-24'
+updated: '2026-12-23'
 sources:
 - url: https://www.reddit.com/r/ClaudeAI/comments/1s4zqeq/one_sentence_that_instantly_improves_any_claude
   title: One sentence that instantly improves any Claude conversation — borrowed from
@@ -34,6 +35,9 @@ sources:
 - url: https://ai-heartland.com/explain/anthropic-prompting-playbook-eval-agent
   title: Anthropicエンジニアが教えるプロンプト設計の実践手法 — eval駆動デバッグからエージェントループまで
   date: '2026-05-24'
+- url: https://the-decoder.com/how-to-prompt-claude-opus-5-6-according-to-anthropics-new-guide
+  title: How to prompt Claude Opus 5.6 according to Anthropic's new guide
+  date: '2026-12-23'
 ---
 
 
@@ -41,7 +45,20 @@ sources:
 
 
 
+
 # Prompt Engineering Techniques
+
+---
+
+## 2026-12-23
+
+### How to prompt Claude Opus 5.6 according to Anthropic's new guide
+
+Anthropicは Claude Opus 5.6 のリリースに合わせて、サンプルプロンプト付きの公式プロンプトガイドを公開した。ガイドでは、成功基準（テスト合格や性能目標など）を明示した大きめのタスクを一度に任せ、達成方法はモデルに委ねることを推奨している。Opus 5.6 は前モデルより作業中の確認を頻繁に行うため、CLAUDE.md に「変更箇所のテストは1回、フルスイートは最後に1回、依頼がない限り再実行やベンチマークはしない」という趣旨のルールを入れて無駄なテスト実行を抑える方法が紹介されている。また、「約60分を目標に」といった時間目標は長いタスクを大幅に高速化するが途中で打ち切られる場合があること、effort 設定はデフォルトの Medium から始め、すぐ検証できるタスクでは Low でも足りること、視覚タスクやコーディングで API を使う開発者にはスケッチやスクリーンショットの直接添付と大きめのトークン予算が推奨されている。
+
+- **ソース**: [The Decoder Claude](https://the-decoder.com/how-to-prompt-claude-opus-5-6-according-to-anthropics-new-guide)
+- **重要度**: 6/10
+- **タグ**: opus, prompt, claude-code
 
 ---
 

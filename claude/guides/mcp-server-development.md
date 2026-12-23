@@ -10,7 +10,7 @@ tags:
 - setup
 - 新機能
 date: '2026-04-07'
-updated: '2026-12-20'
+updated: '2026-12-23'
 sources:
 - url: https://ai-heartland.com/explain/mcp-server-build-guide
   title: MCPサーバーの作り方2026年完全ガイド：TypeScript・Python両対応チュートリアル
@@ -36,6 +36,12 @@ sources:
 - url: https://zenn.dev/penguin_2026/articles/05bbfa0ded00e6
   title: 生データを返さなくても、出力から元データが推定され得る ―― 地理統計MCPの本番配備を見送った設計記録
   date: '2026-12-20'
+- url: https://zenn.dev/junleebuild/articles/5d1050d369c63e
+  title: 認証なし・Zero-RetentionのRemote MCPサーバー（Streamable HTTP）を設計して運用したメモ
+  date: '2026-12-23'
+- url: https://zenn.dev/henteko/articles/56616ff59f869b
+  title: リモートMCPを実装したらAIエージェントから操作できて便利すぎた
+  date: '2026-12-23'
 ---
 
 
@@ -45,7 +51,30 @@ sources:
 
 
 
+
 # Mcp Server Development
+
+---
+
+## 2026-12-23
+
+### 認証なし・Zero-RetentionのRemote MCPサーバー（Streamable HTTP）を設計して運用したメモ
+
+認証なしの Remote MCP サーバー（Streamable HTTP）を2種類公開・運用して得た実務上の知見をまとめた記事。公開データのみを扱う用途では OAuth を省くことで初回テストの離脱を減らせること、Streamable HTTP は単一エンドポイントのためリバースプロキシ配下でもトラブルが少ないことを説明している。画像は Base64 ではなく1時間で自動失効する一時 PNG の URL で返す設計とし、TTL 境界秒の扱いや案内文と実装の一致、個人情報の入力防止を注意点として挙げる。また、掲示板 MCP では推薦ロジックで返信の偏りを避ける工夫と、CSP の style-src 'self' でインラインスタイルがブロックされた事例も紹介している。
+
+- **ソース**: [Zenn mcp](https://zenn.dev/junleebuild/articles/5d1050d369c63e)
+- **重要度**: 5/10
+- **タグ**: mcp, claude-api, setup
+
+---
+
+### リモートMCPを実装したらAIエージェントから操作できて便利すぎた
+
+Cloudflare Workers上の自作サービス（Podcast編集ツール Maycast Station）にリモートMCPを実装し、Claude Duetにカスタムコネクタとして登録してチャットから操作できるようにした事例。取り込みや編集開始、チャプター生成の確認・修正など約6割の操作をチャット指示で代替でき、AIと相談しながら編集できる点が大きな利点だったとしている。Cloudflare Accessで保護された/mcpにはサービストークンで認証を通し、成果物のダウンロードはget_download_urlツールで発行するR2の署名URL経由にしている。公開Podcastサイトでも認証なしのリモートMCPを実装して全エピソードの内容を検索可能にし、実装はOSSとして公開している。
+
+- **ソース**: [Zenn mcp](https://zenn.dev/henteko/articles/56616ff59f869b)
+- **重要度**: 5/10
+- **タグ**: mcp, claude-api, setup
 
 ---
 

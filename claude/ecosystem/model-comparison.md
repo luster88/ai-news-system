@@ -15,7 +15,7 @@ tags:
 - sonnet
 - 新機能
 date: '2026-03-24'
-updated: '2026-12-22'
+updated: '2026-12-23'
 sources:
 - url: https://qiita.com/AI-SKILL-LAB/items/78136cc0ca7a98b624d1
   title: AIコーディングモデルの「正解なき時代」到来 — 2026年3月ベンチマークが教える賢い選び方とマルチモデルルーティング戦略
@@ -111,6 +111,9 @@ sources:
 - url: https://qiita.com/matt_cheegyuu/items/e8f65f15f74048cc98ac
   title: Opus 5.6と5.5に同じ課題を66回解かせて比べた結果
   date: '2026-12-22'
+- url: https://qiita.com/kenji_harada/items/1b089b036d866dac82ff
+  title: Claude Opus 5.6 と Opus 5.5 の違いを実測｜成功数は同じ 18/18、費用の向きは課題で逆
+  date: '2026-12-23'
 ---
 
 
@@ -141,7 +144,30 @@ sources:
 
 
 
+
 # Model Comparison
+
+---
+
+## 2026-12-23
+
+### Claude Opus 5.6 と Opus 5.5 の違いを実測｜成功数は同じ 18/18、費用の向きは課題で逆
+
+Qiitaの個人検証記事で、小さなNode.js課題6件を5つの「モデルとeffortの組」で各3回、計90回解かせた結果を報告している。成功数はどの組も18/18で、性能差は判定できなかった。Opus 5 (high)比では、Opus 5.6 (high)は時間の中央値が0.46倍、API定価換算の費用が0.65倍だった。同じeffort highのOpus 5.6とOpus 5.5では、どちらが安いかが課題ごとに逆転した。Anthropic公式発表の数値とは条件が異なるため、単純比較はできないと注意している。
+
+- **ソース**: [Qiita claude](https://qiita.com/kenji_harada/items/1b089b036d866dac82ff)
+- **重要度**: 4/10
+- **タグ**: opus, claude-code, performance
+
+---
+
+### Claude Opus 5.6 と Opus 5.5 の違いを実測｜成功数は同じ 18/18、費用の向きは課題で逆
+
+Node.js の小課題 6 つを、5 つの「モデルと effort の組」で各 3 回、計 90 回解かせて比較した実測記事。成功数はどの組も 18/18 で、Opus 5.6 と Opus 5.5 の性能差は判定できなかった。Opus 5 (high) と比べると、Opus 5.6 (high) は時間の中央値が 0.46 倍、API 定価換算の費用の中央値が 0.65 倍になった。同じ effort high で Opus 5.6 と Opus 5.5 を比べると、どちらが安いかは課題によって逆になった。Anthropic 公式の発表数値とは条件が異なるため単純比較はできないと注意している。なお本文は途中で切れており、18 回の合計比較以降は未確認。
+
+- **ソース**: [Qiita claudecode](https://qiita.com/kenji_harada/items/1b089b036d866dac82ff)
+- **重要度**: 5/10
+- **タグ**: opus, claude-code, performance
 
 ---
 

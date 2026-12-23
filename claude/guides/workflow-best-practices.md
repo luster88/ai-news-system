@@ -7,12 +7,14 @@ tags:
 - claude-code
 - cowork
 - cursor
+- opus
+- performance
 - prompt
 - setup
 - sonnet
 - 新機能
 date: '2026-05-24'
-updated: '2026-12-09'
+updated: '2026-12-23'
 sources:
 - url: https://qiita.com/y_tsubasa/items/a0213eaad3402d00ed0a
   title: AI と毎日開発していて定着した、地味だけど効く工夫の棚卸し
@@ -41,6 +43,9 @@ sources:
 - url: https://zenn.dev/aiforall/articles/7707e0f3630414
   title: 爆速のAI駆動開発に脳が追いつかない！現場で起きた「脳疲労」を防ぐ実践TIPS
   date: '2026-12-09'
+- url: https://claude.dev/blog/getting-the-most-out-of-opus-5-6
+  title: Getting the most out of Opus 5.6 / claude.dev Blog
+  date: '2026-12-23'
 ---
 
 
@@ -51,7 +56,20 @@ sources:
 
 
 
+
 # Workflow Best Practices
+
+---
+
+## 2026-12-23
+
+### Getting the most out of Opus 5.6 / claude.dev Blog
+
+claude.dev ブログが、新モデル Opus 5.6 を使いこなすための要点を紹介した記事です。Opus 5.5 と比べて、図面やスクリーンショットの読み取り、3D・アニメーション・ゲームなどの視覚系タスク、マウス操作の精度が向上したと述べています。事例として、12枚の修繕図面から入札可能な1ページを作成した例（31項目すべて5回中5回正解）、独自のニューラルネットを訓練して Opus 5.5 製のチェスエンジンに100戦中98勝した例、回路基板の設計変更への対応、144ピースのパズルを5回中5回完走した例を挙げています。一方で確認作業が増えるため、タスクによっては Opus 5.5 より時間がかかり、記事ではその抑え方にも触れています。
+
+- **ソース**: [Hatena Bookmark Claude](https://claude.dev/blog/getting-the-most-out-of-opus-5-6)
+- **重要度**: 7/10
+- **タグ**: opus, 新機能, performance
 
 ---
 

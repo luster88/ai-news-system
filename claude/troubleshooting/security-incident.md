@@ -18,7 +18,7 @@ tags:
 - windows
 - 新機能
 date: '2026-03-31'
-updated: '2026-11-16'
+updated: '2026-12-23'
 sources:
 - url: https://the-decoder.com/anthropic-accidentally-publishes-claude-code-source-code-for-anyone-to-find
   title: Anthropic accidentally publishes Claude Code source code for anyone to find
@@ -81,6 +81,9 @@ sources:
 - url: https://ai-heartland.com/security/cursor-security-incident
   title: Cursor セキュリティインシデントの教訓｜会話の記録に残った鍵から拡張改ざんへ、点検コマンドとスキル
   date: '2026-11-16'
+- url: https://japan.cnet.com/article/35256802
+  title: 「Claude Code」「Codex」の偽スキルが人気1位に Windowsからパスワード盗む
+  date: '2026-12-23'
 ---
 
 
@@ -97,7 +100,20 @@ sources:
 
 
 
+
 # Security Incident
+
+---
+
+## 2026-12-23
+
+### 「Claude Code」「Codex」の偽スキルが人気1位に Windowsからパスワード盗む
+
+AIエージェント向けスキル配布サイト「skills.sh」で、Windowsからブラウザ保存のパスワード、Cookie、暗号資産ウォレットのデータを盗む偽スキルが、24時間の人気ランキングで1位になっていたことをJFrogが公表した。偽スキルは人気の正規スキルと同名で、Claude CodeやCodexなどに不正プログラムの実行を指示する内容だった。surge.shとGitHubを通じて同種のスキルが約9100件配布されたと推定され、インストール回数の水増しも疑われている。Vercelはsurge.sh配布分をランキングと検索から除外し、利用者には配布元URLの照合、該当スキルの削除、感染の恐れがある端末の隔離、パスワードやAPIキーの更新を呼びかけている。
+
+- **ソース**: [Hatena Bookmark Claude](https://japan.cnet.com/article/35256802)
+- **重要度**: 7/10
+- **タグ**: claude-code, windows, cursor
 
 ---
 

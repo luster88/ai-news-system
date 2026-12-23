@@ -15,7 +15,7 @@ tags:
 - sonnet
 - 新機能
 date: '2026-04-11'
-updated: '2026-12-22'
+updated: '2026-12-23'
 sources:
 - url: https://ai-heartland.com/explain/claude-code-best-practice-guide-2026
   title: Claude Codeベストプラクティス完全ガイド2026年版｜使い方・Tips・効率化テクニック集
@@ -110,6 +110,9 @@ sources:
 - url: https://zenn.dev/itoken_lab/articles/always-read-habits-as-skill
   title: 毎回読ませる指示を Skill に移し、CLAUDE.md には1行だけ置いてみた結果
   date: '2026-12-22'
+- url: https://qiita.com/syrsan/items/932fd38ee583e9e19320
+  title: やり直しループでトークンが溶けた話 — 完了条件とルール設計で止めた記録
+  date: '2026-12-23'
 ---
 
 
@@ -138,7 +141,20 @@ sources:
 
 
 
+
 # Claude Code Best Practices
+
+---
+
+## 2026-12-23
+
+### やり直しループでトークンが溶けた話 — 完了条件とルール設計で止めた記録
+
+Claude Codeに作業を任せた際、やり直しループに陥りトークン使用量だけが増えた失敗を、秘書キャラとの対話形式で振り返った記事。原因は「完了条件」と「やり直しの上限」をルールに書いていなかったことだと整理している。対策として、CLAUDE.mdに守るべきルール、任せる・止める・聞き返すの3区分の許可、フックによる強制という3層設計を紹介する。フックは導入後に動作確認し、fail-closedに倒すこと、ルールはCLAUDE.mdに集約してAGENTS.mdとの二重管理を避けることも勧めている。
+
+- **ソース**: [Qiita claude](https://qiita.com/syrsan/items/932fd38ee583e9e19320)
+- **重要度**: 5/10
+- **タグ**: claude-code, performance, prompt
 
 ---
 
