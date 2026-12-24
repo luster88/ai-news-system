@@ -16,7 +16,7 @@ tags:
 - windows
 - 新機能
 date: '2026-03-25'
-updated: '2026-12-21'
+updated: '2026-12-24'
 sources:
 - url: https://zenn.dev/rimon/articles/11a680c4b530ab
   title: 【Claude Codeから画像生成】画像生成MCPを作ってnpmに公開した — Gemini / OpenAI / FLUX対応
@@ -233,6 +233,12 @@ sources:
 - url: https://zenn.dev/chataclaw/articles/17349f24314440
   title: 'LLMに暗算をさせない: 計算、日付、乱数を21個のツールに任せるcalc-mcp'
   date: '2026-12-21'
+- url: https://zenn.dev/hirotaka421/articles/e10b08f3692c6d
+  title: KITE 2.0.1で共有メモリの読み出しを追う — Claude CodeとCodexの境界
+  date: '2026-12-24'
+- url: https://zenn.dev/mizuko_dev/articles/4a9115d18640dd
+  title: AI 駆動開発を回すほど「自分は何ができるのか」が見えなくなるので、判断を自動で残し、選んで公開できる MCP を作った
+  date: '2026-12-24'
 ---
 
 
@@ -296,7 +302,30 @@ sources:
 
 
 
+
 # Mcp Server
+
+---
+
+## 2026-12-24
+
+### KITE 2.0.1で共有メモリの読み出しを追う — Claude CodeとCodexの境界
+
+KITE 2.0.1（2026年12月21日公開）の共有メモリ機能を解説した記事。Claude CodeとCodexなど複数Agent間で作業上の決定を共有するローカルMCPサーバーで、読み出し時にAgent名・プロジェクト・メモの分類や許可を基に share／summary／withhold を判定し、返した範囲を追跡できる。会話保存前の秘密値置換やClaude Code用プラグインによるツール出力の遮断を備える一方、Codex側はフックAPIの制約でモデルが読む前の出力書き換えができない点や、Agent名がOSのプロセス認証の代替にならない点に注意が必要とされる。導入時は架空の設計決定を1件保存し、別Agentから出典付きで取り出せるか確認することが勧められている。
+
+- **ソース**: [Zenn mcp](https://zenn.dev/hirotaka421/articles/e10b08f3692c6d)
+- **重要度**: 4/10
+- **タグ**: mcp, claude-code, setup
+
+---
+
+### AI 駆動開発を回すほど「自分は何ができるのか」が見えなくなるので、判断を自動で残し、選んで公開できる MCP を作った
+
+Claude Code や Codex などの AI 駆動開発で下した「判断」を自動で記録し、選んで公開できるリモート MCP サーバー「Deemus」の紹介記事。Streamable HTTP の MCP と Claude Code / Codex / Antigravity 向けプラグイン（スキル）で動き、作業終了時に記録、設計前にキーワード検索とベクトル検索で過去の判断や却下案を参照する。判断には関わり方（自分で決めた／AI の案を採用した／AI に任せた）と大きさを持たせ、AI の案を採用した判断は本人の採用理由が空欄だと公開できない制約をサーバー側に設けている。複数エージェント間での判断履歴の引き継ぎや、職務経歴での説明材料としての活用も狙う。
+
+- **ソース**: [Zenn mcp](https://zenn.dev/mizuko_dev/articles/4a9115d18640dd)
+- **重要度**: 4/10
+- **タグ**: mcp, claude-code, 新機能
 
 ---
 

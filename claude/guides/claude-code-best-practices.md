@@ -8,6 +8,7 @@ tags:
 - cowork
 - cursor
 - mac
+- mcp
 - opus
 - performance
 - prompt
@@ -15,7 +16,7 @@ tags:
 - sonnet
 - 新機能
 date: '2026-04-11'
-updated: '2026-12-23'
+updated: '2026-12-24'
 sources:
 - url: https://ai-heartland.com/explain/claude-code-best-practice-guide-2026
   title: Claude Codeベストプラクティス完全ガイド2026年版｜使い方・Tips・効率化テクニック集
@@ -113,6 +114,9 @@ sources:
 - url: https://qiita.com/syrsan/items/932fd38ee583e9e19320
   title: やり直しループでトークンが溶けた話 — 完了条件とルール設計で止めた記録
   date: '2026-12-23'
+- url: https://ai-heartland.com/explain/boris-claude-code-usage
+  title: Claude Codeの使い方12選｜作者Boris Chernyが1年で変えたこと
+  date: '2026-12-24'
 ---
 
 
@@ -142,7 +146,20 @@ sources:
 
 
 
+
 # Claude Code Best Practices
+
+---
+
+## 2026-12-24
+
+### Claude Codeの使い方12選｜作者Boris Chernyが1年で変えたこと
+
+Claude Codeの作者Boris Cherny氏が公開した「今のClaude Codeの使い方」12項目を解説した記事です。仕事の95%をProjectsに任せ、作業はクラウドで動かし、許可確認は自動モードに任せるなど、1年前の「タブを並べて自分で見て回る」使い方から変化している点を整理しています。Claudeに自分の仕事を確かめる手段（/verifyやスキル）を渡すことは変わらず重要とされ、編集部の実測では変更後に/verifyを実行すると3回中3回で確認が行われました。Projectsは公開ベータで利用上限に早く達しやすいこと、クラウドのスレッドはフックやMCPの設定を引き継がないこと、Claude TagやCode ReviewはTeam・Enterprise向けであることなどの注意点も示されています。
+
+- **ソース**: [AI Heartland](https://ai-heartland.com/explain/boris-claude-code-usage)
+- **重要度**: 6/10
+- **タグ**: claude-code, 新機能, mcp
 
 ---
 

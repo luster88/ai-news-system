@@ -4,11 +4,12 @@ category: guides
 subcategory: certification-study
 tags:
 - claude-api
+- claude-console
 - prompt
 - setup
 - 新機能
 date: '2026-06-29'
-updated: '2026-11-22'
+updated: '2026-12-24'
 sources:
 - url: https://zenn.dev/yujmatsu/articles/20260629_cca_foundations_02_basics
   title: '【CCA-F学習ログ #2】基礎編：Anthropic Academy のレベル100で土台を固める'
@@ -19,11 +20,27 @@ sources:
 - url: https://qiita.com/Ray_T/items/1eaa0892c3ed5d89300b
   title: 【第19回】ゼロから目指す! CCDV-F合格への道：Claudeでエージェントを作る
   date: '2026-11-22'
+- url: https://zenn.dev/atrae/articles/ef1a196fc8ee7a
+  title: AIを使うなら、Claude Academyの「最初のほう」だけは受けといたほうがよくない？というお話。
+  date: '2026-12-24'
 ---
 
 
 
+
 # Certification Study
+
+---
+
+## 2026-12-24
+
+### AIを使うなら、Claude Academyの「最初のほう」だけは受けといたほうがよくない？というお話。
+
+Atrae のコーポレートエンジニアが、Claude Academy（旧 Anthropic Academy）の入門コース2つを推奨する Zenn 記事。1つは AI Fluency の「4Dフレームワーク」で、プロンプト記述（Description）は4つの力のうち1つにすぎず、任せる判断、出力の検証、最終責任（Diligence）まで含むと説明している。もう1つは AI の4つの性質（次トークン予測・知識・作業記憶・指示追従性）を扱うコースで、長いチャットで性能が落ちる現象やハルシネーションの原因を理解できる。AI Fluency は日本語吹き替えがあり、もう一方は動画が英語のみ。著者は自身も学習途中で、2026年12月時点の公式情報と照らして内容が古くなっていないかも確認している。
+
+- **ソース**: [Zenn claude](https://zenn.dev/atrae/articles/ef1a196fc8ee7a)
+- **重要度**: 4/10
+- **タグ**: prompt, claude-console
 
 ---
 

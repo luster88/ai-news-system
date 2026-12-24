@@ -12,7 +12,7 @@ tags:
 - sonnet
 - 新機能
 date: '2026-04-04'
-updated: '2026-12-14'
+updated: '2026-12-24'
 sources:
 - url: https://qiita.com/lovanaut/items/15fb6f0703f114000b78
   title: ChatGPTやClaudeからFORMLOVAを触り始める最短ガイド
@@ -53,6 +53,12 @@ sources:
 - url: https://takanakahiko.hatenablog.com/entry/2026/12/12/020727
   title: Skills over MCP の話をさせてくれ - takanakahiko’s blog
   date: '2026-12-14'
+- url: https://zenn.dev/nalt/articles/claude-code-skills-over-mcp
+  title: Claude CodeでMCPからスキルを配ってみたら、意外と無視される機能が多かった
+  date: '2026-12-24'
+- url: https://zenn.dev/nocodesolutions/articles/833daaf31495f0
+  title: Skillsは最新ですか？全員に最新版が届くMCPの作り方
+  date: '2026-12-24'
 ---
 
 
@@ -66,7 +72,30 @@ sources:
 
 
 
+
 # Mcp Integration
+
+---
+
+## 2026-12-24
+
+### Claude CodeでMCPからスキルを配ってみたら、意外と無視される機能が多かった
+
+Claude Code の Skills over MCP（MCP サーバー経由での Agent Skills 配信、SEP-2640 準拠、v2.1.331 以降）を、Python 標準ライブラリのみの最小サーバーで macOS の stdio 接続上に実測した記事。ローカルの .claude/skills/ のスキルをそのまま MCP に移すと、エラーを出さずに無視される機能が複数あることを報告している。プロトコルは server/discover での拡張宣言、skills/list によるマニフェスト配信、resources/read での遅延読み込み、SHA-256 と frontmatter のクライアント側検証で構成される。TypeScript SDK では server.connect() を使うとスキルが 0 件になる点や、Python mcp 2.4.0 の mcp[skills] による provisional サポートにも触れている。
+
+- **ソース**: [Zenn mcp](https://zenn.dev/nalt/articles/claude-code-skills-over-mcp)
+- **重要度**: 6/10
+- **タグ**: claude-code, mcp, 新機能
+
+---
+
+### Skillsは最新ですか？全員に最新版が届くMCPの作り方
+
+社内のClaude Code Skillsを、MCPサーバー経由で全員に最新版として配信する構成と作り方を解説した記事。GitHubを正本とし、サーバーが60秒ごとに更新を確認して配信内容を切り替えるため、利用者のpullや再設定は不要になる。Skillsを端末にインストールせず必要な会話で本文を取得する方式で、Claude CodeとCodexの両方で使え、部署ごとの検索候補の出し分けや個人キーによるアクセス停止も可能。一方で自動発動しないため呼び出し方に工夫が必要で、SKILL.mdが端末ローカルのフォルダを前提にしていると配布先で動かない点にも注意が必要と指摘している。リポジトリ・プラグイン・組織スキルなど公式の共有方法との比較や、MCPのSkills拡張（SEP-2640）との違いにも触れている。
+
+- **ソース**: [Zenn mcp](https://zenn.dev/nocodesolutions/articles/833daaf31495f0)
+- **重要度**: 6/10
+- **タグ**: claude-code, mcp, setup
 
 ---
 

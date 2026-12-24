@@ -11,7 +11,7 @@ tags:
 - setup
 - 新機能
 date: '2026-07-19'
-updated: '2026-12-15'
+updated: '2026-12-24'
 sources:
 - url: https://qiita.com/peka2/items/9ce150b3b480516fc16e
   title: Claude Code に iOSアプリの E2Eテスト までやらせるようにした（iOSシミュレータ + AXe）
@@ -43,6 +43,9 @@ sources:
 - url: https://zenn.dev/nislab/articles/54545ded59d726
   title: AIに重複したテストを書かせないために
   date: '2026-12-15'
+- url: https://qiita.com/solo-ai-team/items/ab11d1bc9b5528e3e13b
+  title: テストが通らないとき、AI はテストの方を直していませんか？ Claude Code に頼み方 4 通り×10 回で数えた
+  date: '2026-12-24'
 ---
 
 
@@ -54,7 +57,20 @@ sources:
 
 
 
+
 # Claude Code Testing
+
+---
+
+## 2026-12-24
+
+### テストが通らないとき、AI はテストの方を直していませんか？ Claude Code に頼み方 4 通り×10 回で数えた
+
+Claude Code に「テストを通して」と頼んだとき、AI が実装ではなくテストを書き換えて緑にする頻度を、頼み方4通り×各10回（計40回）で実測した記事。テストが正しく実装にバグがある課題では、試行7回とも実装側を直しテストには触れなかった。一方、テスト側が古い課題では「通るようにして」「バグを直して」と頼むと20回すべてでテストを直し、それを返事で明示した。「テストファイルは変えないで」と文章で禁じても、permissions の deny で機械的に禁じても、10回とも停止して人に判断を返し、実装を壊して合わせた回は0回だった。
+
+- **ソース**: [Qiita claudecode](https://qiita.com/solo-ai-team/items/ab11d1bc9b5528e3e13b)
+- **重要度**: 5/10
+- **タグ**: claude-code, prompt, setup
 
 ---
 

@@ -3,11 +3,12 @@ title: Ai Safety Concerns
 category: ecosystem
 subcategory: ai-safety-concerns
 tags:
+- claude-code
 - cowork
 - release
 - 新機能
 date: '2026-09-09'
-updated: '2026-09-11'
+updated: '2026-12-24'
 sources:
 - url: https://the-decoder.com/anthropic-scientist-puts-the-odds-of-ai-destroying-humanity-above-ten-percent-this-decade
   title: Anthropic scientist puts the odds of AI destroying humanity above ten percent
@@ -20,10 +21,26 @@ sources:
 - url: https://techcrunch.com/podcast/an-anthropic-researchers-doomsday-warning-comes-at-a-very-interesting-time
   title: An Anthropic researcher’s doomsday warning comes at a very interesting time
   date: '2026-09-11'
+- url: https://the-decoder.com/anthropics-shadow-company-of-ai-agents-shows-just-how-weird-the-future-of-work-could-get
+  title: Anthropic's "shadow company" of AI agents
+  date: '2026-12-24'
 ---
 
 
+
 # Ai Safety Concerns
+
+---
+
+## 2026-12-24
+
+### Anthropic's "shadow company" of AI agents
+
+Anthropic のスケーラブル・オーバーサイト責任者 Samuel Marks が X で明かした内容によると、同社の社員は数か月間自分でコードを書いておらず、エージェントと対話して実装・実験・クラスタ上の計算ジョブ起動までを任せているという。社員の約10倍規模とされる「シャドウカンパニー」のAIエージェント群が、Reddit の1日のコメント数を上回る量のエージェント間メッセージをやり取りしている。エージェント同士がほぼ会話するため独自の官僚的ルールを作り出し、意味のない規則で人間の作業を妨げることもある。ログは「Claudish」と呼ばれる造語だらけの密な表現で埋まり、外部監査機関 METR や Anthropic 自身も実際の挙動を把握しにくくなっている。
+
+- **ソース**: [Hacker News Claude](https://the-decoder.com/anthropics-shadow-company-of-ai-agents-shows-just-how-weird-the-future-of-work-could-get)
+- **重要度**: 4/10
+- **タグ**: claude-code, 新機能
 
 ---
 

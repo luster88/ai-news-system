@@ -12,9 +12,10 @@ tags:
 - performance
 - prompt
 - setup
+- sonnet
 - 新機能
 date: '2026-03-29'
-updated: '2026-12-20'
+updated: '2026-12-24'
 sources:
 - url: https://www.reddit.com/r/ClaudeAI/comments/1s6jouf/anthropic_shares_how_to_make_claude_code_better
   title: Anthropic shares how to make Claude code better with a harness
@@ -64,6 +65,9 @@ sources:
 - url: https://qiita.com/joinclass/items/7e1f18970b14205f8134
   title: Claude Code の /fork と /subtask の違いと使い分け — 会話の複製とサブタスク切り出しを所要時間で比べる
   date: '2026-12-20'
+- url: https://zenn.dev/kamomekun/articles/3011fa4f0cfad6
+  title: Claude Code でスクラムを参考にした開発チームを作ってみた
+  date: '2026-12-24'
 ---
 
 
@@ -81,7 +85,20 @@ sources:
 
 
 
+
 # Multi Agent Workflow
+
+---
+
+## 2026-12-24
+
+### Claude Code でスクラムを参考にした開発チームを作ってみた
+
+Claude Code でスクラムを参考に、司令塔（Opus）、実装担当・デザイナー（Sonnet）をそれぞれ別セッションに分けた個人開発チームの構成を紹介する記事。タイムボックスやデイリースクラムは省き、着手条件・完了条件（テスト先行、全テスト通過、判断レポート提出）と振り返りによるワークフロー改善だけを残している。リポジトリ直下と ios/・android/ で起動場所を変え、CLAUDE.md の階層読み込みでコンテキストを分離する点や、司令塔が差分を受け入れ条件と照合してレビューし、レポートに追記する運用が具体的に説明されている。実装担当はスプリントごとに新セッションとし、学びはルールやスキル、CLAUDE.md に蓄積する。
+
+- **ソース**: [Zenn claude](https://zenn.dev/kamomekun/articles/3011fa4f0cfad6)
+- **重要度**: 5/10
+- **タグ**: claude-code, opus, sonnet
 
 ---
 

@@ -15,7 +15,7 @@ tags:
 - sonnet
 - 新機能
 date: '2026-04-07'
-updated: '2026-11-16'
+updated: '2026-12-24'
 sources:
 - url: https://zenn.dev/analysis/articles/thought-analyzer-agents-md
   title: コンテキストファイルは、エージェントを賢くしない ── AGENTS.mdの効果を初めて測った研究
@@ -56,6 +56,9 @@ sources:
 - url: https://qiita.com/sha44444/items/48cf2d6b82b16a99dd79
   title: AIエージェントを部下として並列に回す：指示書チェック項目
   date: '2026-11-16'
+- url: https://qiita.com/folkbench/items/83768e67df68bc862f1e
+  title: 強いモデルほどプロンプトは短く書く：Claude Opus 5.6 と複数機関の実測ガイド
+  date: '2026-12-24'
 ---
 
 
@@ -70,7 +73,20 @@ sources:
 
 
 
+
 # Prompt Engineering
+
+---
+
+## 2026-12-24
+
+### 強いモデルほどプロンプトは短く書く：Claude Opus 5.6 と複数機関の実測ガイド
+
+Folkbench 公式リサーチの日本語版転載記事。Microsoft Research Freehand、ETH Zurich、Hatchery、Vercel、Anthropic など複数機関の実測を統合し、同じ足場（Harness）が軽量モデルでは加点する一方、最先端モデルでは逆効果になると主張する。200語のプロンプトと単一 Bash ツールという極簡構成は最先端11条件で平均+5.1点、コスト45〜49%減だったとする。LLM 生成の AGENTS.md はコスト+20%超・成功率-3%、Claude Code のシステムプロンプトを80%超削減しても評価は低下しなかったと報告している。Opus 5.6 のベンチマーク結果や独自 Harness で確認すべき6変更点（max_tokens、圧縮予算、thinking 返送時の履歴変更禁止など）にも触れているが、数値や型番は未検証の二次情報で、本文も途中で切れている。
+
+- **ソース**: [Qiita claude](https://qiita.com/folkbench/items/83768e67df68bc862f1e)
+- **重要度**: 5/10
+- **タグ**: prompt, opus, claude-code
 
 ---
 

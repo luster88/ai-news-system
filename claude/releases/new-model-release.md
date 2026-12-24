@@ -11,7 +11,7 @@ tags:
 - sonnet
 - 新機能
 date: '2026-06-12'
-updated: '2026-12-23'
+updated: '2026-12-24'
 sources:
 - url: https://www.anthropic.com/news/claude-fable-5-mythos-5
   title: Claude Fable 5 and Claude Mythos 5 Announcements Jun 9, 2026 Our next generation
@@ -50,13 +50,39 @@ sources:
 - url: https://zenn.dev/ai_kowaza_lab/articles/fc3eefd7c366f6
   title: Claude 5.6が出た ― 一般ユーザーに関係ある変更だけ、3点
   date: '2026-12-23'
+- url: https://qiita.com/sakutto-panda/items/b2f1cbd84a28bae2b3a3
+  title: 【2026/12/21】Claude Opus 5.6・Sonnet 5.6リリース——価格据え置き、危険な依頼は旧モデルに回す新方式
+  date: '2026-12-24'
 ---
 
 
 
 
 
+
 # New Model Release
+
+---
+
+## 2026-12-24
+
+### 【2026/12/21】Claude Opus 5.6・Sonnet 5.6リリース——価格据え置き、危険な依頼は旧モデルに回す新方式
+
+2026年12月21日、Anthropic が Claude Opus 5.6 と Sonnet 5.6 を同時に公開した。価格は 5.5 と同じ（Opus は入力$4/出力$20、Sonnet は$2/$10 per MTok）で、FrontierCode 2.0 は Opus 5.5 の47.3%から57.6%へ向上し、Medium effort 同士でも31%→56%とコスト効率が改善した。生物・暗号・LLM事前学習研究に関する依頼は、分類器が検出して旧モデル（Opus 5.5 / Opus 5 / Sonnet 5.5）に回す新方式の安全策が導入された。Claude Code 2.1.354 では opus と sonnet が 5.6 を指すようになり、Sonnet 5.6 は claude.ai の Free プランのデフォルトとなった。API では Opus 5.6 に30日のデータ保持が必須となり、ZDR対象外の組織では400エラー（Google運用版は403）になる点に注意が必要。
+
+- **ソース**: [Qiita claude](https://qiita.com/sakutto-panda/items/b2f1cbd84a28bae2b3a3)
+- **重要度**: 10/10
+- **タグ**: opus, sonnet, pricing
+
+---
+
+### 【2026/12/21】Claude Opus 5.6・Sonnet 5.6リリース——価格据え置き、危険な依頼は旧モデルに回す新方式
+
+2026年12月21日、Anthropic が Claude Opus 5.6 と Sonnet 5.6 を同時リリースした。価格は 5.5 と同じ（Opus 入力$4/出力$20、Sonnet $2/$10 per MTok）で、FrontierCode 2.0 は Opus 5.5 の 47.3% から 57.6% に向上し、Medium effort 同士ではコストも下がっている。生物・暗号・LLM事前学習研究に関わる依頼は分類器が検出して旧モデル（Opus 5.5 / Opus 5 / Sonnet 5.5）に回す新方式が導入され、Sonnet 5.6 は claude.ai の Free プランのデフォルトになった。Opus 5.6 は API で30日のデータ保持が必須（ZDR 対象外は 400 エラー）で、Claude Code 2.1.354 では opus/sonnet が 5.6 を指し、12月21日〜1月3日は有料プランの利用上限が最大2倍になる。
+
+- **ソース**: [Qiita claudecode](https://qiita.com/sakutto-panda/items/b2f1cbd84a28bae2b3a3)
+- **重要度**: 10/10
+- **タグ**: opus, sonnet, release
 
 ---
 

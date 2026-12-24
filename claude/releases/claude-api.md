@@ -14,7 +14,7 @@ tags:
 - sonnet
 - 新機能
 date: '2026-04-08'
-updated: '2026-12-23'
+updated: '2026-12-24'
 sources:
 - url: https://www.reddit.com/r/ClaudeAI/comments/1sfzcyk/official_anthropic_introduces_claude_managed
   title: 'Official: Anthropic introduces Claude Managed Agents, everything you need
@@ -168,6 +168,9 @@ sources:
 - url: https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.25.0
   title: v2.25.0
   date: '2026-12-23'
+- url: https://www.notebookcheck.net/Anthropic-announces-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html
+  title: Claude 5.6 kills guaranteed JSON outputs and bills you when it fails
+  date: '2026-12-24'
 ---
 
 
@@ -203,7 +206,20 @@ sources:
 
 
 
+
 # Claude Api
+
+---
+
+## 2026-12-24
+
+### Claude 5.6 kills guaranteed JSON outputs and bills you when it fails
+
+Anthropic が Structured Outputs のドキュメントを静かに更新し、Claude 5.5 より後のモデル（Claude 5.6 など）ではスキーマに合致した JSON 出力が保証されなくなると警告したと報じる記事。スキーマ違反が起きても API は成功として返し、内部に "schema_enforcement_failed" フラグを入れるだけで、空の応答・不完全な JSON・tool call の欠落が起こり得る。公式 SDK は自動リトライもエラー表面化もしないため、開発者が出力を手動で検査する必要がある。失敗した応答にも課金され、バッチで「succeeded」と表示されるものも対象で、内部生成された非表示トークンも課金と max_tokens の消費に含まれるため、max_tokens を約2倍にすることが推奨されている。Claude 5.5、Fable 5.2、Mythos Preview は影響を受けない。
+
+- **ソース**: [Hacker News Claude](https://www.notebookcheck.net/Anthropic-announces-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html)
+- **重要度**: 8/10
+- **タグ**: claude-api, pricing, 新機能
 
 ---
 

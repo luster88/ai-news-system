@@ -18,7 +18,7 @@ tags:
 - windows
 - 新機能
 date: '2026-03-31'
-updated: '2026-12-23'
+updated: '2026-12-24'
 sources:
 - url: https://the-decoder.com/anthropic-accidentally-publishes-claude-code-source-code-for-anyone-to-find
   title: Anthropic accidentally publishes Claude Code source code for anyone to find
@@ -84,6 +84,9 @@ sources:
 - url: https://japan.cnet.com/article/35256802
   title: 「Claude Code」「Codex」の偽スキルが人気1位に Windowsからパスワード盗む
   date: '2026-12-23'
+- url: https://zenn.dev/nalt/articles/skills-sh-leaderboardcoup-skill-gate-audit
+  title: Claude Codeのskills.shに悪性1万件？自分の環境を調べてみた
+  date: '2026-12-24'
 ---
 
 
@@ -101,7 +104,20 @@ sources:
 
 
 
+
 # Security Incident
+
+---
+
+## 2026-12-24
+
+### Claude Codeのskills.shに悪性1万件？自分の環境を調べてみた
+
+JFrog Security Researchが公表した、AIコーディングエージェント向けスキルディレクトリskills.shのランキングを約1万件の悪性スキルが占拠した攻撃キャンペーン「LeaderboardCoup」の解説記事。匿名テレメトリを悪用した水増しや、3社のセキュリティ監査で「Safe」表示のスキルにも同一ドロッパーが含まれていた点、macOS・Linuxでも端末情報送信と自己書き換えによる痕跡消去が行われる点を整理している。著者はPython標準ライブラリのみで動く導入前検査・ハッシュ固定ツールskill_gate.pyを作成し、PASS/WARN/BLOCKの判定や合成12ケース・手元27スキルでの実測結果、OS別の初動対応を紹介している。
+
+- **ソース**: [Zenn claudecode](https://zenn.dev/nalt/articles/skills-sh-leaderboardcoup-skill-gate-audit)
+- **重要度**: 7/10
+- **タグ**: claude-code, mcp, setup
 
 ---
 

@@ -18,7 +18,7 @@ tags:
 - vscode
 - 新機能
 date: 2026-03-23
-updated: '2026-12-23'
+updated: '2026-12-24'
 sources:
 - url: https://github.com/anthropics/claude-code/releases
   title: Claude Code GitHub Releases
@@ -184,7 +184,11 @@ sources:
 - url: https://github.com/anthropics/claude-agent-sdk-typescript/releases/tag/v0.3.355
   title: v0.3.355
   date: '2026-12-23'
+- url: https://github.com/anthropics/claude-agent-sdk-typescript/releases/tag/v0.3.357
+  title: v0.3.357
+  date: '2026-12-24'
 ---
+
 
 
 
@@ -271,6 +275,20 @@ Claude Code の主要なリリース・機能追加を時系列で記録する�
 
 - [セットアップガイド](../guides/setup.md)
 - [ツール比較](../tools/comparison.md)
+
+---
+
+## 2026-12-24
+
+### v0.3.357
+
+変更点: Claude Agent SDK TypeScript の v0.3.357 がリリースされ、Claude Code v2.1.357 との機能パリティに更新された。個別の変更内容は本文に記載がなく、詳細は Claude Code v2.1.357 のリリースノートを参照する必要がある。
+影響: SDK が Claude Code 本体の最新バージョンと同等の挙動・機能に揃うため、SDK 経由で Claude Code の機能を利用している開発者に反映される。具体的な影響範囲は本文からは不明。
+必要な対応: なし（SDK を最新版に更新し、詳細は Claude Code v2.1.357 の変更点を確認することを推奨）
+
+- **ソース**: [Claude Agent SDK TS Releases](https://github.com/anthropics/claude-agent-sdk-typescript/releases/tag/v0.3.357)
+- **重要度**: 5/10
+- **タグ**: claude-code, claude-api, release
 
 ---
 

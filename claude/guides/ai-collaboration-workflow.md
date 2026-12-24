@@ -7,8 +7,9 @@ tags:
 - cowork
 - prompt
 - sonnet
+- 新機能
 date: '2026-04-30'
-updated: '2026-09-17'
+updated: '2026-12-24'
 sources:
 - url: https://qiita.com/shii__zuk2/items/5136f104d6184e8852a3
   title: 田舎の学習塾のWebサイトをAI 3強（Claude/Gemini/Codex）でフルリニューアルを試みた！
@@ -19,11 +20,27 @@ sources:
 - url: https://zenn.dev/hinaridake/articles/ai-development-boundary
   title: AI に任せた所、自分で握った所 — 個人開発6本で見えた「線引き」 | 意思決定ログ
   date: '2026-09-17'
+- url: https://zenn.dev/litalico/articles/524f0c5ddee605
+  title: デザイナーとの相談の場を、Claude のアーティファクトにしたら捗った話
+  date: '2026-12-24'
 ---
 
 
 
+
 # Ai Collaboration Workflow
+
+---
+
+## 2026-12-24
+
+### デザイナーとの相談の場を、Claude のアーティファクトにしたら捗った話
+
+業務Webシステムの開発で、実装担当者とデザイナーの相談の場を Claude のアーティファクト（社内限定で共有できる HTML ページ）にまとめた事例。200超の相談項目を Storybook 風の左右分割UIで一覧化し、デザイナーの返事状態（OK・要修正など）の確認や #i084 のようなハッシュリンクでの直接遷移を可能にしている。仮の形を見た目付きで載せてたたき台にし、PR や issue にリンクを添えることで散在していた相談を集約できた。デザイナーも Claude Code を使っているため、双方向に提案できる場として機能している。
+
+- **ソース**: [Zenn claude](https://zenn.dev/litalico/articles/524f0c5ddee605)
+- **重要度**: 5/10
+- **タグ**: claude-code, 新機能, prompt
 
 ---
 

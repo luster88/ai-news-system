@@ -11,7 +11,7 @@ tags:
 - vscode
 - 新機能
 date: '2026-04-12'
-updated: '2026-11-04'
+updated: '2026-12-24'
 sources:
 - url: https://ai-heartland.com/explain/last30days-skill-guide
   title: last30days-skill完全ガイド｜Reddit・X・YouTube横断AIリサーチスキルの使い方2026年版
@@ -64,6 +64,9 @@ sources:
 - url: https://qiita.com/290oss/items/d175ab396601e144d5d5
   title: Claude Codeが/clearで全部忘れる問題。claude-memで記憶を持たせる前に知っておきたい4つのこと
   date: '2026-11-04'
+- url: https://zenn.dev/adjaper/articles/7876d2c69859e3
+  title: Anthropic純正プラグイン全41件 ざっくり解説 2026.12.24
+  date: '2026-12-24'
 ---
 
 
@@ -82,7 +85,20 @@ sources:
 
 
 
+
 # Claude Code Plugins
+
+---
+
+## 2026-12-24
+
+### Anthropic純正プラグイン全41件 ざっくり解説 2026.12.24
+
+Anthropic純正のClaude Codeプラグイン全41件のうち、本文で紹介された約32件を機能別にまとめた解説記事。開発支援系ではagent-sdk-dev、mcp-server-dev、plugin-dev、skill-creator、hookifyなど、コード品質系ではcode-review、code-simplifier、pr-review-toolkit、claude-securityなどを紹介している。このほかpyright-lsp、rust-analyzer-lspといった言語サーバー連携、explanatory-output-styleなどの出力スタイル、session-reportやreceiptsといった可視化・レポート系も取り上げる。導入するプラグインを選ぶ際の一覧として役立つ。
+
+- **ソース**: [Zenn claudecode](https://zenn.dev/adjaper/articles/7876d2c69859e3)
+- **重要度**: 6/10
+- **タグ**: claude-code, mcp, 新機能
 
 ---
 
