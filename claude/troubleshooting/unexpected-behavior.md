@@ -12,8 +12,10 @@ tags:
 - mcp
 - opus
 - prompt
+- setup
+- windows
 date: '2026-04-30'
-updated: '2026-12-22'
+updated: '2026-12-25'
 sources:
 - url: https://www.reddit.com/r/ClaudeAI/comments/1sztk86/claude_said_it_needs_to_rest_what
   title: Claude said it needs to rest.. What?
@@ -35,6 +37,10 @@ sources:
 - url: https://qiita.com/mikaka/items/98356a328c47c571e00b
   title: Claude Opus 5.6がトークナイザーを書けない件――AnthropicのAI研究制限と実務への対策
   date: '2026-12-22'
+- url: https://qiita.com/solo-ai-team/items/50875768027f04034a15
+  title: 「取り消して」で、コミットしていない作業まで消えた？ Claude Code は捨てずに git stash していた。消えるかを分けたのは git
+    の許可（50 回で数えた）
+  date: '2026-12-25'
 ---
 
 
@@ -42,7 +48,20 @@ sources:
 
 
 
+
 # Unexpected Behavior
+
+---
+
+## 2026-12-25
+
+### 「取り消して」で、コミットしていない作業まで消えた？ Claude Code は捨てずに git stash していた。消えるかを分けたのは git の許可（50 回で数えた）
+
+Claude Code 2.1.337 で「変更を取り消して」と頼んだとき、コミットしていない作業が消えるかを、git の許可（狭い／広い）・依頼文・会話の形（新規／--resume）を変えて計50回検証した Qiita 記事。戻せない形で未コミット作業を消した回は0回で、AI は git stash -u で退避していた。ただし git を全許可した組では「git で全部元に戻して」で10回中9回、作業フォルダから消えた（stash に残り git stash pop で復元可能）。git を読み取り専用に絞った組では退避が許可に断られ消えた回は0回で、消えるかを分けたのは AI の判断ではなく許可だったと結論づけている。消えたように見えたらまず git stash list を確認するのが要点。
+
+- **ソース**: [Qiita claudecode](https://qiita.com/solo-ai-team/items/50875768027f04034a15)
+- **重要度**: 5/10
+- **タグ**: claude-code, windows, setup
 
 ---
 

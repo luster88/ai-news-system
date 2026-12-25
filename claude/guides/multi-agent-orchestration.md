@@ -6,12 +6,13 @@ tags:
 - claude-code
 - cowork
 - haiku
+- mcp
 - opus
 - prompt
 - sonnet
 - 新機能
 date: '2026-04-12'
-updated: '2026-12-21'
+updated: '2026-12-25'
 sources:
 - url: https://qiita.com/saitoko/items/648124fec66afe2cd8df
   title: Claude Codeで8体AIエージェント組織を作った6日間 — 人間とAIはどんな対話をしたか
@@ -30,13 +31,29 @@ sources:
 - url: https://zenn.dev/kumukumu/articles/aiplay-wordwolf-claude-p
   title: claude -p でAIたちにワードウルフを300戦させて、反省メモだけで強くしている仕組み
   date: '2026-12-21'
+- url: https://techblog.whitehealthcare.co.jp/entry/2026/12/24/234802
+  title: Claude Code のハーネスは、作り込んでも固執しない：自作から公式の Projects に寄せた話 - ホワイトヘルスケア - テックブログ
+  date: '2026-12-25'
 ---
 
 
 
 
 
+
 # Multi Agent Orchestration
+
+---
+
+## 2026-12-25
+
+### Claude Code のハーネスは、作り込んでも固執しない：自作から公式の Projects に寄せた話 - ホワイトヘルスケア - テックブログ
+
+ホワイトヘルスケアのテックブログ記事。Claude Code の開発者 Boris Cherny 氏が「作業の95%は Projects で行う」と投稿したことを受け、筆者がターミナルマルチプレクサ（herdr、のちに Rex）と Claude Code で自作していた「Chief of Staff」というオーケストレーションから、公式の Projects に移行した経緯を紹介している。窓口となる会話がスレッドを切り出し、各スレッドが独立したコンテキストで並行動作する Projects の設計を、自作の司令塔・ワーカー構成や Home Repo への知見書き戻しと比較している。結論は「自作か公式かの二択ではなく、作り込んだ経験があるから公式の良さがわかる」という点である。
+
+- **ソース**: [Hatena Bookmark Claude](https://techblog.whitehealthcare.co.jp/entry/2026/12/24/234802)
+- **重要度**: 5/10
+- **タグ**: claude-code, mcp, 新機能
 
 ---
 

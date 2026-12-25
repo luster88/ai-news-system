@@ -13,7 +13,7 @@ tags:
 - setup
 - 新機能
 date: '2026-03-28'
-updated: '2026-12-22'
+updated: '2026-12-25'
 sources:
 - url: https://qiita.com/kenji_harada/items/58b8dbb395199bbe9f1e
   title: Claude Codeで「AI同士の会話」によるブログ自動生成システムを作ってみた
@@ -169,6 +169,10 @@ sources:
 - url: https://zenn.dev/takajack/articles/5aee0d898d58f4
   title: Claude Code の /goal は待ち時間のある仕事に向かない。スケジュール実行と「承認の範囲」で回すようにした
   date: '2026-12-22'
+- url: https://tech.smarthr.jp/entry/2026/12/22/160640
+  title: マニュアルテストをClaude CodeがE2Eで実施する —— テストスイートのURLを渡すだけで、結果の記録まで - SmartHR Tech
+    Blog
+  date: '2026-12-25'
 ---
 
 
@@ -215,7 +219,20 @@ sources:
 
 
 
+
 # Claude Code Automation
+
+---
+
+## 2026-12-25
+
+### マニュアルテストをClaude CodeがE2Eで実施する —— テストスイートのURLを渡すだけで、結果の記録まで - SmartHR Tech Blog
+
+SmartHRのエンジニアが、Notionにまとめたテストスイートの URL を渡すだけで、Claude Code がテストケースを読み込み、E2E テスト（Playwright）を書いて実行し、結果を Notion に記録する仕組みを構築した事例。仕組みは Skills と Notion MCP サーバーで構成され、Claude Code のクラウド環境で動作する。ブラウザを直接操作させず E2E テストコードを書かせることで、判定根拠が残る、同じ確認を繰り返せる、既存の PageObject 資産を使える、という利点を得ている。背景には、マニュアルテストに時間がかかることと、人の手が空くまでコードレビューに進めないという課題があった。
+
+- **ソース**: [Hatena Bookmark Claude](https://tech.smarthr.jp/entry/2026/12/22/160640)
+- **重要度**: 6/10
+- **タグ**: claude-code, mcp, 新機能
 
 ---
 

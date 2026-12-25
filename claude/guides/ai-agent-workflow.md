@@ -11,7 +11,7 @@ tags:
 - setup
 - 新機能
 date: '2026-06-15'
-updated: '2026-10-10'
+updated: '2026-12-25'
 sources:
 - url: https://zenn.dev/gto_cto/articles/48fbf279efc43f
   title: Claude CodeとCodexを並列稼働したら競合祭りになったので、AI専用ロックファイルを作った
@@ -34,6 +34,9 @@ sources:
 - url: https://qiita.com/sescore/items/1f5faa0bc45f4cbf5069
   title: OpenClaw×Claude Code連携実践|記憶と実行を分離するAI開発フロー
   date: '2026-10-10'
+- url: https://qiita.com/ruih8gta/items/f27bc59678107cae0d4c
+  title: 画像生成はClaudeCodeにCodexを呼ばせた方が上手くいった
+  date: '2026-12-25'
 ---
 
 
@@ -42,7 +45,20 @@ sources:
 
 
 
+
 # Ai Agent Workflow
+
+---
+
+## 2026-12-25
+
+### 画像生成はClaudeCodeにCodexを呼ばせた方が上手くいった
+
+Claudeは画像を読めるが描けないため、妖怪図鑑サイトの挿絵生成をClaude Codeから`codex exec`でCodexに任せる構成を紹介した記事。Claude Codeが伝承や画風の要点と参照画像を標準入力で渡し、依頼文の先頭に`$imagegen`と書くとCodexの画像生成スキルが読み込まれる。出力の`--json`から`thread_id`を取得して`~/.codex/generated_images/<thread_id>/`の画像を回収し、既存の挿絵と並べて比較したうえで図鑑に登録している。Canvaコネクターでは既存挿絵と画風が合わなかったが、この構成で品質が上がった。一方で、Codexの画像生成はChatGPTのFreeプランでは使えず課金が必要な点が課題として挙げられている。
+
+- **ソース**: [Qiita claudecode](https://qiita.com/ruih8gta/items/f27bc59678107cae0d4c)
+- **重要度**: 4/10
+- **タグ**: claude-code, setup, prompt
 
 ---
 

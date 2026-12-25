@@ -8,10 +8,11 @@ tags:
 - cowork
 - mcp
 - prompt
+- setup
 - sonnet
 - 新機能
 date: '2026-03-31'
-updated: '2026-12-14'
+updated: '2026-12-25'
 sources:
 - url: https://zenn.dev/whipea/articles/e63135d29f8e1f
   title: Claude Codeに課金してみたので、無料プランのAIで作った日記アプリのコードを本気レビューしてもらった
@@ -43,6 +44,9 @@ sources:
 - url: https://speakerdeck.com/tonkotsuboy_com/index-024f6081-d8bb-42a4-9b5c-49b2815a5868
   title: Claude Codeが作る大量のPRを人間が理解しレビューするための試行錯誤
   date: '2026-12-14'
+- url: https://qiita.com/murzim/items/4e31dc829a676eaf8c63
+  title: 名探偵Codex〜Claude Codeが書いたコードをレビューさせるたびに、事件が起きる〜
+  date: '2026-12-25'
 ---
 
 
@@ -53,7 +57,20 @@ sources:
 
 
 
+
 # Code Review Workflow
+
+---
+
+## 2026-12-25
+
+### 名探偵Codex〜Claude Codeが書いたコードをレビューさせるたびに、事件が起きる〜
+
+Claude Codeが書いたコードをOpenAIのCodexにレビューさせる方法と、その実例を探偵物語風に紹介するQiita記事。`codex review --uncommitted` や `--sandbox read-only` の使い方、公式プラグイン `/codex:review` の更新停止状況（Issue 22件中返信は2件）を解説している。実例として、`new Date('2026-12-31')` がUTC解釈になり日本時間の最終日に期限切れになるバグや、Supabaseの insert() に select() を付けるとRLSのSELECTポリシーで42501エラーになる問題を、テストをすり抜けた状態で検出できた。1本のPRで13回呼び、修正コミットが19個になった失敗談も含む。
+
+- **ソース**: [Qiita claude](https://qiita.com/murzim/items/4e31dc829a676eaf8c63)
+- **重要度**: 5/10
+- **タグ**: claude-code, prompt, setup
 
 ---
 

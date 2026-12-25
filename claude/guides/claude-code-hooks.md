@@ -14,7 +14,7 @@ tags:
 - windows
 - 新機能
 date: '2026-03-23'
-updated: '2026-12-22'
+updated: '2026-12-25'
 sources:
 - url: https://qiita.com/pro-tein/items/49e5dbec705c3497dd51
   title: 【Claude Code】Hooks機能でデスクトップ通知を設定してみた
@@ -107,6 +107,15 @@ sources:
 - url: https://zenn.dev/ai_jikogakari/articles/f3564688ac0494
   title: Claude Code の rm -rf と git push --force を、実行前に PreToolUse フックで止める
   date: '2026-12-22'
+- url: https://qiita.com/F-Nishida/items/6c71b4060f46bb8d5977
+  title: Claude Code に「毎回やっておいて」と頼んでも続かないので、フック・スキル・許可設定など12個の名前で頼み分ける（設定例を動かして確認）
+  date: '2026-12-25'
+- url: https://zenn.dev/bestaitools/articles/190ce7eb49db96
+  title: AIエージェントのmainへのpushを止める設定を、22通りのgit pushで試した結果
+  date: '2026-12-25'
+- url: https://dev.classmethod.jp/articles/ai-output-kipple
+  title: AIの出力を「キップル」にしないために
+  date: '2026-12-25'
 ---
 
 
@@ -135,7 +144,40 @@ sources:
 
 
 
+
 # Claude Code Hooks
+
+---
+
+## 2026-12-25
+
+### Claude Code に「毎回やっておいて」と頼んでも続かないので、フック・スキル・許可設定など12個の名前で頼み分ける（設定例を動かして確認）
+
+Claude Code に「毎回やっておいて」と会話で頼んでも次の会話には残らないため、フック・スキル・permissions・CLAUDE.md・.claude/rules など12個の仕組みの名前で頼み分ける方法を、困りごと別の表で整理した記事。破られると困る決まりはフックか permissions の deny、なるべく守ってほしいものは CLAUDE.md、特定ファイル限定なら .claude/rules という使い分けを示す。Claude Code 2.1.319（Mac）で、整形・削除防止・通知などの設定例を claude -p で実際に動かして確認している。exit 2 で止める際の標準エラー出力は Claude に届く点、未信頼フォルダでは allow が無視される点、rm 検知の正規表現の限界なども検証結果として紹介している。
+
+- **ソース**: [Qiita claude](https://qiita.com/F-Nishida/items/6c71b4060f46bb8d5977)
+- **重要度**: 6/10
+- **タグ**: claude-code, setup, mac
+
+---
+
+### AIエージェントのmainへのpushを止める設定を、22通りのgit pushで試した結果
+
+Claude Codeの PreToolUse フックで、AIエージェントによる main ブランチへの git push を防ぐ設定を、22通りの push コマンドで実機検証した記事。単純な正規表現では main を書き換えた16個のうち10個が素通りし、無害な fix/main-menu は誤って止めてしまった。そこで「main 以外の push は人に確認」とする設定に変えると、すり抜けは1個に減った。さらに git の pre-push フックでは15/16、サーバー側の pre-receive フックやGitHubのブランチ保護では16/16を阻止できた。本気で main を守るならブランチ保護を最優先にすべきだと結論している。
+
+- **ソース**: [Zenn claudecode](https://zenn.dev/bestaitools/articles/190ce7eb49db96)
+- **重要度**: 6/10
+- **タグ**: claude-code, setup, mac
+
+---
+
+### AIの出力を「キップル」にしないために
+
+AIの出力が次のAIの入力になることで、根拠のない推論が前提として積み重なる「キップル」化の問題を整理した記事。対策として、人が確認したファイルだけをAIに読ませる場所に置くこと、基準が見つからない場合は修正せず報告して止まるよう指示すること、不要な出力を捨てること、を挙げている。さらに Claude Code の hooks を使い、SessionStart で確認済みガイドラインを渡し、PreToolUse で確認済みの置き場所への編集を止める仕組み化を提案している。効果は測定していないと断った上での、実践的な運用の考え方である。
+
+- **ソース**: [DevelopersIO claude-code](https://dev.classmethod.jp/articles/ai-output-kipple)
+- **重要度**: 5/10
+- **タグ**: claude-code, prompt, 新機能
 
 ---
 

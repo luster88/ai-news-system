@@ -16,7 +16,7 @@ tags:
 - sonnet
 - 新機能
 date: '2026-04-11'
-updated: '2026-12-24'
+updated: '2026-12-25'
 sources:
 - url: https://ai-heartland.com/explain/claude-code-best-practice-guide-2026
   title: Claude Codeベストプラクティス完全ガイド2026年版｜使い方・Tips・効率化テクニック集
@@ -117,6 +117,9 @@ sources:
 - url: https://ai-heartland.com/explain/boris-claude-code-usage
   title: Claude Codeの使い方12選｜作者Boris Chernyが1年で変えたこと
   date: '2026-12-24'
+- url: https://zenn.dev/rusubankobo/articles/8a3a9bab58d45b
+  title: 「違反なし」の図が崩れていた話：AIのチェックは何を見ていないか
+  date: '2026-12-25'
 ---
 
 
@@ -147,7 +150,20 @@ sources:
 
 
 
+
 # Claude Code Best Practices
+
+---
+
+## 2026-12-25
+
+### 「違反なし」の図が崩れていた話：AIのチェックは何を見ていないか
+
+Claude Codeに副業作業の大半を任せている筆者が、図の重なりチェックが毎回「違反なし」と報告していたのに、実際の図では矢印がつぶれ文字が箱からはみ出していた失敗を紹介している。原因は、チェックに登録していたのが絵の部品だけで、矢印・線・見出し・文字が未登録だったことと、矢印の形を見る規則がなかったことである。「違反なし」は「図に問題がない」ではなく「登録した部品どうしは重なっていない」という意味でしかなかった。対策として、チェック結果の報告時に検査した範囲(ファイル・項目)と未検査のものを併記させる決まりを提案している。反映確認の文字列が旧版にも含まれていた例や、指摘された穴だけをふさいで同種の穴を探さなかった例も挙げ、チェックが何を見ているかを知る重要性を述べている。
+
+- **ソース**: [Zenn claudecode](https://zenn.dev/rusubankobo/articles/8a3a9bab58d45b)
+- **重要度**: 4/10
+- **タグ**: claude-code, prompt
 
 ---
 

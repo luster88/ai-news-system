@@ -20,7 +20,7 @@ tags:
 - windows
 - 新機能
 date: '2026-03-26'
-updated: '2026-12-20'
+updated: '2026-12-25'
 sources:
 - url: https://qiita.com/tatematsu-k/items/ac8a83b09b2aa17416c6
   title: claudecodeを使ってAIドリブン開発をする前に読みたかった
@@ -520,6 +520,12 @@ sources:
 - url: https://zenn.dev/yutaro1031/articles/claude-code-meta-repository
   title: 複数リポジトリのチームで、Claude Code の起点を「メタリポジトリ」に一元化する
   date: '2026-12-20'
+- url: https://zenn.dev/cvl/articles/claude-3d-builds
+  title: Claude 3D Build使ってみた
+  date: '2026-12-25'
+- url: https://dev.classmethod.jp/articles/usagi_claude
+  title: 実装をしないデザイナーは、どちらが最適？Claude Code or claude.aiの使い分けを考えた
+  date: '2026-12-25'
 ---
 
 
@@ -647,7 +653,30 @@ sources:
 
 
 
+
 # Claude Code Workflow
+
+---
+
+## 2026-12-25
+
+### Claude 3D Build使ってみた
+
+Zenn の記事で、2026年12月21日にベータ公開された「Claude 3D Builds」を試した体験談。文章で依頼するだけで Claude が部品を設計し、ブラウザ上で動かして試せる 3D モデルを生成する。筆者は Claude Code から claude.ai のアーティファクト用コネクタ経由で「ねこの問いガチャ」を作成し、約17分で完成した。設計図は Partdown 形式のテキスト（31ファイル・557行）で、物理シミュレーションによる検証や修正も Claude が行った。STL に書き出して Blender に持ち込み、動画素材にする際の色分けやスケール（mm→m）の注意点も紹介している。
+
+- **ソース**: [Zenn claude](https://zenn.dev/cvl/articles/claude-3d-builds)
+- **重要度**: 5/10
+- **タグ**: claude-code, 新機能, claude-console
+
+---
+
+### 実装をしないデザイナーは、どちらが最適？Claude Code or claude.aiの使い分けを考えた
+
+実装を行わないデザイナーの視点で、claude.ai（デスクトップアプリのチャット）とClaude Codeの使い分けを公式ドキュメントと実検証から整理した記事。両者の違いは機能ではなく「作業がどこで動くか」にあり、claude.aiはPCのフォルダに接続できても、実際にはLinuxの仮想環境でコマンドが動くことを確認している。そのためgitやNode、Pythonのテストはclaude.aiで実行できる一方、XcodeなどMac固有のツールや外部Webへの通信は使えない。結論として、基本はclaude.aiで足り、自分のPCのツールでビルドやテストを動かす必要があるときだけClaude Codeを足すのがよいとしている。
+
+- **ソース**: [DevelopersIO claude-code](https://dev.classmethod.jp/articles/usagi_claude)
+- **重要度**: 5/10
+- **タグ**: claude-code, mac, setup
 
 ---
 

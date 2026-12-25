@@ -7,11 +7,12 @@ tags:
 - claude-code
 - cowork
 - cursor
+- mac
 - mcp
 - setup
 - 新機能
 date: '2026-04-02'
-updated: '2026-12-21'
+updated: '2026-12-25'
 sources:
 - url: https://ai-heartland.com/news/cursor-firecrawl-mcp-aiagent
   title: Cursor × Firecrawl MCPで任意ウェブサイト複製が可能に。AIAgent強化
@@ -44,6 +45,9 @@ sources:
 - url: https://zenn.dev/zhiyuanvision/articles/ff6ee4e386926b
   title: 【個人開発】単一入力欄のTODO分解・日付引用QA・ローカルMCPエージェント連携を1つにまとめたアプリ「NoteHandoff」実践ガイド
   date: '2026-12-21'
+- url: https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude
+  title: Popular to-do app Things now works with ChatGPT and Claude
+  date: '2026-12-25'
 ---
 
 
@@ -55,7 +59,20 @@ sources:
 
 
 
+
 # Mcp Integration
+
+---
+
+## 2026-12-25
+
+### Popular to-do app Things now works with ChatGPT and Claude
+
+Apple の2026年 Mac App of the Year に選ばれた To-Do アプリ「Things」が、MCP（Model Context Protocol）対応をパブリックベータで開始した。Claude や ChatGPT などの AI アシスタントから、To-Do やリストの作成、見出し・ノートによるプロジェクト整理、内容の参照ができる。Mac 上で動くローカル MCP サーバーはデータへの完全アクセスが可能で、クラウド MCP サーバーはモバイルの AI アプリからの追加・編集のみ可能で、データの読み取りはできない。Todoist、Notion、Asana、ClickUp など生産性アプリで MCP 対応が広がる流れの一例である。
+
+- **ソース**: [TechCrunch Claude](https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude)
+- **重要度**: 5/10
+- **タグ**: mcp, mac, claude-api
 
 ---
 

@@ -5,12 +5,14 @@ subcategory: claude-code-memory
 tags:
 - claude-code
 - cowork
+- haiku
 - performance
 - prompt
 - setup
+- sonnet
 - 新機能
 date: '2026-03-26'
-updated: '2026-12-16'
+updated: '2026-12-25'
 sources:
 - url: https://zenn.dev/nup/articles/20260326-9a43417f4ffb
   title: Claude Codeに長期記憶を持たせたら、開発壁打ちが激変した話
@@ -27,13 +29,29 @@ sources:
 - url: https://qiita.com/yuuki4135/items/9df9e75de6a67cad4c86
   title: Claude Code に Markdown と git で「第二の脳」を持たせ、ルールを指摘から育てる
   date: '2026-12-16'
+- url: https://zenn.dev/nishi0001/articles/claude-code-memory-stale-paths
+  title: Claude Codeのメモリに書いたパスは、17%がもう無かった。起動時のフックで警告すると、効き目は文の書き方で変わった
+  date: '2026-12-25'
 ---
 
 
 
 
 
+
 # Claude Code Memory
+
+---
+
+## 2026-12-25
+
+### Claude Codeのメモリに書いたパスは、17%がもう無かった。起動時のフックで警告すると、効き目は文の書き方で変わった
+
+Claude Code の自動メモリに書かれたパスの17%（著者の環境で946ファイル中148か所）が既に存在しないことを点検し、その対策として SessionStart フックで古いパスを警告する Python スクリプトを紹介した記事。検証では、警告を出すと Sonnet 5.6 は間違いが20回から0回に減ったが、Haiku 5.5 は0回から7回に増えた。原因は探し方の違いで、「探すこと」と言われて古い名前だけで探し、見つからず作り直してしまうケースがあったため、警告文の書き方で効果が変わることを示している。点検は AI を使わず、~/ かホームフォルダ始まりのパスに絞り、「移した」「旧」などの語が近くにあるパスは除外する工夫もしている。
+
+- **ソース**: [Zenn claude](https://zenn.dev/nishi0001/articles/claude-code-memory-stale-paths)
+- **重要度**: 6/10
+- **タグ**: claude-code, sonnet, haiku
 
 ---
 

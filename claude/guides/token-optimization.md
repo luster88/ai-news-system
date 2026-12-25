@@ -7,12 +7,13 @@ tags:
 - claude-code
 - cowork
 - mcp
+- opus
 - performance
 - pricing
 - prompt
 - vscode
 date: '2026-03-22'
-updated: '2026-12-21'
+updated: '2026-12-25'
 sources:
 - url: https://qiita.com/shockpan-web/items/852e962e14bdd2b98e70
   title: バイブコーディングでトークンを溶かさないための2つの工夫
@@ -62,6 +63,9 @@ sources:
 - url: https://zenn.dev/tomonari01/articles/94346d209817fd
   title: Claude Code の会話1本で、週の枠の半分を使っていた話
   date: '2026-12-21'
+- url: https://zenn.dev/itoken_lab/articles/skill-token-cost-39-skills
+  title: Skill は使わなくても費用がかかる。39本の一覧と、開いた1本の比較
+  date: '2026-12-25'
 ---
 
 
@@ -78,7 +82,20 @@ sources:
 
 
 
+
 # Token Optimization
+
+---
+
+## 2026-12-25
+
+### Skill は使わなくても費用がかかる。39本の一覧と、開いた1本の比較
+
+日本語の仕事向けSkill 39本をClaude Codeに導入し、使わなくても費用がかかるかを測定した記事。Skillの名前と説明の一覧は1本あたり約275トークン（公式目安の約100トークンより多い）で、39本で10,738トークンとなり、Skillを使わない短い質問でもOpus 5.6の会話費用は0.04ドルから0.13ドルへ約3倍になった。一方、Skillを1本開いて作業した場合の増分は中央値0.02ドルで、キャッシュ読み出しは保存時の1/40のため、長い会話では影響が目立たず、短い会話を何度も新規に始める使い方で響く。数本程度なら費用を理由に減らす必要はないと結論づけている。
+
+- **ソース**: [Zenn claude](https://zenn.dev/itoken_lab/articles/skill-token-cost-39-skills)
+- **重要度**: 6/10
+- **タグ**: claude-code, opus, performance
 
 ---
 

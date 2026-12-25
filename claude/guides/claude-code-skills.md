@@ -15,7 +15,7 @@ tags:
 - windows
 - 新機能
 date: '2026-03-22'
-updated: '2026-12-23'
+updated: '2026-12-25'
 sources:
 - url: https://qiita.com/souichirou/items/26f3c6fe731e710f62e3
   title: Claude Codeのexample-skillsを全部使いこなすガイド【17種類まとめ】
@@ -134,6 +134,9 @@ sources:
 - url: https://zenn.dev/itoken_lab/articles/claude-5-6-vs-5-5-skills
   title: Claude 5.6 でも Skill は必要？ 5.5・Gemini との比較結果
   date: '2026-12-23'
+- url: https://zenn.dev/job/articles/claude-code-skills-mcp-vs-plugin
+  title: 自作スキルを別のPCに配る｜MCP の skills とプラグインを Claude Code で比べた
+  date: '2026-12-25'
 ---
 
 
@@ -169,7 +172,20 @@ sources:
 
 
 
+
 # Claude Code Skills
+
+---
+
+## 2026-12-25
+
+### 自作スキルを別のPCに配る｜MCP の skills とプラグインを Claude Code で比べた
+
+Claude Code の自作スキルを別PCへ配る方法として、MCP の skills 拡張とプラグインを同じ試験用スキル csv-check で比較した記事。MCP 版は TypeScript SDK の loadSkills と serveStdio で実現でき、/myskills:csv-check として呼べる一方、! コマンドは動かず、サーバーの常時稼働（別PC向けには HTTP 公開）が必要だった。スキル更新時は一度止めて再呼び出しを促す挙動も確認している。著者は常時稼働が不要で ! も使えるプラグイン（GitHub リポジトリ＋marketplace.json / plugin.json）を採用した。
+
+- **ソース**: [Zenn claude](https://zenn.dev/job/articles/claude-code-skills-mcp-vs-plugin)
+- **重要度**: 6/10
+- **タグ**: claude-code, mcp, setup
 
 ---
 
