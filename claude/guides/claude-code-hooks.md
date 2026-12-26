@@ -14,7 +14,7 @@ tags:
 - windows
 - 新機能
 date: '2026-03-23'
-updated: '2026-12-25'
+updated: '2026-12-26'
 sources:
 - url: https://qiita.com/pro-tein/items/49e5dbec705c3497dd51
   title: 【Claude Code】Hooks機能でデスクトップ通知を設定してみた
@@ -116,6 +116,9 @@ sources:
 - url: https://dev.classmethod.jp/articles/ai-output-kipple
   title: AIの出力を「キップル」にしないために
   date: '2026-12-25'
+- url: https://zenn.dev/uzunaru/articles/claude-code-rm-hook-git-commit
+  title: Claude Code の rm を止めるフックが、git commit まで止めていませんか
+  date: '2026-12-26'
 ---
 
 
@@ -145,7 +148,20 @@ sources:
 
 
 
+
 # Claude Code Hooks
+
+---
+
+## 2026-12-26
+
+### Claude Code の rm を止めるフックが、git commit まで止めていませんか
+
+Claude Code の PreToolUse フックで rm を止める際、「rm という文字列があるか」ではなく「各コマンドの先頭が rm か」を判定すれば、git commit などの無関係な操作を誤って止めずに済むと解説する記事。Python の shlex で引用符を処理し、ヒアドキュメントやコメント行を事前に除去する実装を紹介している。ブロックには終了コード 2 を返す必要があり（1 では止まらない）、フックが壊れた場合に備えて例外を捕捉して 2 で終了させる。また、Claude Code 2.1.295 以降の "onFailure": "block" 設定でタイムアウトや python3 不在時も止められる。bash -c や sudo 経由の rm など、止められない書き方の限界も明記されている。
+
+- **ソース**: [Zenn claudecode](https://zenn.dev/uzunaru/articles/claude-code-rm-hook-git-commit)
+- **重要度**: 5/10
+- **タグ**: claude-code, setup, 新機能
 
 ---
 

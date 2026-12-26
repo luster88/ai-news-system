@@ -18,7 +18,7 @@ tags:
 - vscode
 - 新機能
 date: 2026-03-23
-updated: '2026-12-25'
+updated: '2026-12-26'
 sources:
 - url: https://github.com/anthropics/claude-code/releases
   title: Claude Code GitHub Releases
@@ -190,7 +190,17 @@ sources:
 - url: https://github.com/anthropics/claude-agent-sdk-typescript/releases/tag/v0.3.358
   title: v0.3.358
   date: '2026-12-25'
+- url: https://qiita.com/NaokiIshimura/items/35cddb425368447a3a7f
+  title: Claude Code v2.1.354 - v2.1.358 リリースノートまとめ
+  date: '2026-12-26'
+- url: https://zenn.dev/miyan/articles/claude-code-plugin-git-install-background-skills
+  title: Claude Code v2.1.337：プラグインを git アドレスで直接導入、実行中のスキルをバックグラウンドへ
+  date: '2026-12-26'
+- url: https://qiita.com/NaokiIshimura/items/c731e88e92b1db936ad2
+  title: Claude Code 開発者が注目している5つのアップデート（v2.1.354 - v2.1.358）
+  date: '2026-12-26'
 ---
+
 
 
 
@@ -279,6 +289,40 @@ Claude Code の主要なリリース・機能追加を時系列で記録する�
 
 - [セットアップガイド](../guides/setup.md)
 - [ツール比較](../tools/comparison.md)
+
+---
+
+## 2026-12-26
+
+### Claude Code v2.1.354 - v2.1.358 リリースノートまとめ
+
+変更点: v2.1.354でClaude Opus 5.6 / Sonnet 5.6が追加され、ほとんどのプラン・プロバイダーで既定モデルが切り替わった。エフォートはmediumから始まり、Google Cloudでは Opus 5.6のfast modeに対応した。対応コネクタとのローカルファイル送受信、mcp_toolフックのリトライ、/doctor prompt-auditの改善、MEMORY.md上限超過の警告なども加わった。claude -p・サブエージェント・worktree周りの修正も多数含まれる。
+影響: 保存済みのOpus 5.5 / Sonnet 5.5の選択は5.6へ移行するが、設定ファイルに書いたモデルIDは変わらない。5.5用に保存したエフォートや自動compactのウィンドウは引き継がれない。Enterpriseでは管理者がオンにするまで5.6を使えず、既定モデルも当面5.5のままである。mcp_toolフックは再試行により2回実行される可能性がある。
+必要な対応: /effortや/autocompactでエフォートと自動compactのウィンドウを設定し直す。Enterprise管理者は5.6の有効化を判断し、Team / EnterpriseのオーナーはFile transfersの有効化を検討する。リトライ失敗時にブロックしたい場合はフックの設定を行う。
+
+- **ソース**: [Qiita claude](https://qiita.com/NaokiIshimura/items/35cddb425368447a3a7f)
+- **重要度**: 8/10
+- **タグ**: claude-code, release, 新機能
+
+---
+
+### Claude Code v2.1.337：プラグインを git アドレスで直接導入、実行中のスキルをバックグラウンドへ
+
+Claude Code v2.1.337 の変更点を整理した記事。/plugin install に git アドレスを直接渡せるようになり、マーケットプレイス登録なしでプラグインを試せる。シェルの CLI では git アドレスを --marketplace で渡す形式になる（実測）。また、実行中のスキルを「Run in background」でバックグラウンド化できるが、対象は Desktop／クラウド／Remote Control のセッションに限られ、ターミナルのローカルセッションは対象外。スキル側の frontmatter で background: false を指定すれば抑止できる。チーム配布は従来どおりマーケットプレイス、個人の試用は git 直接という使い分けが推奨され、信頼できる公開元かの確認が前提とされる。
+
+- **ソース**: [Zenn claude](https://zenn.dev/miyan/articles/claude-code-plugin-git-install-background-skills)
+- **重要度**: 6/10
+- **タグ**: claude-code, release, 新機能
+
+---
+
+### Claude Code 開発者が注目している5つのアップデート（v2.1.354 - v2.1.358）
+
+Claude Code v2.1.354〜v2.1.358 のうち、実務への影響が大きい点を解説した記事。既定モデルが Opus 5.6 / Sonnet 5.6 に切り替わり、保存済みのエフォートが medium にリセットされる点や、CLAUDE_CODE_EXTRA_BODY の thinking 設定が Sonnet 5.6 でエラーになる点に注意が必要。Bedrock、Google Cloud、Foundry 経由では、クォータ・デプロイ・リージョンのプロファイルが無いとリクエストが失敗または停止するため、更新前にモデルを環境変数で固定することを推奨している。また claude -p の終了コードや結果の信頼性が大幅に改善され、CI 利用時の「失敗なのに成功」「成功なのに終了コード 1」といった問題が修正された。
+
+- **ソース**: [Qiita claude](https://qiita.com/NaokiIshimura/items/c731e88e92b1db936ad2)
+- **重要度**: 7/10
+- **タグ**: claude-code, release, opus
 
 ---
 

@@ -20,7 +20,7 @@ tags:
 - windows
 - 新機能
 date: '2026-03-26'
-updated: '2026-12-25'
+updated: '2026-12-26'
 sources:
 - url: https://qiita.com/tatematsu-k/items/ac8a83b09b2aa17416c6
   title: claudecodeを使ってAIドリブン開発をする前に読みたかった
@@ -526,6 +526,13 @@ sources:
 - url: https://dev.classmethod.jp/articles/usagi_claude
   title: 実装をしないデザイナーは、どちらが最適？Claude Code or claude.aiの使い分けを考えた
   date: '2026-12-25'
+- url: https://qiita.com/NOAH_412/items/d318e3616116dc937176
+  title: Claude Code を「キャラと話せるデスクトップアプリ」にする part4 ― 使用量の上限が来たら、ほかの AI に作業を回す
+  date: '2026-12-26'
+- url: https://the-decoder.com/how-claude-codes-creator-boris-cherny-changed-the-way-he-works-with-his-own-tool
+  title: How Claude Code's creator Boris Cherny changed the way he works with his
+    own tool
+  date: '2026-12-26'
 ---
 
 
@@ -654,7 +661,30 @@ sources:
 
 
 
+
 # Claude Code Workflow
+
+---
+
+## 2026-12-26
+
+### Claude Code を「キャラと話せるデスクトップアプリ」にする part4 ― 使用量の上限が来たら、ほかの AI に作業を回す
+
+Claude Code を使った自作デスクトップアプリ連載の第4回。Agent SDK の query() から届く rate_limit_event の使用率（utilization）とリセット時刻（resetsAt）を組み合わせて上限到達を判定する方法を解説している。「rejected」状態だけで判定すると古い状態が残り必要以上に待つ問題があるため、使用率とリセット時刻を併用する形に改めた。軽い作業の委譲先判断は Claude にツールとして渡し、Codex（app-server）やローカル LLM に回す設計で、無料枠は 75% までに制限するなど運用上の工夫も紹介している。
+
+- **ソース**: [Qiita claudecode](https://qiita.com/NOAH_412/items/d318e3616116dc937176)
+- **重要度**: 5/10
+- **タグ**: claude-code, claude-api, performance
+
+---
+
+### How Claude Code's creator Boris Cherny changed the way he works with his own tool
+
+Claude Code の開発者 Boris Cherny 氏が、この1年で自身のワークフローがどう変わったかを語っています。以前はノートPC上で複数のターミナルとローカルチェックアウトを行き来して小さなタスクを回していましたが、現在は作業の95%を Claude Code のクラウド上の Projects、残り5%を Slack の Tag で行い、コマンドラインはほとんど使っていません。auto モードでは Claude がクラウド上で数時間から数週間、ほぼ無監督で動作し、サブエージェントを自律的に統括します。細かい指示の代わりに大きな課題を任せ、定期的なメンテナンスをスケジュール化しており、コードレビューも自動化して信頼性と品質が向上したと述べています。ただし最適な使い方は人によって異なり、同僚にはCLI派も多いとしています。
+
+- **ソース**: [The Decoder Claude](https://the-decoder.com/how-claude-codes-creator-boris-cherny-changed-the-way-he-works-with-his-own-tool)
+- **重要度**: 5/10
+- **タグ**: claude-code, claude-code, 新機能
 
 ---
 

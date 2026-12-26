@@ -10,7 +10,7 @@ tags:
 - prompt
 - 新機能
 date: '2026-03-27'
-updated: '2026-12-23'
+updated: '2026-12-26'
 sources:
 - url: https://www.reddit.com/r/ClaudeAI/comments/1s4zqeq/one_sentence_that_instantly_improves_any_claude
   title: One sentence that instantly improves any Claude conversation — borrowed from
@@ -38,6 +38,9 @@ sources:
 - url: https://the-decoder.com/how-to-prompt-claude-opus-5-6-according-to-anthropics-new-guide
   title: How to prompt Claude Opus 5.6 according to Anthropic's new guide
   date: '2026-12-23'
+- url: https://ai-heartland.com/explain/claude-explainer-video
+  title: Claude 解説動画に足す3文｜専門用語が減り、短くなるかを比べた
+  date: '2026-12-26'
 ---
 
 
@@ -46,7 +49,20 @@ sources:
 
 
 
+
 # Prompt Engineering Techniques
+
+---
+
+## 2026-12-26
+
+### Claude 解説動画に足す3文｜専門用語が減り、短くなるかを比べた
+
+Alex Albert（Anthropic）が X で紹介した、Claude に解説動画を作らせる際に依頼文へ足す3文（視聴者は予備知識なし・1回だけ見る、伝える要点は2〜3個、決めぜりふは数か所だけ）の効果を、AI Heartland 編集部が DNS と RAG の題材で検証した記事。足した4本は足さない動画より11〜36%短くなり、専門用語が減って話しかける口調になった。一方で、TTL を短くする手順や RAG の準備工程など、詳しい人向けの説明も消えた。省いてほしくない用語や工程を名前で指定して書き足すと、用語を残したまま102秒の動画ができた。各題材1本ずつの結果なので、再現性には注意が必要。
+
+- **ソース**: [AI Heartland](https://ai-heartland.com/explain/claude-explainer-video)
+- **重要度**: 4/10
+- **タグ**: prompt, opus, 新機能
 
 ---
 

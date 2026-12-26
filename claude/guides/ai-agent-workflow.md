@@ -11,7 +11,7 @@ tags:
 - setup
 - 新機能
 date: '2026-06-15'
-updated: '2026-12-25'
+updated: '2026-12-26'
 sources:
 - url: https://zenn.dev/gto_cto/articles/48fbf279efc43f
   title: Claude CodeとCodexを並列稼働したら競合祭りになったので、AI専用ロックファイルを作った
@@ -37,6 +37,9 @@ sources:
 - url: https://qiita.com/ruih8gta/items/f27bc59678107cae0d4c
   title: 画像生成はClaudeCodeにCodexを呼ばせた方が上手くいった
   date: '2026-12-25'
+- url: https://zenn.dev/stafes_blog/articles/nano72mkn-ai-secretary
+  title: １年半でこうなった僕の秘書AI変遷
+  date: '2026-12-26'
 ---
 
 
@@ -46,7 +49,20 @@ sources:
 
 
 
+
 # Ai Agent Workflow
+
+---
+
+## 2026-12-26
+
+### １年半でこうなった僕の秘書AI変遷
+
+Obsidianに自分の行動を記録したいという動機から、約1年半かけて秘書AIを育てた過程を時系列でまとめた体験記。当初はVS Code上のCopilotに質問役をさせていたが、PCに縛られる点が不満だった。2025年4月30日にClaude DesktopへObsidian MCPを追加してVS Codeを手放し、その後Claude Codeに切り替えた。Claude CodeはMarkdownを直接編集でき、過去のノートも全て読めるため、メモ係から予定やタスクを相談できる秘書へと発展した。2025年7月にはCLAUDE.mdで役割分担を行う運用も始めている。
+
+- **ソース**: [Zenn mcp](https://zenn.dev/stafes_blog/articles/nano72mkn-ai-secretary)
+- **重要度**: 4/10
+- **タグ**: claude-code, mcp, setup
 
 ---
 

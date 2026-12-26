@@ -4,14 +4,16 @@ category: guides
 subcategory: multi-agent-architecture
 tags:
 - claude-api
+- claude-code
 - cowork
 - mcp
 - opus
 - performance
 - prompt
+- sonnet
 - 新機能
 date: '2026-04-24'
-updated: '2026-10-25'
+updated: '2026-12-26'
 sources:
 - url: https://qiita.com/bit-tanghao/items/29708ac044a58e8e0844
   title: 【AIエージェントシリーズ 第7弾】マルチAgent基礎：Anthropic Harness論文に学ぶ専門家チームレビューの作り方
@@ -26,12 +28,28 @@ sources:
   title: Anthropic says one AI agent beats many subagents now that models can handle
     complexity alone
   date: '2026-10-25'
+- url: https://zenn.dev/handesen/articles/aibuilt-magi-ai-council-bias
+  title: 7つのAIに合議させたら、まとめはClaudeの答えだった ― 偏りを数えて直すまで
+  date: '2026-12-26'
 ---
 
 
 
 
+
 # Multi Agent Architecture
+
+---
+
+## 2026-12-26
+
+### 7つのAIに合議させたら、まとめはClaudeの答えだった ― 偏りを数えて直すまで
+
+7つのAI（DeepSeek・Claude・GPT・Grok・Perplexity・Gemini・Qwen）に同じ問いを投げ、議長役が回答をまとめる合議ツール「magi」の検証記事。まとめに各席の答えが何字そのまま入るかを difflib で数えると、Claude席だけが38%で、他の6席は8%以下だった。原因は、議長もClaude（sonnet）だったこと、およびClaude席が claude -p で CLAUDE.md と作業履歴を読み込んでいたことにある。議長をKimi K3に替え、Claude席を空フォルダと --setting-sources project で起こすと一致率は17%まで下がった。一方で費用は1回あたり約0.015から0.0205 USDに上がり、~/.claude/CLAUDE.md の一部は依然として混入する。
+
+- **ソース**: [Zenn claude](https://zenn.dev/handesen/articles/aibuilt-magi-ai-council-bias)
+- **重要度**: 4/10
+- **タグ**: claude-code, sonnet, prompt
 
 ---
 

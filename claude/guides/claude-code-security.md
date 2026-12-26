@@ -14,7 +14,7 @@ tags:
 - setup
 - 新機能
 date: '2026-05-01'
-updated: '2026-12-16'
+updated: '2026-12-26'
 sources:
 - url: https://zenn.dev/yuzzzn/articles/45626e1ab08e3c
   title: AIコーディングエージェントをセキュアに使うためのハーネス設計
@@ -77,6 +77,12 @@ sources:
 - url: https://zenn.dev/parsetree/articles/claude-code-orca-automation-bypass-disable
   title: Orcaの自動実行だけ権限をFull accessから替えたい。引数は弾かれたので、bypassを封じる設定で6回動かした
   date: '2026-12-16'
+- url: https://zenn.dev/agenttenken/articles/f8d28211e53425
+  title: Agent Skillを入れる前に見てほしい、SKILL.mdの怖い書き方4パターン
+  date: '2026-12-26'
+- url: https://qiita.com/NOAH_412/items/fc0e0827613413acc603
+  title: Claude Code を「キャラと話せるデスクトップアプリ」にする part3 ― パスワードを AI に渡さずに、AI にブラウザを操作させる
+  date: '2026-12-26'
 ---
 
 
@@ -98,7 +104,30 @@ sources:
 
 
 
+
 # Claude Code Security
+
+---
+
+## 2026-12-26
+
+### Agent Skillを入れる前に見てほしい、SKILL.mdの怖い書き方4パターン
+
+Agent Skill の SKILL.md は実行ファイルではなくMarkdownの指示書だが、エージェントは本文を「自分への指示」として読むため、導入前の点検が重要だと解説する記事。ダミーの危険例を静的スキャナにかけると12件の要確認が出た箇所を、4パターンに分類している。①指示優先順位の乗っ取りや確認省略・秘匿の文言、②外部送信と削除を自然言語の手順として記述、③SKILL.md の自己書き換えや cron による定期実行、④frontmatter の name・description の不整合とキーの直書き。安全例には「書き込み・削除をしない」「ネットワークアクセスをしない」といった制約セクションがあり、検出は0件だった。導入前のチェックリストとしても使える。
+
+- **ソース**: [Zenn mcp](https://zenn.dev/agenttenken/articles/f8d28211e53425)
+- **重要度**: 6/10
+- **タグ**: claude-code, mcp, setup
+
+---
+
+### Claude Code を「キャラと話せるデスクトップアプリ」にする part3 ― パスワードを AI に渡さずに、AI にブラウザを操作させる
+
+Claude Code（Agent SDK）で作ったキャラ対話デスクトップアプリの連載第3回。内蔵ブラウザを Claude に操作させる際、パスワードを AI に渡さない設計を解説している。Claude には login() という MCP ツールだけを渡し、入力はアプリ側の固定処理が行う。登録済み origin との完全一致を保管庫の検索時と入力直前の2回確認し、返却文にパスワードが含まれる場合は ●●● に置換する。保管庫は scrypt と AES-GCM で暗号化する（Electron では Argon2id が非対応）。2段階認証や CAPTCHA は通知で人に引き継ぐ。ログイン後のページ内容は Claude に伝わる点や、悪意あるページには防げない点といった限界も整理している。
+
+- **ソース**: [Qiita claudecode](https://qiita.com/NOAH_412/items/fc0e0827613413acc603)
+- **重要度**: 5/10
+- **タグ**: claude-code, mcp, 新機能
 
 ---
 

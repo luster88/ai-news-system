@@ -10,9 +10,10 @@ tags:
 - performance
 - prompt
 - setup
+- sonnet
 - 新機能
 date: '2026-07-11'
-updated: '2026-12-17'
+updated: '2026-12-26'
 sources:
 - url: https://ai-heartland.com/explain/ponytail-lazy-senior-dev
   title: Ponytail解説｜AIエージェントに『怠惰なシニア』を憑依させコードを54%削るClaude Codeスキル
@@ -47,6 +48,9 @@ sources:
 - url: https://zenn.dev/yukurash/articles/44d7d59d71a85f
   title: GitHub版「今年のハイライト」を出してくれるClaude Code Skillを作った
   date: '2026-12-17'
+- url: https://ai-heartland.com/agent/naruhodo-skill
+  title: AIの説明ページを図解多めに｜naruhodo スキルを同じ依頼で比べた
+  date: '2026-12-26'
 ---
 
 
@@ -59,7 +63,20 @@ sources:
 
 
 
+
 # Claude Code Skills
+
+---
+
+## 2026-12-26
+
+### AIの説明ページを図解多めに｜naruhodo スキルを同じ依頼で比べた
+
+AI が作る説明ページを図解中心に変える無料（MIT）スキル「naruhodo」を、Claude Code 2.1.340・Sonnet 5.5 で「パスキーの仕組み」という同じ依頼を使い、スキルなしと比較した検証記事。スキルは約20行の SKILL.md のみでプログラムは含まない。図は1つから5つに増え、最初の画面から図で説明が始まり、数字に出典リンクが付いた。一方で時間は約6倍、API換算費用は約5倍に増え、生成ページには誤りが3つ（数字の母数2つ、ロゴの取得元1つ）あったため、公開前の確認が必要としている。導入は npx のコマンド1つ、またはプラグイン（/plugin marketplace add）で行える。
+
+- **ソース**: [AI Heartland](https://ai-heartland.com/agent/naruhodo-skill)
+- **重要度**: 5/10
+- **タグ**: claude-code, sonnet, setup
 
 ---
 

@@ -14,7 +14,7 @@ tags:
 - setup
 - sonnet
 date: '2026-04-03'
-updated: '2026-12-22'
+updated: '2026-12-26'
 sources:
 - url: https://zenn.dev/heki1224/articles/b849cc85a330aa
   title: Claude Codeで”トークン破産”しないためのコスト最適化とコンテキスト防衛術
@@ -81,6 +81,9 @@ sources:
 - url: https://zenn.dev/imochuhai/articles/0ccc6b91d1c0d5
   title: Claude Code の長い会話を --resume すると、1時間の前と後で費用が約10倍ちがった
   date: '2026-12-22'
+- url: https://qiita.com/hasegawa--2025/items/77f1d5d234259ed4c706
+  title: Amazon Bedrock の Claude を Web サービスに組み込んで、費用の上限を「1 回・利用者・組織・環境・アカウント」の 5 段で掛けた
+  date: '2026-12-26'
 ---
 
 
@@ -102,7 +105,20 @@ sources:
 
 
 
+
 # Cost Optimization
+
+---
+
+## 2026-12-26
+
+### Amazon Bedrock の Claude を Web サービスに組み込んで、費用の上限を「1 回・利用者・組織・環境・アカウント」の 5 段で掛けた
+
+Amazon Bedrock 経由で Claude を Web サービスに組み込んだ実装例として、費用の上限を「1回・利用者・組織・環境・アカウント」の5段で掛ける設計を紹介する記事。maxTokens を型で必須にして機能ごとに値を決め、入力はトークン数を見積もって上限超過時は 422 で断る。利用者単位では Redis の INCR と Lua で分・時・日の3つの窓を同時に数え、Redis に届かない場合は 503 で断る。組織単位の月次上限は Haiku 4.5 基準の QuotaUnits（ブランド型）に換算し、Sonnet の単価差やキャッシュの重みも反映する。画像生成は事前予約と精算、利用ログと Redis の夜間突合でずれを検知する。
+
+- **ソース**: [Qiita claude](https://qiita.com/hasegawa--2025/items/77f1d5d234259ed4c706)
+- **重要度**: 5/10
+- **タグ**: claude-api, haiku, pricing
 
 ---
 

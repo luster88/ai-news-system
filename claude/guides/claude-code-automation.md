@@ -13,7 +13,7 @@ tags:
 - setup
 - 新機能
 date: '2026-03-28'
-updated: '2026-12-25'
+updated: '2026-12-26'
 sources:
 - url: https://qiita.com/kenji_harada/items/58b8dbb395199bbe9f1e
   title: Claude Codeで「AI同士の会話」によるブログ自動生成システムを作ってみた
@@ -173,6 +173,9 @@ sources:
   title: マニュアルテストをClaude CodeがE2Eで実施する —— テストスイートのURLを渡すだけで、結果の記録まで - SmartHR Tech
     Blog
   date: '2026-12-25'
+- url: https://qiita.com/NOAH_412/items/4d6972e67d6ab3e90cf3
+  title: Claude Code を「キャラと話せるデスクトップアプリ」にする part5 ― Discord から依頼して、許可ボタンで承認する
+  date: '2026-12-26'
 ---
 
 
@@ -220,7 +223,20 @@ sources:
 
 
 
+
 # Claude Code Automation
+
+---
+
+## 2026-12-26
+
+### Claude Code を「キャラと話せるデスクトップアプリ」にする part5 ― Discord から依頼して、許可ボタンで承認する
+
+Claude Code を相棒として使う自作デスクトップアプリ連載の最終回（part5）で、Discord bot を Electron の main プロセスに内蔵し、外出先から依頼と許可操作ができるようにした実装を紹介している。公式のリモートコントロールや Channels は「つなぎ忘れ」の問題が残るため自作したとのこと。bot は PC から Discord へ接続するだけなのでポート開放は不要で、8桁の合言葉で登録した DM のアカウントだけを受け付ける。許可ボタンの ID は毎回乱数にして古いボタンによる誤許可を防ぎ、未読位置は実行前に保存して二重実行を避ける。Discord からの依頼にも会話の許可設定がそのまま適用されるため、外から使う会話では自動許可の範囲を事前に決めておくべきだと注意している。
+
+- **ソース**: [Qiita claudecode](https://qiita.com/NOAH_412/items/4d6972e67d6ab3e90cf3)
+- **重要度**: 4/10
+- **タグ**: claude-code, setup, 新機能
 
 ---
 

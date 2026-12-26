@@ -12,7 +12,7 @@ tags:
 - sonnet
 - 新機能
 date: '2026-04-19'
-updated: '2026-12-08'
+updated: '2026-12-26'
 sources:
 - url: https://qiita.com/bit-tanghao/items/20e0366ce3f08f291ce5
   title: '# 【AIエージェントシリーズ 第4弾】メモリを持つAgent：プロジェクト文脈を覚えているレビュアーを作る'
@@ -30,13 +30,29 @@ sources:
 - url: https://zenn.dev/miyan/articles/agent-memory-dreaming
   title: エージェント記憶の4層設計：Dreamingで学びを蒸留する
   date: '2026-12-08'
+- url: https://zenn.dev/bbt/articles/2966740a38c081
+  title: Claude CodeとCodexが同じosFoundryのノートを記憶に使うと、どれくらい書き込みが衝突するのか
+  date: '2026-12-26'
 ---
 
 
 
 
 
+
 # Agent Memory
+
+---
+
+## 2026-12-26
+
+### Claude CodeとCodexが同じosFoundryのノートを記憶に使うと、どれくらい書き込みが衝突するのか
+
+osFoundry のノートを Claude Code と Codex の共有メモリとして使う際の書き込み衝突を、シミュレーションで測定した記事。記憶の更新は常に全文差し替えで、上書きを防げるのは expected_version だけである。チェックなしで開始時の内容を書き戻すと、1日の終わりにエージェントが書いた項目の48.8%が消える。開始時の版で書く方式でも書き込みの64%が一度は弾かれ、チェックありなら項目は消えない。ツール一覧48KBのうち記憶用は3.7KBで、4ツールだけに絞る運用も提案している。なお、セッション長や書き込み頻度は仮定に基づくもので、実機の計測ではない。
+
+- **ソース**: [Zenn mcp](https://zenn.dev/bbt/articles/2966740a38c081)
+- **重要度**: 4/10
+- **タグ**: claude-code, mcp, performance
 
 ---
 

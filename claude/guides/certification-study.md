@@ -4,12 +4,14 @@ category: guides
 subcategory: certification-study
 tags:
 - claude-api
+- claude-code
 - claude-console
+- mcp
 - prompt
 - setup
 - 新機能
 date: '2026-06-29'
-updated: '2026-12-24'
+updated: '2026-12-26'
 sources:
 - url: https://zenn.dev/yujmatsu/articles/20260629_cca_foundations_02_basics
   title: '【CCA-F学習ログ #2】基礎編：Anthropic Academy のレベル100で土台を固める'
@@ -23,12 +25,28 @@ sources:
 - url: https://zenn.dev/atrae/articles/ef1a196fc8ee7a
   title: AIを使うなら、Claude Academyの「最初のほう」だけは受けといたほうがよくない？というお話。
   date: '2026-12-24'
+- url: https://zenn.dev/trangineer/articles/2699395be88e4e
+  title: Claude Codeを使いこなせていますか？認定試験対策の5問でチェック
+  date: '2026-12-26'
 ---
 
 
 
 
+
 # Certification Study
+
+---
+
+## 2026-12-26
+
+### Claude Codeを使いこなせていますか？認定試験対策の5問でチェック
+
+Claude Certified Architect – Foundations（CCAR-F）対策の非公式模擬問題5問を、チーム開発の場面に合わせて解説したZenn記事。共通規約はリポジトリ直下のCLAUDE.mdにコミットして共有すること、パス限定の規約は.claude/rules/にpathsを指定して読み込ませること、といった判断を扱う。ほかに、指針はCLAUDE.md、読み取り禁止はpermissionsのdeny、書き込み後の自動整形はPostToolUse Hookという使い分けを説明する。また、大量の調査ログを出すSkillはcontext: forkと読み取り専用サブエージェントで分離し、長い調査では根拠と未確認点をファイルに記録して翌日に再開する方法も紹介している。
+
+- **ソース**: [Zenn claude](https://zenn.dev/trangineer/articles/2699395be88e4e)
+- **重要度**: 5/10
+- **タグ**: claude-code, mcp, setup
 
 ---
 

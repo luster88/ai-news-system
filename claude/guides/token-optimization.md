@@ -13,7 +13,7 @@ tags:
 - prompt
 - vscode
 date: '2026-03-22'
-updated: '2026-12-25'
+updated: '2026-12-26'
 sources:
 - url: https://qiita.com/shockpan-web/items/852e962e14bdd2b98e70
   title: バイブコーディングでトークンを溶かさないための2つの工夫
@@ -66,6 +66,9 @@ sources:
 - url: https://zenn.dev/itoken_lab/articles/skill-token-cost-39-skills
   title: Skill は使わなくても費用がかかる。39本の一覧と、開いた1本の比較
   date: '2026-12-25'
+- url: https://zenn.dev/mimet/articles/claude-code-token-benchmark
+  title: Claude Codeのトークン節約を273回検証した。安くなった設定と、黙って失敗した設定
+  date: '2026-12-26'
 ---
 
 
@@ -83,7 +86,20 @@ sources:
 
 
 
+
 # Token Optimization
+
+---
+
+## 2026-12-26
+
+### Claude Codeのトークン節約を273回検証した。安くなった設定と、黙って失敗した設定
+
+Claude Code 2.1.346 と Sonnet 5.5 を使い、トークン節約設定を273回検証した記事。使わないツール・スキル・MCPを起動時に読み込まない設定では、短いタスクでトークンが63%、費用が37%減った。一方で、決まりがスキルにだけ書かれた課題では、スキルを外すと12回すべてが警告なしに黙って失敗した。コマンド出力の圧縮ツール RTK は、追加10回の検証では差が再現しなかった。また --tools だけを付けるとキャッシュ書き込みが増えて費用が11%高くなる場合があり、--strict-mcp-config の併用が必要とされる。
+
+- **ソース**: [Zenn claude](https://zenn.dev/mimet/articles/claude-code-token-benchmark)
+- **重要度**: 6/10
+- **タグ**: claude-code, mcp, performance
 
 ---
 

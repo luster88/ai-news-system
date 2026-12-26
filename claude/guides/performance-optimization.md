@@ -9,8 +9,9 @@ tags:
 - opus
 - performance
 - prompt
+- setup
 date: '2026-06-23'
-updated: '2026-10-17'
+updated: '2026-12-26'
 sources:
 - url: https://zenn.dev/dtanad/articles/6292c2824457a8
   title: Claude Code Actionの実行時間・コスト削減テク
@@ -25,12 +26,29 @@ sources:
 - url: https://zenn.dev/persimmoq/articles/claude-opus-5-5-fast-mode-benchmark
   title: Claude Opus 5.5 の Fast mode を実測した ― 料金 2 倍で 2.3 倍速、効く場面と効かない場面
   date: '2026-10-17'
+- url: https://qiita.com/NOAH_412/items/047e70300977d8326e38
+  title: Claude Code を「キャラと話せるデスクトップアプリ」にする part2 ― アイドル時のメモリを約 1,000MB から約 380MB
+    に減らす
+  date: '2026-12-26'
 ---
 
 
 
 
+
 # Performance Optimization
+
+---
+
+## 2026-12-26
+
+### Claude Code を「キャラと話せるデスクトップアプリ」にする part2 ― アイドル時のメモリを約 1,000MB から約 380MB に減らす
+
+Claude Agent SDK を使って自作した「キャラと話せるデスクトップアプリ」の連載 part2。Electron 本体ではなく裏で起動する子プロセスが重い原因だと突き止め、入力欄クリック時に Claude Code を起動する、Monaco を React.lazy で遅延読み込みする、10分未使用の会話はプロセスだけ停止し resume で再開するなど「まだ要らないものを起動しない」方針でアイドル時メモリを約1,000MBから約380MBに削減した。ただし許可確認待ちの会話は止めない。また PC 異常終了で localStorage（LevelDB ログ）が壊れ設定が戻る問題が起き、JSON ファイルへ移行し、別名で書いて置き換える方式（sync() 付き）で対処した。
+
+- **ソース**: [Qiita claudecode](https://qiita.com/NOAH_412/items/047e70300977d8326e38)
+- **重要度**: 4/10
+- **タグ**: claude-code, performance, setup
 
 ---
 
