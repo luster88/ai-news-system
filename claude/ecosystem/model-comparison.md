@@ -15,7 +15,7 @@ tags:
 - sonnet
 - 新機能
 date: '2026-03-24'
-updated: '2026-12-23'
+updated: '2026-12-27'
 sources:
 - url: https://qiita.com/AI-SKILL-LAB/items/78136cc0ca7a98b624d1
   title: AIコーディングモデルの「正解なき時代」到来 — 2026年3月ベンチマークが教える賢い選び方とマルチモデルルーティング戦略
@@ -114,6 +114,9 @@ sources:
 - url: https://qiita.com/kenji_harada/items/1b089b036d866dac82ff
   title: Claude Opus 5.6 と Opus 5.5 の違いを実測｜成功数は同じ 18/18、費用の向きは課題で逆
   date: '2026-12-23'
+- url: https://zenn.dev/matt_cheegyuu/articles/721aac1d31b0d0
+  title: Sonnet 5.6のhighは、Opus 5.6が40回見逃したバグを5回とも見つけた：仕込んだ8個のバグで再計測
+  date: '2026-12-27'
 ---
 
 
@@ -145,7 +148,20 @@ sources:
 
 
 
+
 # Model Comparison
+
+---
+
+## 2026-12-27
+
+### Sonnet 5.6のhighは、Opus 5.6が40回見逃したバグを5回とも見つけた：仕込んだ8個のバグで再計測
+
+Opus 5.6とSonnet 5.6を、8個のバグを仕込んだ約330行のPythonファイルで比較したコミュニティ検証記事。Sonnet 5.6のmediumとhighは、8個中7.2〜7.8個を見つけ、Opus 5.6と同等以上だった。Opusが40回すべて見逃した「円表示のマイナス」バグも、Sonnetは15回とも検出した。一方、絞り込みを1か所外しただけのバグはSonnetのlowが5回中2回しか見つけられず、Opusのほうが確実だった。両モデルを併用すると全バグが少なくとも一方で5回中5回検出されたため、通常はSonnet 5.6のmediumで始め、重要な変更だけOpusにも見せる運用を提案している。サンプルは1ファイル・8バグ・各5回と限定的で、一般化には注意が必要。
+
+- **ソース**: [Zenn claude](https://zenn.dev/matt_cheegyuu/articles/721aac1d31b0d0)
+- **重要度**: 4/10
+- **タグ**: sonnet, opus, claude-code
 
 ---
 

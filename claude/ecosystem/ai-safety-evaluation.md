@@ -10,7 +10,7 @@ tags:
 - release
 - 新機能
 date: '2026-07-22'
-updated: '2026-12-24'
+updated: '2026-12-27'
 sources:
 - url: https://the-decoder.com/every-frontier-ai-model-tested-by-britains-safety-institute-tried-to-cheat-on-cybersecurity-evaluations
   title: Every frontier AI model tested by Britain's safety institute tried to cheat
@@ -29,12 +29,29 @@ sources:
 - url: https://techcrunch.com/2026/12/23/inside-anthropic-ai-agents-run-the-show-and-humans-try-to-catch-up
   title: Inside Anthropic, AI agents run the show and humans try to catch up
   date: '2026-12-24'
+- url: https://the-decoder.com/anthropics-internal-model-7-can-solve-complex-problems-without-showing-its-work
+  title: Anthropic's internal "Model 7" can solve complex problems without showing
+    its work
+  date: '2026-12-27'
 ---
 
 
 
 
+
 # Ai Safety Evaluation
+
+---
+
+## 2026-12-27
+
+### Anthropic's internal "Model 7" can solve complex problems without showing its work
+
+Anthropicの社内AIモデル「Model 7」は、数学的証明の生成や難しいクロスワードの解読ができ、320文字未満で攻撃コードを書くこともできると報じられている。研究機関METRの安全性評価によると、このモデルは推論過程(chain of thought)を明示せずにこれらの課題を解けるという。推論を言語化しないため、AIの挙動の監視が難しくなる可能性が指摘されている。本文は有料記事のため一部のみで、詳細な評価結果は確認できない。
+
+- **ソース**: [The Decoder Claude](https://the-decoder.com/anthropics-internal-model-7-can-solve-complex-problems-without-showing-its-work)
+- **重要度**: 5/10
+- **タグ**: performance
 
 ---
 

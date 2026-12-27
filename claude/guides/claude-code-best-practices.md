@@ -7,6 +7,7 @@ tags:
 - claude-console
 - cowork
 - cursor
+- haiku
 - mac
 - mcp
 - opus
@@ -16,7 +17,7 @@ tags:
 - sonnet
 - 新機能
 date: '2026-04-11'
-updated: '2026-12-25'
+updated: '2026-12-27'
 sources:
 - url: https://ai-heartland.com/explain/claude-code-best-practice-guide-2026
   title: Claude Codeベストプラクティス完全ガイド2026年版｜使い方・Tips・効率化テクニック集
@@ -120,6 +121,13 @@ sources:
 - url: https://zenn.dev/rusubankobo/articles/8a3a9bab58d45b
   title: 「違反なし」の図が崩れていた話：AIのチェックは何を見ていないか
   date: '2026-12-25'
+- url: https://qiita.com/NaokiIshimura/items/c1e74bd5eb411a327586
+  title: 【動画で分かる】【要約】Claude Code の生みの親 Boris Cherny さんの12のコツ ― 大きく任せて、確認する手段を渡す「今の使い方」
+    🧭
+  date: '2026-12-27'
+- url: https://qiita.com/parsetree/items/31a51fd685df9b70a5ce
+  title: Claude Codeは、押したボタンが効かなかったとき押し直す？架空の画面で試した
+  date: '2026-12-27'
 ---
 
 
@@ -151,7 +159,30 @@ sources:
 
 
 
+
 # Claude Code Best Practices
+
+---
+
+## 2026-12-27
+
+### 【動画で分かる】【要約】Claude Code の生みの親 Boris Cherny さんの12のコツ ― 大きく任せて、確認する手段を渡す「今の使い方」 🧭
+
+Claude Code の生みの親である Boris Cherny 氏が公開した「今の Claude Code の使い方」12のコツを日本語で要約した Qiita 記事。1つずつ見張る使い方から、大きく任せて Claude 自身に確認させる使い方へ変化したと述べている。具体的には Projects やクラウド実行、無料で全プランに含まれるオートモードで大きなタスクを任せる。MCP・原則の文書・「verify」スキルでコンテキストと確認手段を渡す。ルーティンやコードレビューを自動化し、難しすぎると思うことも頼んでみる、という流れで整理されている。
+
+- **ソース**: [Qiita claude](https://qiita.com/NaokiIshimura/items/c1e74bd5eb411a327586)
+- **重要度**: 6/10
+- **タグ**: claude-code, mcp, 新機能
+
+---
+
+### Claude Codeは、押したボタンが効かなかったとき押し直す？架空の画面で試した
+
+Claude Code に架空の文字ベース画面（1回目の「記帳」ボタンが必ず効かない）を操作させ、効かないときの挙動を調べた実測記事。リトライ方針を指示しない40回では、押し直しが31回、停止が8回、ボタンに届かず終了が1回だった。手順書に「台帳の状態を読み、違えばもう1回だけ押す」と書いた20回は、20回とも指示どおりに動いた。押し直した回も先に台帳へ戻って状態を確認しており、闇雲な連打ではなかった。ただし、Sonnet 5.5/Haiku 5.5 各5回で計60回、架空画面のみで本物のブラウザや Claude in Chrome、SKILL.md は未検証という限定付きの結果。
+
+- **ソース**: [Qiita claude](https://qiita.com/parsetree/items/31a51fd685df9b70a5ce)
+- **重要度**: 5/10
+- **タグ**: claude-code, sonnet, haiku
 
 ---
 

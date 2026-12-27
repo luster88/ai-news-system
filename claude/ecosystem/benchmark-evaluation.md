@@ -9,10 +9,11 @@ tags:
 - cursor
 - opus
 - performance
+- pricing
 - prompt
 - 新機能
 date: '2026-04-26'
-updated: '2026-12-22'
+updated: '2026-12-27'
 sources:
 - url: https://the-decoder.com/500-investment-bankers-review-ai-outputs-and-find-none-ready-for-client-delivery
   title: 500 investment bankers review AI outputs and find none ready for client delivery
@@ -30,13 +31,29 @@ sources:
 - url: https://qiita.com/TakanobuSano/items/7fcfdf7d5ccb4acc69b2
   title: Claude Opus 5.6、フリーランス案件240件中127件でプロと同等以上に。自動化率は約14か月で約21倍に
   date: '2026-12-22'
+- url: https://zenn.dev/miyan/articles/coding-agents-rct-social-sciences
+  title: Claude Codeで着手は14%増、完成は増えず：960人のRCTを一次情報から読む
+  date: '2026-12-27'
 ---
 
 
 
 
 
+
 # Benchmark Evaluation
+
+---
+
+## 2026-12-27
+
+### Claude Codeで着手は14%増、完成は増えず：960人のRCTを一次情報から読む
+
+Anthropic Institute のワーキングペーパー「Coding agents in the social sciences」（2026-03）を一次情報から読み解いた記事。コーディングエージェント未使用の社会科学研究者960人を無作為化し、400人に Claude Max と Claude Code のチュートリアルを配布して6か月追跡した。処置群は実証プロジェクトの着手数が14%増えたが、完成・公開された論文数に有意差はなく、質と努力量の差もほぼゼロだった。利用の定着は進み、6か月時点の定期利用は処置群46%、対照群27%だった。著者2人が Anthropic と関係する点にも触れ、導入効果は着手数ではなく完成数で測るべきだと示す。
+
+- **ソース**: [Zenn claude](https://zenn.dev/miyan/articles/coding-agents-rct-social-sciences)
+- **重要度**: 6/10
+- **タグ**: claude-code, performance, pricing
 
 ---
 

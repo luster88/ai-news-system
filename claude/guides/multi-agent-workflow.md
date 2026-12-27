@@ -15,7 +15,7 @@ tags:
 - sonnet
 - 新機能
 date: '2026-03-29'
-updated: '2026-12-24'
+updated: '2026-12-27'
 sources:
 - url: https://www.reddit.com/r/ClaudeAI/comments/1s6jouf/anthropic_shares_how_to_make_claude_code_better
   title: Anthropic shares how to make Claude code better with a harness
@@ -68,6 +68,9 @@ sources:
 - url: https://zenn.dev/kamomekun/articles/3011fa4f0cfad6
   title: Claude Code でスクラムを参考にした開発チームを作ってみた
   date: '2026-12-24'
+- url: https://zenn.dev/week10labo/articles/4743a0a349efde
+  title: Claude Codeのサブエージェント、「見る役」には直す道具を渡さない(1つは指示で止めている)
+  date: '2026-12-27'
 ---
 
 
@@ -86,7 +89,20 @@ sources:
 
 
 
+
 # Multi Agent Workflow
+
+---
+
+## 2026-12-27
+
+### Claude Codeのサブエージェント、「見る役」には直す道具を渡さない(1つは指示で止めている)
+
+Claude Codeのサブエージェントのうち、見直しを担当する「見る役」には、Write・Editなどファイルを直す道具を渡さず、報告だけをさせる運用を紹介した記事。12の担当のうち見る役は3つで、2つは道具で止め、release-checkerだけはBashを持つため指示で書き換えを止めている。配布用ZIP作成時にPDF書き出しの完了前にZIPを作ってしまった不具合を、見る役が重大な指摘として検出した実例が挙がっている。直すかどうかはメインのClaudeか本人が決めることで、ファクトチェックが推測で内容を書き換えるリスクも避けられるとしている。
+
+- **ソース**: [Zenn claudecode](https://zenn.dev/week10labo/articles/4743a0a349efde)
+- **重要度**: 5/10
+- **タグ**: claude-code, prompt, setup
 
 ---
 

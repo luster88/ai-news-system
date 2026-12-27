@@ -5,12 +5,13 @@ subcategory: certification-exam
 tags:
 - claude-api
 - claude-code
+- claude-console
 - mcp
 - prompt
 - setup
 - 新機能
 date: '2026-05-07'
-updated: '2026-11-05'
+updated: '2026-12-27'
 sources:
 - url: https://qiita.com/arahata0907/items/6e0f7bf1629cc52bfa53
   title: 【日本語解説付き試験問題集】Claude Certified Architect Foundations (CCA-F)
@@ -36,6 +37,9 @@ sources:
 - url: https://zenn.dev/aishigoto/articles/cert-claude-exam-checklist-ja
   title: Claude認定資格を日本語で受ける前に確かめる8つのこと（受験資格・申し込み・改訂）
   date: '2026-11-05'
+- url: https://qiita.com/Jnhk_8075/items/8ea6f7b5c723fdfa9f4b
+  title: 【不合格体験記】Claude歴1週間のSEがCCAO-Fを受けたら594点だった
+  date: '2026-12-27'
 ---
 
 
@@ -44,7 +48,20 @@ sources:
 
 
 
+
 # Certification Exam
+
+---
+
+## 2026-12-27
+
+### 【不合格体験記】Claude歴1週間のSEがCCAO-Fを受けたら594点だった
+
+Claude歴1週間のSE（社会人2年目）が、Claude認定試験「CCAO-F（Claude Certified Associate - Foundations）」を約25時間の学習で受験し、594点（合格点720点）で不合格となった体験記。公式講座とUdemyの問題集（420問中解けたのは100問弱）、友人推薦の模試（1回目6割、2回目9割）で対策したが、1問あたり約3分かける演習に慣れ、本番の1問約1.7分（120分で70問）に対応できなかった。敗因は知識不足より、状況を読み取って最適な選択肢を選ぶ力と時間配分の準備不足だと分析している。試験は12月7日に改訂され難化したとされ、暗記中心の資格とは異なり応用情報に近い出題傾向との所感も述べられている。
+
+- **ソース**: [Qiita claude](https://qiita.com/Jnhk_8075/items/8ea6f7b5c723fdfa9f4b)
+- **重要度**: 4/10
+- **タグ**: claude-console, setup
 
 ---
 

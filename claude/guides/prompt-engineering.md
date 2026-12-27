@@ -15,7 +15,7 @@ tags:
 - sonnet
 - 新機能
 date: '2026-04-07'
-updated: '2026-12-24'
+updated: '2026-12-27'
 sources:
 - url: https://zenn.dev/analysis/articles/thought-analyzer-agents-md
   title: コンテキストファイルは、エージェントを賢くしない ── AGENTS.mdの効果を初めて測った研究
@@ -59,6 +59,12 @@ sources:
 - url: https://qiita.com/folkbench/items/83768e67df68bc862f1e
   title: 強いモデルほどプロンプトは短く書く：Claude Opus 5.6 と複数機関の実測ガイド
   date: '2026-12-24'
+- url: https://zenn.dev/kongyokongyo/articles/18916fa5acde6a
+  title: Opus 5.6に規則を足すな、事情を渡せ。史上最もcensoredで、いちばん話が通じるモデルの使い方
+  date: '2026-12-27'
+- url: https://zenn.dev/gixo/articles/ai-digital-design-system
+  title: デジタル庁デザインシステムを Claude に渡したら、色を名前で話せるようになった
+  date: '2026-12-27'
 ---
 
 
@@ -74,7 +80,30 @@ sources:
 
 
 
+
 # Prompt Engineering
+
+---
+
+## 2026-12-27
+
+### Opus 5.6に規則を足すな、事情を渡せ。史上最もcensoredで、いちばん話が通じるモデルの使い方
+
+Zenn の記事で、Opus 5.6 は規則や法律・ガードレールに過敏で、モデルが自作する規則が増え続ける傾向があると論じている。Anthropic 研究者の公認コメントや METR の評価（実装役サブエージェントの出力トークンの約25%が規則遵守に使われた等）を根拠に挙げる。一方で事情を話せば柔軟に対応するため、規則を足さず、モデルが現物で裏を取れる具体的な事情を渡し、自作メモや規則の書き込み先を減らして定期的に掃除することを勧めている。全体を言葉で緩めるプロンプトは他の指示への追従性を下げうるため非推奨としている。
+
+- **ソース**: [Zenn claude](https://zenn.dev/kongyokongyo/articles/18916fa5acde6a)
+- **重要度**: 5/10
+- **タグ**: opus, prompt, claude-code
+
+---
+
+### デジタル庁デザインシステムを Claude に渡したら、色を名前で話せるようになった
+
+デジタル庁デザインシステム（色の名前と段番号、デザイントークン）を Claude に参照させ、同じ管理画面を指針なしと指針ありで生成して比較した検証記事。AI が作る UI は紫やインディゴに寄りがちだが、Blue-900 や Red-800 のような名前で色を指定すれば、選んだ色を名前で説明でき、指示の曖昧さによる手戻りも減らせるという仮説を検証している。生成した HTML を Chrome（幅1280px）で開き、11の役割の色についてコントラスト比（文字 4.5:1 以上、非文字 3:1 以上）を計算し、さらにコンポーネントが沿っているかを12項目で評価している。指針ありの出力は3回とも、濃紺のヘッダー、薄いグレーの背景、白いカード、青いボタンという落ち着いた画面になった。
+
+- **ソース**: [Hatena Bookmark Claude](https://zenn.dev/gixo/articles/ai-digital-design-system)
+- **重要度**: 4/10
+- **タグ**: claude-code, prompt, 新機能
 
 ---
 

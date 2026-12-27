@@ -13,7 +13,7 @@ tags:
 - prompt
 - vscode
 date: '2026-03-22'
-updated: '2026-12-26'
+updated: '2026-12-27'
 sources:
 - url: https://qiita.com/shockpan-web/items/852e962e14bdd2b98e70
   title: バイブコーディングでトークンを溶かさないための2つの工夫
@@ -69,6 +69,9 @@ sources:
 - url: https://zenn.dev/mimet/articles/claude-code-token-benchmark
   title: Claude Codeのトークン節約を273回検証した。安くなった設定と、黙って失敗した設定
   date: '2026-12-26'
+- url: https://zenn.dev/warifu_dev/articles/4c36006be851c7
+  title: Claude Code / Antigravity ですぐ利用上限に達する 3 つの原因と、コンテキストを長持ちさせる実践対策
+  date: '2026-12-27'
 ---
 
 
@@ -87,7 +90,20 @@ sources:
 
 
 
+
 # Token Optimization
+
+---
+
+## 2026-12-27
+
+### Claude Code / Antigravity ですぐ利用上限に達する 3 つの原因と、コンテキストを長持ちさせる実践対策
+
+Claude Code や Antigravity で利用上限にすぐ達する原因を、5言語のOSSで取った266回分のエージェント実行ログから分析した記事。原因は、grepによる広範な探索で約400行がコンテキストに流れ込むこと、同名メソッドの混同、存在しない機能を問われたときの類義語検索の繰り返しの3パターンとされる。ツールを追加せずにできる対策として、依頼文にファイルパスか関数名を1つ添える、影響箇所の一覧だけを先に出させる、タスクごとに /compact か新スレッドに切り替えるの3つを紹介している。著者自作のMCPツール NanoVec で自動化を検証した結果も載せているが、単純な1単語検索は通常のgrepの方が速いという弱点も報告している。
+
+- **ソース**: [Zenn mcp](https://zenn.dev/warifu_dev/articles/4c36006be851c7)
+- **重要度**: 5/10
+- **タグ**: claude-code, mcp, performance
 
 ---
 

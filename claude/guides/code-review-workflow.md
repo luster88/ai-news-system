@@ -7,12 +7,13 @@ tags:
 - claude-code
 - cowork
 - mcp
+- opus
 - prompt
 - setup
 - sonnet
 - 新機能
 date: '2026-03-31'
-updated: '2026-12-25'
+updated: '2026-12-27'
 sources:
 - url: https://zenn.dev/whipea/articles/e63135d29f8e1f
   title: Claude Codeに課金してみたので、無料プランのAIで作った日記アプリのコードを本気レビューしてもらった
@@ -47,6 +48,9 @@ sources:
 - url: https://qiita.com/murzim/items/4e31dc829a676eaf8c63
   title: 名探偵Codex〜Claude Codeが書いたコードをレビューさせるたびに、事件が起きる〜
   date: '2026-12-25'
+- url: https://zenn.dev/localai_lab/articles/ai-review-chain-browser-game
+  title: AIどうしのレビューで不具合はどこまで減るか：ブラウザゲーム7条件の比較で17件→2件
+  date: '2026-12-27'
 ---
 
 
@@ -58,7 +62,20 @@ sources:
 
 
 
+
 # Code Review Workflow
+
+---
+
+## 2026-12-27
+
+### AIどうしのレビューで不具合はどこまで減るか：ブラウザゲーム7条件の比較で17件→2件
+
+Claude Codeが作ったブラウザゲーム（1,118行）を別のAIにレビューさせ、作り手のClaudeが修正する「段」を重ねると不具合がどこまで減るかを、レビューなし・1段・2段の7条件で比較した検証記事。台帳17件の不具合は、1段で6〜9件（ローカルLLMの段のみ16件）、2段で2件まで減り、点数は92点から96点になった。「別のAI」と「同じAIの見直し」で件数に差はなく、レビュー役の順番を入れ替えても点と件数は同じだった。ただしClaude自身の「直した」報告が実際には直っていない例もあり、効果は遊べるかどうかではなく細かい不具合の数に表れたという結論である。
+
+- **ソース**: [Zenn claudecode](https://zenn.dev/localai_lab/articles/ai-review-chain-browser-game)
+- **重要度**: 5/10
+- **タグ**: claude-code, opus, prompt
 
 ---
 

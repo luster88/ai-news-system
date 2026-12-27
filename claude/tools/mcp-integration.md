@@ -12,7 +12,7 @@ tags:
 - setup
 - 新機能
 date: '2026-04-02'
-updated: '2026-12-25'
+updated: '2026-12-27'
 sources:
 - url: https://ai-heartland.com/news/cursor-firecrawl-mcp-aiagent
   title: Cursor × Firecrawl MCPで任意ウェブサイト複製が可能に。AIAgent強化
@@ -48,6 +48,9 @@ sources:
 - url: https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude
   title: Popular to-do app Things now works with ChatGPT and Claude
   date: '2026-12-25'
+- url: https://zenn.dev/cnych/articles/73a4eeb5275b45
+  title: Claude Code・Codex・Gemini CLIに2分で画像・動画生成機能を追加する方法【Nano Banana 3 & Seeda
+  date: '2026-12-27'
 ---
 
 
@@ -60,7 +63,20 @@ sources:
 
 
 
+
 # Mcp Integration
+
+---
+
+## 2026-12-27
+
+### Claude Code・Codex・Gemini CLIに2分で画像・動画生成機能を追加する方法【Nano Banana 3 & Seeda
+
+Claude Code・OpenAI Codex・Gemini CLI といったターミナル型コーディングエージェントに、APIPod の Remote Streamable HTTP MCP サーバー（OAuth 2.1 接続）を追加し、画像・動画生成機能を持たせる方法を紹介する記事。Nano Banana 3、Seedream 5.5、GPT Image 2.6、Seedance 2.5 などのモデルを使い、透過 RGBA アイコン、文字崩れのない OGP バナー、5秒のヒーロー動画を生成してリポジトリへ配置するまでをエージェントに任せられる。APIキー不要で、初回接続時に $0.20 の体験クレジットが付与され、その後は $10 からの従量課金。大容量ファイルのアップロードや CI/CD 向けには MIT ライセンスの apipod CLI の併用が有効とされている。なお、記事はプロモーション色が強く、APIPod という外部サービスの紹介である点に留意が必要。
+
+- **ソース**: [Zenn mcp](https://zenn.dev/cnych/articles/73a4eeb5275b45)
+- **重要度**: 5/10
+- **タグ**: claude-code, mcp, setup
 
 ---
 

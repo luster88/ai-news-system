@@ -5,6 +5,7 @@ subcategory: claude-code-project
 tags:
 - claude-code
 - cowork
+- mcp
 - opus
 - performance
 - prompt
@@ -12,7 +13,7 @@ tags:
 - windows
 - 新機能
 date: '2026-05-11'
-updated: '2026-12-14'
+updated: '2026-12-27'
 sources:
 - url: https://zenn.dev/schhrcat/articles/d2ba511ddf35a1
   title: ClaudeCodeでviライクエディタ「FoxEditor」を作ってみた#1
@@ -41,6 +42,9 @@ sources:
 - url: https://zenn.dev/haruto_miyai/articles/claudemd-entrance-obsidian
   title: CLAUDE.md を「入口」にして、Obsidian の vault を AI に最短で読ませる
   date: '2026-12-14'
+- url: https://zenn.dev/gemcook/articles/claude-projects-intro
+  title: Claude Projectがアップデートされたので、改めて入門してみた：概要と使い方
+  date: '2026-12-27'
 ---
 
 
@@ -50,7 +54,20 @@ sources:
 
 
 
+
 # Claude Code Project
+
+---
+
+## 2026-12-27
+
+### Claude Projectがアップデートされたので、改めて入門してみた：概要と使い方
+
+Claude Project がアップデートされ、プロジェクトが1つの継続的な会話として動くようになった。頼みたいことを会話に送ると、Claude が作業ごとにスレッドへ振り分け、並行して進める。スレッドは基本的にクラウドで動き、各スレッドが作ったファイルはプロジェクトに共有される。従来型は「classic」として残る。対象は Pro・Max・Ultra・Team・Enterprise プランのベータ版。注意点として、並行実行でプラン使用量の消費が早いこと、クラウドのスレッドでは手元のスキルや MCP サーバー、プラグインを使えないこと、1人専用で共有できないことが挙げられている。著者は個人開発の ToDo アプリでの使い方と、通常のチャットとの使い分けを紹介している。
+
+- **ソース**: [Hatena Bookmark Claude](https://zenn.dev/gemcook/articles/claude-projects-intro)
+- **重要度**: 6/10
+- **タグ**: claude-code, 新機能, mcp
 
 ---
 

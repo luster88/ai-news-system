@@ -20,7 +20,7 @@ tags:
 - windows
 - 新機能
 date: '2026-03-26'
-updated: '2026-12-26'
+updated: '2026-12-27'
 sources:
 - url: https://qiita.com/tatematsu-k/items/ac8a83b09b2aa17416c6
   title: claudecodeを使ってAIドリブン開発をする前に読みたかった
@@ -533,6 +533,9 @@ sources:
   title: How Claude Code's creator Boris Cherny changed the way he works with his
     own tool
   date: '2026-12-26'
+- url: https://zenn.dev/karamage/articles/0ef44d8437e7b7
+  title: さよならローカルCLI、Claude Projectsへようこそ
+  date: '2026-12-27'
 ---
 
 
@@ -662,7 +665,20 @@ sources:
 
 
 
+
 # Claude Code Workflow
+
+---
+
+## 2026-12-27
+
+### さよならローカルCLI、Claude Projectsへようこそ
+
+Claude Code の開発者 Boris 氏の投稿をきっかけに、ローカル CLI から新しい Claude Projects へ移行した体験談。Projects は Claude Code のクラウド実行基盤と統合され、Project Coordinator が目標を分解し、隔離された Ubuntu VM 上で複数スレッドを並列実行して調査・実装・テスト・PR 作成まで行う。CLAUDE.md、skills、Hooks はそのまま使え、Project Knowledge と Project Memory も全スレッドで共有される。運用の要点はゴール・判断原則・自己検証手段（Quality Gate）を渡すことで、テストや型検査がないリポジトリではクラウド運用が破綻すると指摘している。
+
+- **ソース**: [Hatena Bookmark Claude](https://zenn.dev/karamage/articles/0ef44d8437e7b7)
+- **重要度**: 6/10
+- **タグ**: claude-code, 新機能, setup
 
 ---
 

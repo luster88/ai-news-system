@@ -10,7 +10,7 @@ tags:
 - setup
 - 新機能
 date: '2026-04-07'
-updated: '2026-12-23'
+updated: '2026-12-27'
 sources:
 - url: https://ai-heartland.com/explain/mcp-server-build-guide
   title: MCPサーバーの作り方2026年完全ガイド：TypeScript・Python両対応チュートリアル
@@ -42,6 +42,12 @@ sources:
 - url: https://zenn.dev/henteko/articles/56616ff59f869b
   title: リモートMCPを実装したらAIエージェントから操作できて便利すぎた
   date: '2026-12-23'
+- url: https://zenn.dev/numekudi/articles/mcp-oauth-chatgpt-claude
+  title: ChatGPTとClaudeからつながるカスタムMCPの認証を自前で作った。CIMD対応と、許可したのに接続できなかった話
+  date: '2026-12-27'
+- url: https://zenn.dev/rakuichi/articles/e5c3d0eb63ee59
+  title: VueとFastMCPでMCP Appsを実装する
+  date: '2026-12-27'
 ---
 
 
@@ -52,7 +58,30 @@ sources:
 
 
 
+
 # Mcp Server Development
+
+---
+
+## 2026-12-27
+
+### ChatGPTとClaudeからつながるカスタムMCPの認証を自前で作った。CIMD対応と、許可したのに接続できなかった話
+
+自作Webサービス（TierSpectrum）をChatGPTやClaudeから操作できるカスタムMCPサーバーにするため、OAuth認可サーバー側を自前実装した体験記。MCP仕様2026-07-28を参照し、401からのresource_metadata案内、Firebase Hosting＋Cloud Run構成でのURL不一致の回避、DCRが非推奨になっていたことからCIMD（URL形式のclient_id）対応へ移行した経緯を解説している。ChatGPT・Claude・Claude CodeのCIMDメタデータの違いや、token_endpoint_auth_methodの単数形と複数形の注意点も扱う。許可しても接続できない問題の原因にも触れているが、本文は途中で終わっている。
+
+- **ソース**: [Zenn claude](https://zenn.dev/numekudi/articles/mcp-oauth-chatgpt-claude)
+- **重要度**: 6/10
+- **タグ**: mcp, claude-api, setup
+
+---
+
+### VueとFastMCPでMCP Appsを実装する
+
+Vue（Tailwind CSS）とPython製のFastMCPを使い、MCP Appsを実装する方法を解説したZenn記事。ViteプラグインのvPite-plugin-singlefileでVueアプリのJS/CSSを1つのindex.htmlにまとめ、FastMCPからUIリソース（ui://のURI）として配信する。ツール定義のAppConfigとUIリソース登録に同じURIを指定することで、ツールと画面を紐づける。題材はF1のタイヤ戦略で、画面からchange_tiresツールを呼び出して動的に操作する。また、画面専用ツールがチャットからLLMに直接呼ばれないよう、visibilityでツールの公開先を制御する方法にも触れている。
+
+- **ソース**: [Zenn mcp](https://zenn.dev/rakuichi/articles/e5c3d0eb63ee59)
+- **重要度**: 5/10
+- **タグ**: mcp, setup, 新機能
 
 ---
 

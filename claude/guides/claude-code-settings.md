@@ -10,7 +10,7 @@ tags:
 - vscode
 - 新機能
 date: '2026-03-31'
-updated: '2026-12-20'
+updated: '2026-12-27'
 sources:
 - url: https://qiita.com/makoto-ogata@github/items/641a26f0d5d40aa1c0c4
   title: Claude Codeのsettings.jsonの設定をしよう
@@ -39,6 +39,9 @@ sources:
 - url: https://zenn.dev/miyan/articles/claude-code-autocompact-400k
   title: Claude Codeのauto-compactが約400Kに：確認・判断・戻し方
   date: '2026-12-20'
+- url: https://qiita.com/ai_lab_0358/items/c15b68ed5281e901611d
+  title: Claude Code設定ファイルの優先順位｜どのファイルに書けば効くかを公式ドキュメントで整理
+  date: '2026-12-27'
 ---
 
 
@@ -48,7 +51,20 @@ sources:
 
 
 
+
 # Claude Code Settings
+
+---
+
+## 2026-12-27
+
+### Claude Code設定ファイルの優先順位｜どのファイルに書けば効くかを公式ドキュメントで整理
+
+Claude Codeの設定ファイル（ユーザー、共有プロジェクト、プロジェクトローカル、管理設定の4種）の優先順位を、公式ドキュメントに基づいて整理した解説記事。同一キーの優先順位は管理設定 ＞ コマンドライン ＞ プロジェクトローカル ＞ 共有プロジェクト ＞ ユーザーの順で、環境変数は階層の外にあり、キーごとに扱いが決まっている。permissions.allow のようなリスト型は結合され、一部のセキュリティ系キーは厳しい値が優先される。設定が効かない場合は /status で読み込まれたファイルを確認し、上位階層での上書きやJSON書式エラー（コメントや末尾カンマ）を疑うのが基本。なお本記事は公式ドキュメントの要約で、実機検証は行われていない。
+
+- **ソース**: [Qiita claudecode](https://qiita.com/ai_lab_0358/items/c15b68ed5281e901611d)
+- **重要度**: 5/10
+- **タグ**: claude-code, setup, 新機能
 
 ---
 
