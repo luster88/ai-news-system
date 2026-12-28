@@ -16,7 +16,7 @@ tags:
 - windows
 - 新機能
 date: '2026-03-25'
-updated: '2026-12-24'
+updated: '2026-12-28'
 sources:
 - url: https://zenn.dev/rimon/articles/11a680c4b530ab
   title: 【Claude Codeから画像生成】画像生成MCPを作ってnpmに公開した — Gemini / OpenAI / FLUX対応
@@ -239,6 +239,12 @@ sources:
 - url: https://zenn.dev/mizuko_dev/articles/4a9115d18640dd
   title: AI 駆動開発を回すほど「自分は何ができるのか」が見えなくなるので、判断を自動で残し、選んで公開できる MCP を作った
   date: '2026-12-24'
+- url: https://zenn.dev/skvnetwork/articles/19c5220c185493
+  title: Claude Code・Cursor・Geminiで記憶を共有し、/compact後の文脈消失を防ぐMCPサーバーを作った
+  date: '2026-12-28'
+- url: https://ai-heartland.com/mcp/cve-mcp-server
+  title: CVE MCP Serverの使い方｜脆弱性の優先度と「低リスク」判定の落とし穴
+  date: '2026-12-28'
 ---
 
 
@@ -303,7 +309,30 @@ sources:
 
 
 
+
 # Mcp Server
+
+---
+
+## 2026-12-28
+
+### Claude Code・Cursor・Geminiで記憶を共有し、/compact後の文脈消失を防ぐMCPサーバーを作った
+
+Claude Code・Cursor・Codex・Gemini CLI 間で永続メモリ・タスクボード・ファイルロックを共有するオープンソース（MIT、Python/FastAPI）の MCP サーバー「SKV Network」の紹介記事。/compact 後の設計制約の抜け落ちと、使用量上限到達時のモデル切り替えに伴う引き継ぎコストを解決することが目的。検索には SQLite FTS5 と 384次元 MiniLM-L12 HNSW のハイブリッド構成を採用し、識別子の完全一致と意味検索の両方をカバーする。記憶は L1〜L3 の階層で管理し、turn ツールの2ステップ呼び出しと「Second Look」検証で保存済み記憶との矛盾を減らす。ホスト版は無料で、docker compose up -d によるセルフホストも可能。
+
+- **ソース**: [Zenn mcp](https://zenn.dev/skvnetwork/articles/19c5220c185493)
+- **重要度**: 5/10
+- **タグ**: mcp, claude-code, cursor
+
+---
+
+### CVE MCP Serverの使い方｜脆弱性の優先度と「低リスク」判定の落とし穴
+
+脆弱性（CVE）の優先度を判定するMCPサーバー「CVE MCP Server」0.2.0を、PythonのMCPクライアントから直接呼び出して検証した記事。triage_cveでCVSS・EPSS・KEV・攻撃コードの有無を集約し0〜100点で返すが、これは独自計算で公式のリスク評価ではない。NVDに無いCVEが「0点・LOW」、APIキー無しのIP検索が「リスクNONE」と出るなど、情報取得失敗が低リスクに見える落とし穴がある。依存ライブラリmcpの2系でFastMCPがMCPServerに改名され起動に失敗するため"mcp<2"を指定して導入する必要がある。READMEのツール名28個中20個が実在せず、ライセンス表記もREADME(MIT)とLICENSEファイル(Apache 2.0)で食い違う。
+
+- **ソース**: [AI Heartland](https://ai-heartland.com/mcp/cve-mcp-server)
+- **重要度**: 5/10
+- **タグ**: mcp, claude-code, setup
 
 ---
 

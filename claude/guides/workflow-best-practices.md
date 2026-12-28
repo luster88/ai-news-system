@@ -14,7 +14,7 @@ tags:
 - sonnet
 - 新機能
 date: '2026-05-24'
-updated: '2026-12-23'
+updated: '2026-12-28'
 sources:
 - url: https://qiita.com/y_tsubasa/items/a0213eaad3402d00ed0a
   title: AI と毎日開発していて定着した、地味だけど効く工夫の棚卸し
@@ -46,6 +46,9 @@ sources:
 - url: https://claude.dev/blog/getting-the-most-out-of-opus-5-6
   title: Getting the most out of Opus 5.6 / claude.dev Blog
   date: '2026-12-23'
+- url: https://zenn.dev/temairazu/articles/114bb6cd91414f
+  title: 何日も続く仕事をAIに任せるとき、plan.mdに書いている5つのこと
+  date: '2026-12-28'
 ---
 
 
@@ -57,7 +60,20 @@ sources:
 
 
 
+
 # Workflow Best Practices
+
+---
+
+## 2026-12-28
+
+### 何日も続く仕事をAIに任せるとき、plan.mdに書いている5つのこと
+
+AIに長期間の仕事を任せる際、会話が切り替わるたびに前の決定事項が失われる問題に対し、担当ごとの会話を1枚の plan.md でつなぐ運用方法を紹介している。plan.md には、頼まれた条件（書き換え禁止）、理由付きの決定事項、禁止操作と見直し条件、「未・進行・完了」の短い状態表記、そして確認していない「まだのこと」の5つの欄を設ける。複数担当が同時に書き込むと内容が消える問題には、書く直前の読み直しと書いた後の確認、正本の場所を毎回指示に明記することで対処している。
+
+- **ソース**: [Zenn claudecode](https://zenn.dev/temairazu/articles/114bb6cd91414f)
+- **重要度**: 4/10
+- **タグ**: claude-code, prompt
 
 ---
 

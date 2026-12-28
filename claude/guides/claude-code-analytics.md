@@ -9,7 +9,7 @@ tags:
 - performance
 - setup
 date: '2026-07-15'
-updated: '2026-09-07'
+updated: '2026-12-28'
 sources:
 - url: https://zenn.dev/mskbhd/articles/lab-102-claude
   title: Claudeのプロジェクト履歴を解析して、自分の作業パターンを可視化してみた
@@ -20,11 +20,27 @@ sources:
 - url: https://zenn.dev/web_benriya/articles/claude-code-ga4-event-tracking-gap-detection
   title: Claude CodeでGA4のイベント計測漏れを自動検知・修正提案する仕組み
   date: '2026-09-07'
+- url: https://zenn.dev/miyan/articles/claude-code-otel-cost-context-failures
+  title: Claude CodeをOTelで観測する：コスト・文脈・失敗の見方と、記録しない設計
+  date: '2026-12-28'
 ---
 
 
 
+
 # Claude Code Analytics
+
+---
+
+## 2026-12-28
+
+### Claude CodeをOTelで観測する：コスト・文脈・失敗の見方と、記録しない設計
+
+Claude Code の利用状況を OpenTelemetry（OTel）で自前バックエンドへ出力し、コスト・文脈・失敗を観測する方法を整理した Zenn 記事。対象はチームへ配布する担当者と SRE／プラットフォーム担当者で、メトリクス・ログ・トレースの3シグナルを独立に選べること、トレーシングは beta でスパン名や属性が変わり得るため土台はメトリクスとイベントにすべきことを解説している。あわせて、内容フラグを使わない「記録しない設計」、managed 設定による OTEL_* 変数の固定と優先順位、リポジトリ側設定が無視される仕様、疎通確認の手順や [3P telemetry] エラーの見方、導入チェックも扱う。「OTelの数字＝請求額」ではない点にも注意を促している。
+
+- **ソース**: [Zenn claudecode](https://zenn.dev/miyan/articles/claude-code-otel-cost-context-failures)
+- **重要度**: 6/10
+- **タグ**: claude-code, setup, performance
 
 ---
 

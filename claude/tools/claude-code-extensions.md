@@ -9,7 +9,7 @@ tags:
 - vscode
 - 新機能
 date: '2026-07-22'
-updated: '2026-11-05'
+updated: '2026-12-28'
 sources:
 - url: https://ai-heartland.com/explain/hallmark-anti-ai-slop-design-skill
   title: Hallmark デザインスキル解説｜AI slopを拒みClaude Code・Cursorで使う
@@ -20,11 +20,27 @@ sources:
 - url: https://ai-heartland.com/agent/claude-mem
   title: claude-mem完全ガイド｜Claude Codeにセッションを跨ぐ永続記憶を足すOSS
   date: '2026-11-05'
+- url: https://zenn.dev/k_saiki/articles/9416484d8545c1
+  title: Claude Code をいくつも並べると誰が自分を待っているか分からなくなるので、Claude Desktop の中に管制塔を作った
+  date: '2026-12-28'
 ---
 
 
 
+
 # Claude Code Extensions
+
+---
+
+## 2026-12-28
+
+### Claude Code をいくつも並べると誰が自分を待っているか分からなくなるので、Claude Desktop の中に管制塔を作った
+
+Claude Desktop のコードタブ内に、複数の Claude Code セッションの状況を一覧表示するパネル「Claude Tower」を mod（プラグイン）として作った事例の紹介記事。承認待ち・回答待ち・エラーのセッションを待ち時間順に並べ、パネルから返事の送信やセッション切り替えができ、「止まっているものは?」といった自然言語での一括依頼にも対応する。当初は別アプリとフック 11 件で構成していたが、ウィンドウ管理や仲介セッション増加などの問題から mod 1 つに作り直した。通知が出せない、回答待ちは推定が混ざる、承認待ちでは直前のツールまでしか分からない、といった制約も明記されている。他セッションの文を「指示」として扱わない安全面の配慮にも触れている。
+
+- **ソース**: [Zenn claude](https://zenn.dev/k_saiki/articles/9416484d8545c1)
+- **重要度**: 5/10
+- **タグ**: claude-code, mcp, 新機能
 
 ---
 

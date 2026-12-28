@@ -15,9 +15,10 @@ tags:
 - prompt
 - setup
 - sonnet
+- vscode
 - 新機能
 date: '2026-04-11'
-updated: '2026-12-27'
+updated: '2026-12-28'
 sources:
 - url: https://ai-heartland.com/explain/claude-code-best-practice-guide-2026
   title: Claude Codeベストプラクティス完全ガイド2026年版｜使い方・Tips・効率化テクニック集
@@ -128,6 +129,15 @@ sources:
 - url: https://qiita.com/parsetree/items/31a51fd685df9b70a5ce
   title: Claude Codeは、押したボタンが効かなかったとき押し直す？架空の画面で試した
   date: '2026-12-27'
+- url: https://zenn.dev/linkedge/articles/24a4a36aebe5dc
+  title: 【Claude Code】2026 年、AI で開発効率を上げるためにやった 7 つのこと
+  date: '2026-12-28'
+- url: https://zenn.dev/wat_builds/articles/stale-docs-mislead-ai
+  title: AI が古い設計書を信じて、提出前に大幅修正になった。だから情報に「状態」と「履歴」を持たせた
+  date: '2026-12-28'
+- url: https://zenn.dev/koizumiiiii/articles/bd51dff1b7d069
+  title: 個人開発でClaude CodeとCodexをどう使っているか
+  date: '2026-12-28'
 ---
 
 
@@ -160,7 +170,40 @@ sources:
 
 
 
+
 # Claude Code Best Practices
+
+---
+
+## 2026-12-28
+
+### 【Claude Code】2026 年、AI で開発効率を上げるためにやった 7 つのこと
+
+2024年はChatGPT、2025年はGitHub Copilot、2026年はClaude Codeを主に使ってきた開発者が、AIで開発効率を上げるために実践した7つの取り組みを紹介する記事。実装はすべてAIに任せること、小さな変更でも先に要件定義をさせること、完了前にAI自身へレビューさせて最大2周に制限することなどが挙げられている。さらにCLAUDE.mdを実装のたびに更新するルール化、コミットメッセージに「なぜ」まで書くこと、AWS CDKでインフラを全てコード化してAIから見えるようにすること、不要コードは削除することも紹介している。
+
+- **ソース**: [Zenn claude](https://zenn.dev/linkedge/articles/24a4a36aebe5dc)
+- **重要度**: 5/10
+- **タグ**: claude-code, vscode, setup
+
+---
+
+### AI が古い設計書を信じて、提出前に大幅修正になった。だから情報に「状態」と「履歴」を持たせた
+
+Claude Code や Codex が更新漏れの古い資料をもとに設計書を作成し、提出前に大幅な修正が必要になった体験から、情報に「状態」と「履歴」を持たせる運用を紹介する記事。決定事項を1件ずつ短く記録し、理由と元の発言を残し、変更時は上書きせず新しい1件を追加して置き換え関係を明記する。さらに CLAUDE.md や AGENTS.md に、食い違った場合にどちらを信じるかを先に書いておくことが重要だとしている。約1か月で237件の決定が蓄積し19件が置き換えられたが、名前変更の反映漏れや、自己報告が必要という限界も正直に述べている。
+
+- **ソース**: [Zenn claudecode](https://zenn.dev/wat_builds/articles/stale-docs-mislead-ai)
+- **重要度**: 5/10
+- **タグ**: claude-code, prompt, setup
+
+---
+
+### 個人開発でClaude CodeとCodexをどう使っているか
+
+Steamゲーム情報サイト「marumieSteam」を一人で開発する筆者が、Claude CodeとCodexの使い分けを紹介する記事。実装・テスト・調査・レビューはAIに任せ、何を作るか、どの案を採用するか、本番に反映するかは自分で決める方針をとっている。実装とは別セッションのCodexにレビューさせ、PowerShell経路の見落としなどを発見した。本番に届く操作は、CLAUDE.mdなどの指示だけに頼らず、hookやGitHub Actions、認証情報の分離、PR必須化といった仕組みで守っている。
+
+- **ソース**: [Zenn claudecode](https://zenn.dev/koizumiiiii/articles/bd51dff1b7d069)
+- **重要度**: 5/10
+- **タグ**: claude-code, prompt, setup
 
 ---
 

@@ -14,7 +14,7 @@ tags:
 - setup
 - 新機能
 date: '2026-05-01'
-updated: '2026-12-26'
+updated: '2026-12-28'
 sources:
 - url: https://zenn.dev/yuzzzn/articles/45626e1ab08e3c
   title: AIコーディングエージェントをセキュアに使うためのハーネス設計
@@ -83,6 +83,9 @@ sources:
 - url: https://qiita.com/NOAH_412/items/fc0e0827613413acc603
   title: Claude Code を「キャラと話せるデスクトップアプリ」にする part3 ― パスワードを AI に渡さずに、AI にブラウザを操作させる
   date: '2026-12-26'
+- url: https://zenn.dev/asamado/articles/bdf8221a553b2b
+  title: Claude Agent SDKのBash権限は「禁止リスト」で守れない。許可リストで絞る
+  date: '2026-12-28'
 ---
 
 
@@ -105,7 +108,20 @@ sources:
 
 
 
+
 # Claude Code Security
+
+---
+
+## 2026-12-28
+
+### Claude Agent SDKのBash権限は「禁止リスト」で守れない。許可リストで絞る
+
+Claude Agent SDKでBashツールの権限を制御する際、rm・curl・git pushなどを正規表現で禁止する「禁止リスト」は書き方を変えるだけで回避されるため不十分だと指摘する記事。対策として、実行してよいコマンドをオプションまで含めて丸ごと一致で列挙する「許可リスト」を canUseTool で判定する方法を、guard.ts のサンプルとともに解説している。拒否時は interrupt: true を付けて処理をその場で終了させること、settingSources: [] で設定ファイル由来の許可を無効化すること、allowedTools に Bash を書かないことなどの注意点も整理している。読み取り専用とみなされるコマンドは guard を通らず、全呼び出しを見たい場合は PreToolUse フックを使う点や、npm test を許可すると package.json の内容が実行される点にも触れている。
+
+- **ソース**: [Zenn claude](https://zenn.dev/asamado/articles/bdf8221a553b2b)
+- **重要度**: 6/10
+- **タグ**: claude-code, claude-api, setup
 
 ---
 

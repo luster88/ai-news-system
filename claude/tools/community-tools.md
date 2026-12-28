@@ -5,12 +5,14 @@ subcategory: community-tools
 tags:
 - claude-code
 - cowork
+- mac
 - opus
 - performance
 - prompt
 - setup
+- 新機能
 date: '2026-03-27'
-updated: '2026-09-24'
+updated: '2026-12-28'
 sources:
 - url: https://www.reddit.com/r/ClaudeAI/comments/1s5bc5e/showcase_world_visualizer_is_claude_dumb_for_you
   title: Showcase] (World Visualizer) Is claude dumb for you today?
@@ -24,12 +26,41 @@ sources:
 - url: https://qiita.com/tasekino/items/e8d0c6f104213a557d1a
   title: 7文字しか投稿できない社内SNSを作った ―「パッション575」
   date: '2026-09-24'
+- url: https://qiita.com/connectonion/items/2f3adb8058ea59387fc4
+  title: Codex の会話を Claude Code に引き継ぐ：`co handoff` でセッションを渡す方法
+  date: '2026-12-28'
+- url: https://qiita.com/deeplink_jp/items/93a185e4954378cde262
+  title: Claude Code / Codex のスマホ連携がつながらない日のための逃げ道
+  date: '2026-12-28'
 ---
 
 
 
 
+
 # Community Tools
+
+---
+
+## 2026-12-28
+
+### Codex の会話を Claude Code に引き継ぐ：`co handoff` でセッションを渡す方法
+
+ConnectOnion の実験的機能 `co handoff` を使い、Codex や Claude Code などのセッションを引き継ぎ資料にまとめて、同僚や自分宛てに渡す方法を解説した記事。資料には自分のメッセージ全文、AI の返答、短いレポート、コードの場所が含まれる。送信前にはプライベートな文や秘密情報が除去され、外部に出る内容の全文がプレビュー表示されるため、承認したときだけ送られる。受け取った側は表示された 1 行を Codex か Claude Code に貼り付けるだけで作業を再開できる。Codex から Claude Code へ移す場合は、自分宛てに送る形で行う。handoff スキルと Python 3.11 以降が必要な co CLI のインストール手順、--agent や --session などのオプションも紹介している。
+
+- **ソース**: [Qiita claudecode](https://qiita.com/connectonion/items/2f3adb8058ea59387fc4)
+- **重要度**: 5/10
+- **タグ**: claude-code, setup, 新機能
+
+---
+
+### Claude Code / Codex のスマホ連携がつながらない日のための逃げ道
+
+Claude Code の Remote Control や Codex のスマホ QR ペアリングが GitHub issue で不具合報告されている状況を踏まえ、公式の経路を通らずスマホから PC のターミナルへ直接入る回避策を紹介する記事。筆者は自社ツール DeepLink リモート版の開発者で、記事は自社ツールの紹介である。PC に DeepLink を入れてリモートターミナルを有効にし、許可するフォルダーを追加すると、スマホから claude / codex を PC 上と同じように操作できる。AI へのリクエストは中継せず、認証も PC 側の設定をそのまま使う。リモートライセンス（月6ドル）が必要で、通知からの直接承認はできず、PC のスリープ中は接続できないなどの制約もある。
+
+- **ソース**: [Qiita claudecode](https://qiita.com/deeplink_jp/items/93a185e4954378cde262)
+- **重要度**: 4/10
+- **タグ**: claude-code, setup, mac
 
 ---
 

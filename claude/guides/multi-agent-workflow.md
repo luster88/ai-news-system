@@ -15,7 +15,7 @@ tags:
 - sonnet
 - 新機能
 date: '2026-03-29'
-updated: '2026-12-27'
+updated: '2026-12-28'
 sources:
 - url: https://www.reddit.com/r/ClaudeAI/comments/1s6jouf/anthropic_shares_how_to_make_claude_code_better
   title: Anthropic shares how to make Claude code better with a harness
@@ -71,6 +71,9 @@ sources:
 - url: https://zenn.dev/week10labo/articles/4743a0a349efde
   title: Claude Codeのサブエージェント、「見る役」には直す道具を渡さない(1つは指示で止めている)
   date: '2026-12-27'
+- url: https://zenn.dev/hippo0913/articles/dual-agent-ssot-agents-md-skills-mcp-architecture
+  title: 単一規約で両ツールを駆動：AGENTS.md・Skills・MCP 共通化アーキテクチャ
+  date: '2026-12-28'
 ---
 
 
@@ -90,7 +93,20 @@ sources:
 
 
 
+
 # Multi Agent Workflow
+
+---
+
+## 2026-12-28
+
+### 単一規約で両ツールを駆動：AGENTS.md・Skills・MCP 共通化アーキテクチャ
+
+Claude Code と Google Antigravity (AGY) を併用するチーム向けに、単一情報源（SSOT）で設定を共通化するアーキテクチャを解説した Zenn の実践記事。業務ロジックは共有コアに集約し、プロトコル差分のみ薄いアダプターで吸収する「Core Once, Thin Adapters Everywhere」を原則とする。AGENTS.md を正本として CLAUDE.md は @ 記法で参照する薄いファイルにし、SKILL.md は段階的開示に対応した共通規約で両ツールに使い回す。Hooks は guard_core.py に --protocol オプションを持たせて両プロトコルに対応し、MCP はマスキング済みテンプレートで管理して、30 行の CI スクリプトで設定のドリフトを検知する。
+
+- **ソース**: [Zenn mcp](https://zenn.dev/hippo0913/articles/dual-agent-ssot-agents-md-skills-mcp-architecture)
+- **重要度**: 5/10
+- **タグ**: claude-code, mcp, setup
 
 ---
 

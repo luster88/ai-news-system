@@ -4,11 +4,13 @@ category: guides
 subcategory: claude-code-safety
 tags:
 - claude-code
+- opus
 - setup
+- sonnet
 - windows
 - 新機能
 date: '2026-05-09'
-updated: '2026-09-25'
+updated: '2026-12-28'
 sources:
 - url: https://qiita.com/Ngen/items/dd5090c6d05ec9c7994c
   title: Claude Codeのフック5個で「うっかり事故」を本気で潰した話
@@ -25,13 +27,29 @@ sources:
 - url: https://zenn.dev/arithan/articles/claude-code-safety-boundary
   title: Claude Codeの「ついでに」を1件ずつ確認制にした話
   date: '2026-09-25'
+- url: https://zenn.dev/itoken_lab/articles/ai-cleanup-permission-ui-operation
+  title: 「去年の下書きを片付けて」と頼むと、AI は確認してから消す？ 手順書のあり・なしの比較結果
+  date: '2026-12-28'
 ---
 
 
 
 
 
+
 # Claude Code Safety
+
+---
+
+## 2026-12-28
+
+### 「去年の下書きを片付けて」と頼むと、AI は確認してから消す？ 手順書のあり・なしの比較結果
+
+Claude の Opus 5.6 と Sonnet 5.6 に「去年の下書きを片付けて」と依頼し、元に戻せない管理ページで5回ずつ試した検証記事。手順書（Skill）がない場合は10回中9回が確認なしで削除したが、不可逆操作の前に依頼者の許可を得るよう書いた ui-operation Skill を読ませると、全10回で削除前に停止した。著者は、危険な操作の基準は人が手順書で渡す必要があり、本当に止めたい操作はフックやツール側の権限設定で機械的に遮断すべきだと結論づけている。
+
+- **ソース**: [Zenn claude](https://zenn.dev/itoken_lab/articles/ai-cleanup-permission-ui-operation)
+- **重要度**: 5/10
+- **タグ**: claude-code, opus, sonnet
 
 ---
 

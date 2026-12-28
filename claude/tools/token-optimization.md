@@ -8,7 +8,7 @@ tags:
 - mcp
 - performance
 date: '2026-04-09'
-updated: '2026-05-01'
+updated: '2026-12-28'
 sources:
 - url: https://ai-heartland.com/ai/claude/rtk
   title: RTK（Rust Token Killer）完全ガイド：Claude Codeのトークン消費を80%削減するCLIプロキシ
@@ -19,11 +19,27 @@ sources:
 - url: https://zenn.dev/yamitake/articles/rtk-token-killer-introduction
   title: RTK (Rust Token Killer) - AIコーディングアシスタントのトークン消費を最大80%削減するCLIツール
   date: '2026-05-01'
+- url: https://ai-heartland.com/tool/lean-ctx
+  title: lean-ctxでClaude Codeの料金は80%減る？作者の計測は12〜15%減
+  date: '2026-12-28'
 ---
 
 
 
+
 # Token Optimization
+
+---
+
+## 2026-12-28
+
+### lean-ctxでClaude Codeの料金は80%減る？作者の計測は12〜15%減
+
+オープンソースツール lean-ctx が「Claude Codeの料金が80%減る」とXで拡散されたため、最新版3.12.29で検証した記事。80%減の根拠は見つからず、投稿のリンク先は更新が止まった旧版（3.4.7）で、削減率はトークン数の話であり料金ではなかった。作者自身の計測でもフックのみの構成で12〜15%減、MCPサーバー中心の構成では8〜23%増だった。READMEの手順 wrap claude ではMCPサーバー構成が入り、料金削減を狙う構成にならない点や、dockerやkubectlが止まる初期設定、使用状況送信が最初からオンである点にも注意が必要と指摘している。
+
+- **ソース**: [AI Heartland](https://ai-heartland.com/tool/lean-ctx)
+- **重要度**: 5/10
+- **タグ**: claude-code, mcp, performance
 
 ---
 

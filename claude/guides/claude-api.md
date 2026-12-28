@@ -15,7 +15,7 @@ tags:
 - sonnet
 - 新機能
 date: '2026-03-25'
-updated: '2026-11-16'
+updated: '2026-12-28'
 sources:
 - url: https://zenn.dev/qinritukou/articles/git-ai-commit
   title: 「fix」とか「update」しか書かないそこのあなたへ。Claudeにコミットメッセージを丸投げする最強エイリアス
@@ -94,6 +94,9 @@ sources:
 - url: https://qiita.com/sakutto-panda/items/7c4680e391edf227b375
   title: Claude APIのmessage threads解説——差分だけ送って長い会話を速くする、単発呼び出しには効かない
   date: '2026-11-16'
+- url: https://qiita.com/sakutto-panda/items/7abefeef822752c6c9d6
+  title: Claude Opus 5.6・Sonnet 5.6への移行で壊れる箇所——content[0].text・過去ターン編集・nullable
+  date: '2026-12-28'
 ---
 
 
@@ -119,7 +122,20 @@ sources:
 
 
 
+
 # Claude Api
+
+---
+
+## 2026-12-28
+
+### Claude Opus 5.6・Sonnet 5.6への移行で壊れる箇所——content[0].text・過去ターン編集・nullable
+
+Claude Opus 5.6 / Sonnet 5.6 は5.5からモデルIDを差し替えるだけでは400エラーになる場合があり、公式は Opus 5.6 で8件、Sonnet 5.6 で9件の破壊的変更を挙げている。この記事は5.5からの移行に絞り、特に影響が大きい3点を整理している。1つ目は thinking が常にオンで、レスポンスが thinking ブロックから始まるため content[0].text が壊れること。2つ目は過去ターンの書き換えで400になること。3つ目は構造化出力の schema_enforcement_failed と nullable などの非標準キーワードで400になること。環境次第の変更として、Opus 5.6 の30日データ保持必須、MCPサーバー名の「:」禁止、バッチ出力上限300Kの不可も挙げ、Pythonのコード例つきで type でブロックを選ぶ対処法を示している。
+
+- **ソース**: [Qiita claude](https://qiita.com/sakutto-panda/items/7abefeef822752c6c9d6)
+- **重要度**: 7/10
+- **タグ**: claude-api, opus, sonnet
 
 ---
 

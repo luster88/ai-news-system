@@ -11,7 +11,7 @@ tags:
 - opus
 - performance
 date: '2026-03-25'
-updated: '2026-12-19'
+updated: '2026-12-28'
 sources:
 - url: https://www.reddit.com/r/ClaudeAI/comments/1s3b9fi/claude_status_update_elevated_errors_on_claudeai
   title: 'Claude Status Update : Elevated Errors on claude.ai on 2026-03-25T13:45:25.000Z'
@@ -61,6 +61,9 @@ sources:
 - url: https://status.claude.com/incidents/2bh29nlrjdcv
   title: Elevated errors for Claude Mythos 5.2 and Claude Fable 5.2
   date: '2026-12-19'
+- url: https://status.claude.com/incidents/vvbkfxvwkx5m
+  title: Some Claude Code on the web and Claude Cowork sessions unresponsive
+  date: '2026-12-28'
 ---
 
 
@@ -75,7 +78,20 @@ sources:
 
 
 
+
 # Service Outage
+
+---
+
+## 2026-12-28
+
+### Some Claude Code on the web and Claude Cowork sessions unresponsive
+
+Claude Status にて、Claude Code on the web と Claude Cowork の一部セッションが応答しなくなるインシデントが報告されました。本文には詳細（原因・影響範囲・復旧状況）が含まれておらず、障害の存在のみが確認できます。影響を受けるユーザーは、公式ステータスページで最新の復旧状況を確認する必要があります。
+
+- **ソース**: [Claude Status](https://status.claude.com/incidents/vvbkfxvwkx5m)
+- **重要度**: 4/10
+- **タグ**: claude-code, cowork, bugfix
 
 ---
 

@@ -9,7 +9,7 @@ tags:
 - setup
 - 新機能
 date: '2026-05-28'
-updated: '2026-12-16'
+updated: '2026-12-28'
 sources:
 - url: https://zenn.dev/masuda_masuo/articles/2026-05-28-mcp-launcher
   title: MCPのクレデンシャルをconfigから追い出す：OSキーストアで一元管理するmcp-launcher
@@ -32,6 +32,9 @@ sources:
 - url: https://zenn.dev/postgate_ai/articles/80dfa6a524583a
   title: サービスアカウントなしで Exchange Server を生成AIにつなぐ：MCP サーバーの権限設計と書き込み操作の守り方
   date: '2026-12-16'
+- url: https://ai-heartland.com/security/owasp-secure-agent-playbook
+  title: OWASP Secure Agent Playbookの使い方｜MCPの監査で差が出た1点
+  date: '2026-12-28'
 ---
 
 
@@ -39,7 +42,20 @@ sources:
 
 
 
+
 # Mcp Security
+
+---
+
+## 2026-12-28
+
+### OWASP Secure Agent Playbookの使い方｜MCPの監査で差が出た1点
+
+OWASP Secure Agent Playbookは、Claude Codeのプラグインとして導入し、MCPサーバーや依存パッケージのセキュリティ監査を決まった手順でAIに実行させる手順書集（18スキル・15手順書）。筆者が17個の問題を仕込んだMCPサーバーで検証したところ、手順書なしでも16個を指摘でき、ありでは17個で、差はOriginの検証のみだった。また、依存パッケージ用手順書にある npm install -g osv-scanner は本物のosv-scannerとは別パッケージを指しており、公式の方法で導入すべきと警告している。PythonのHTTP MCPサーバー利用者にはmcpの1.23.0未満の更新とHost/Origin許可設定の確認も推奨している。
+
+- **ソース**: [AI Heartland](https://ai-heartland.com/security/owasp-secure-agent-playbook)
+- **重要度**: 6/10
+- **タグ**: claude-code, mcp, setup
 
 ---
 

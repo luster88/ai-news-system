@@ -10,7 +10,7 @@ tags:
 - setup
 - 新機能
 date: '2026-04-07'
-updated: '2026-12-27'
+updated: '2026-12-28'
 sources:
 - url: https://ai-heartland.com/explain/mcp-server-build-guide
   title: MCPサーバーの作り方2026年完全ガイド：TypeScript・Python両対応チュートリアル
@@ -48,6 +48,9 @@ sources:
 - url: https://zenn.dev/rakuichi/articles/e5c3d0eb63ee59
   title: VueとFastMCPでMCP Appsを実装する
   date: '2026-12-27'
+- url: https://zenn.dev/masayan1126/articles/skills-over-mcp-tool-skill-roles
+  title: MCPのツールは単純な関数、手順はスキル。Skills over MCPの役割分担と最小実装
+  date: '2026-12-28'
 ---
 
 
@@ -59,7 +62,20 @@ sources:
 
 
 
+
 # Mcp Server Development
+
+---
+
+## 2026-12-28
+
+### MCPのツールは単純な関数、手順はスキル。Skills over MCPの役割分担と最小実装
+
+MCPサーバーがツールと一緒に「使い方の手順書（スキル）」を配布できる Skills over MCP（SEP-2640）の役割分担を解説した記事。ツールは単純な関数として短い説明に留め、業務ルールや手順、数字の見方は SKILL.md を中心としたスキルに持たせることで、基準変更時にツールのコードを触らずに済むと述べる。Python 公式 SDK の mcp 2.4.0 以降で暫定的に対応した最小実装（ツール1つ＋週次報告スキル）と、skills/list・skills/get の仕組み、Claude Code への追加方法（/shop:weekly-report のような呼び出し）も紹介している。
+
+- **ソース**: [Zenn mcp](https://zenn.dev/masayan1126/articles/skills-over-mcp-tool-skill-roles)
+- **重要度**: 6/10
+- **タグ**: mcp, claude-code, 新機能
 
 ---
 

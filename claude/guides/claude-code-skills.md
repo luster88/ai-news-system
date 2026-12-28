@@ -15,7 +15,7 @@ tags:
 - windows
 - 新機能
 date: '2026-03-22'
-updated: '2026-12-25'
+updated: '2026-12-28'
 sources:
 - url: https://qiita.com/souichirou/items/26f3c6fe731e710f62e3
   title: Claude Codeのexample-skillsを全部使いこなすガイド【17種類まとめ】
@@ -137,6 +137,9 @@ sources:
 - url: https://zenn.dev/job/articles/claude-code-skills-mcp-vs-plugin
   title: 自作スキルを別のPCに配る｜MCP の skills とプラグインを Claude Code で比べた
   date: '2026-12-25'
+- url: https://qiita.com/umezu_y/items/c8cc9bc504a67b1ee737
+  title: Claude Code のセッションに番号と印を付ける ― 増えても「ネスト3」で呼べて、待ちと済みが一目で分かる
+  date: '2026-12-28'
 ---
 
 
@@ -173,7 +176,20 @@ sources:
 
 
 
+
 # Claude Code Skills
+
+---
+
+## 2026-12-28
+
+### Claude Code のセッションに番号と印を付ける ― 増えても「ネスト3」で呼べて、待ちと済みが一目で分かる
+
+Claude デスクトップアプリ（Windows）の Code タブで、1つのセッションから複数のネストされたセッションを並行して立てる際に、見分けやすくするための自作スキル2種を紹介する記事。番号スキルは「1.」「2-1.」のように名前へ番号を自動で振り、「ネスト3はどうなった？」と番号で呼べるようにする。印スキルは「ウェイトマーク」で⏸️（待ち）、「ダンマーク」で✅（済み）を名前の頭に付け、✅ の前には会話を読み返して、やり残しがないかを確認する。スキルは貼り付けるだけで導入できるが、CLI や Chat タブにはサイドバーがないため、そのままでは使えない。
+
+- **ソース**: [Qiita claude](https://qiita.com/umezu_y/items/c8cc9bc504a67b1ee737)
+- **重要度**: 5/10
+- **タグ**: claude-code, 新機能, windows
 
 ---
 

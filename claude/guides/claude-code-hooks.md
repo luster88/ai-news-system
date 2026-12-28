@@ -14,7 +14,7 @@ tags:
 - windows
 - 新機能
 date: '2026-03-23'
-updated: '2026-12-26'
+updated: '2026-12-28'
 sources:
 - url: https://qiita.com/pro-tein/items/49e5dbec705c3497dd51
   title: 【Claude Code】Hooks機能でデスクトップ通知を設定してみた
@@ -119,6 +119,9 @@ sources:
 - url: https://zenn.dev/uzunaru/articles/claude-code-rm-hook-git-commit
   title: Claude Code の rm を止めるフックが、git commit まで止めていませんか
   date: '2026-12-26'
+- url: https://qiita.com/mukai3/items/98d8b4dcb137d07d3515
+  title: Claude Codeの自作削除ガード、テスト107件合格でも対象の12体中8体が名前の判定から漏れていた
+  date: '2026-12-28'
 ---
 
 
@@ -149,7 +152,20 @@ sources:
 
 
 
+
 # Claude Code Hooks
+
+---
+
+## 2026-12-28
+
+### Claude Codeの自作削除ガード、テスト107件合格でも対象の12体中8体が名前の判定から漏れていた
+
+Claude Codeの PreToolUse フック guard.py で、削除や git reset --hard を止める自作ガードを運用していた筆者が、テスト107件が全て合格していたにもかかわらず、縛る対象のサブエージェント12体のうち8体が名前判定(AGENT_RE)から漏れていたことを測り直しで発見した事例。テストが「何を止めるか」に偏り「誰を止めるか」を検証しておらず、前回のセッションIDの控えが残っていると、判定関数を壊しても107/107で合格する問題も判明した。過去の呼び出し1007回を通し直すと約9割は2段目の判定で対象になったが、対象外のまま動いたとみられる呼び出しが47回あり、禁止フォルダへの書き込みも1回成功していた。
+
+- **ソース**: [Qiita claudecode](https://qiita.com/mukai3/items/98d8b4dcb137d07d3515)
+- **重要度**: 5/10
+- **タグ**: claude-code, bugfix, prompt
 
 ---
 
