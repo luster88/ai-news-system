@@ -3,14 +3,16 @@ title: Claude Code Settings
 category: guides
 subcategory: claude-code-settings
 tags:
+- claude-api
 - claude-code
 - performance
+- pricing
 - prompt
 - setup
 - vscode
 - 新機能
 date: '2026-03-31'
-updated: '2026-12-27'
+updated: '2026-12-29'
 sources:
 - url: https://qiita.com/makoto-ogata@github/items/641a26f0d5d40aa1c0c4
   title: Claude Codeのsettings.jsonの設定をしよう
@@ -42,6 +44,9 @@ sources:
 - url: https://qiita.com/ai_lab_0358/items/c15b68ed5281e901611d
   title: Claude Code設定ファイルの優先順位｜どのファイルに書けば効くかを公式ドキュメントで整理
   date: '2026-12-27'
+- url: https://forest.watch.impress.co.jp/docs/serial/aistream/2167855.html
+  title: マニアックな「Claude」の使いこなし！ 定額契約はそのままに“秘書役”をAPIで運用する【生成AIストリーム】
+  date: '2026-12-29'
 ---
 
 
@@ -52,7 +57,20 @@ sources:
 
 
 
+
 # Claude Code Settings
+
+---
+
+## 2026-12-29
+
+### マニアックな「Claude」の使いこなし！ 定額契約はそのままに“秘書役”をAPIで運用する【生成AIストリーム】
+
+Claude の定額契約（Team プラン等）は開発用にそのまま残し、秘書役の Claude Code だけを API 従量課金に分離して運用する方法を解説した記事。鍵を .env に置き、鍵を出力するだけの PowerShell スクリプトを apiKeyHelper に指定した専用設定ファイルを作り、起動時に --settings オプションで渡すことで、他のセッションに影響させずに実現できる。Team プランに付く月次 API クレジットは claude -p や自作プログラムでは使えるが、Claude Code の対話では「Credit balance too low」となり使えない点にも注意が必要。Windows 11・Claude Code v2.1.348/v2.1.353 で検証済みで、最後に秘書役から別の API を呼ぶ例も紹介している。
+
+- **ソース**: [Hatena Bookmark Claude](https://forest.watch.impress.co.jp/docs/serial/aistream/2167855.html)
+- **重要度**: 5/10
+- **タグ**: claude-code, claude-api, pricing
 
 ---
 

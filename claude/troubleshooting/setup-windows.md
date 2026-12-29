@@ -10,7 +10,7 @@ tags:
 - setup
 - windows
 date: '2026-03-29'
-updated: '2026-12-11'
+updated: '2026-12-29'
 sources:
 - url: https://qiita.com/kan2530/items/fbac7254b3375a9fe690
   title: 【実体験】Claude Cowork（Windows）セットアップ時に仮想化が有効にできなかった話とBIOS設定での解決方法
@@ -33,6 +33,9 @@ sources:
 - url: https://zenn.dev/charge0315/articles/windows-claude-code-ship-watch
   title: Windows の Claude Code で /ship を打つと、PR の見守り（ウォッチ）が始まらない
   date: '2026-12-11'
+- url: https://zenn.dev/ai_jikatsu_log/articles/windows-ai-cp932-shell-traps
+  title: WindowsでAIに作業させて踏んだ文字コードとシェルの罠を、CP932で8つ再現した
+  date: '2026-12-29'
 ---
 
 
@@ -41,7 +44,20 @@ sources:
 
 
 
+
 # Setup Windows
+
+---
+
+## 2026-12-29
+
+### WindowsでAIに作業させて踏んだ文字コードとシェルの罠を、CP932で8つ再現した
+
+Windows 上で Claude などの AI にスクリプトを実行させる際に踏みやすい文字コード（CP932）とシェルの罠を、プロセス単位で 932 に固定した環境で再現した 8 項目のうち主要なものを解説した記事。絵文字の print がリダイレクト時だけ失敗する問題では、python -I が PYTHON* 環境変数を無視するため、python -I -X utf8 と指定するのが有効だとしている。また、UTF-8 が CP932 として誤読されて日本語項目だけが全部「なし」になるエラーなしの文字化けや、BOM なし .ps1 が PowerShell 5.1 で閉じ引用符が消えて実行不能になる問題、PowerShell 7 でも外部コマンドの日本語が化ける点を紹介。対策として、Claude Code のフックで BOM を自動付与する運用例も示している。
+
+- **ソース**: [Zenn claudecode](https://zenn.dev/ai_jikatsu_log/articles/windows-ai-cp932-shell-traps)
+- **重要度**: 5/10
+- **タグ**: claude-code, windows, bugfix
 
 ---
 

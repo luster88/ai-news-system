@@ -6,11 +6,12 @@ tags:
 - claude-api
 - claude-code
 - haiku
+- opus
 - performance
 - pricing
 - prompt
 date: '2026-04-23'
-updated: '2026-12-17'
+updated: '2026-12-29'
 sources:
 - url: https://zenn.dev/ai_arai_ally/articles/20260422-1601-claude-code-prompt-caching-api
   title: Claude Code の Prompt Caching で API コスト 1/8 削減
@@ -27,13 +28,29 @@ sources:
 - url: https://qiita.com/maskot1977/items/85b0d15ab6d2623f0699
   title: CCDV-F対策：コスト最適化を実践する — プロンプトキャッシングとバッチの試算
   date: '2026-12-17'
+- url: https://zenn.dev/ai_mv_generator/articles/claude-opus-5-5-cache-routing-zenn-zenn
+  title: Claude Opus 5.5 API 長文キャッシュ損益分岐と安定運用ルーティング設計
+  date: '2026-12-29'
 ---
 
 
 
 
 
+
 # Prompt Caching Optimization
+
+---
+
+## 2026-12-29
+
+### Claude Opus 5.5 API 長文キャッシュ損益分岐と安定運用ルーティング設計
+
+Claude Opus 5.5 API の公開単価（2026-12-23 時点）をもとに、プロンプトキャッシュの損益分岐点を計算した解説記事。通常入力を1.0とすると5分書込は1.25倍、1時間書込は2.00倍、読込は0.05倍で、5分TTLは2回目から、1時間TTLは3回目から黒字になる。100Kトークンのプレフィックスを10回使う例では、5分TTLが1回失効するだけで1時間TTLの方が安くなる。TTL自動選択・予算キャップ・フォールバックをまとめたTypeScriptのゲートウェイ設計と、ヒット率が伸びない3つの原因（時刻やIDの混入、ツール順序の揺れ、即時の別モデル切替）も紹介している。なお、単価や料金は第三者ゲートウェイ（BeatAPI）経由の記述を含むため、公式料金での確認が必要。
+
+- **ソース**: [Zenn claude](https://zenn.dev/ai_mv_generator/articles/claude-opus-5-5-cache-routing-zenn-zenn)
+- **重要度**: 5/10
+- **タグ**: claude-api, opus, pricing
 
 ---
 

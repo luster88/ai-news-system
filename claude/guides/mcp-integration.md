@@ -6,13 +6,14 @@ tags:
 - claude-api
 - claude-code
 - cowork
+- cursor
 - mcp
 - performance
 - setup
 - sonnet
 - 新機能
 date: '2026-04-04'
-updated: '2026-12-24'
+updated: '2026-12-29'
 sources:
 - url: https://qiita.com/lovanaut/items/15fb6f0703f114000b78
   title: ChatGPTやClaudeからFORMLOVAを触り始める最短ガイド
@@ -59,6 +60,12 @@ sources:
 - url: https://zenn.dev/nocodesolutions/articles/833daaf31495f0
   title: Skillsは最新ですか？全員に最新版が届くMCPの作り方
   date: '2026-12-24'
+- url: https://zenn.dev/yamato_snow/articles/claude-code-skills-from-mcp-server
+  title: Claude Code の Skill を MCP サーバーから配る｜正式提供で変わったことと、手元の Skill との使い分け
+  date: '2026-12-29'
+- url: https://qiita.com/unoshinichiro4/items/66999c875b8c33573bf7
+  title: MCPアプリを6本申請して分かった、差し戻しを減らす23のコツと提出前チェックリスト
+  date: '2026-12-29'
 ---
 
 
@@ -73,7 +80,40 @@ sources:
 
 
 
+
 # Mcp Integration
+
+---
+
+## 2026-12-29
+
+### Claude Code の Skill を MCP サーバーから配る｜正式提供で変わったことと、手元の Skill との使い分け
+
+Claude Code 2.1.353 で、MCP サーバーから Skill を配布する機能が正式提供になったことを解説する Zenn 記事。Skill を1つだけ配る MCP サーバーを Python SDK（2.4.0 以降）で作り、手元の Skill と同じ中身で比較検証している。使い分けの基準はリポジトリ数ではなく、「個人用の手順は ~/.claude/skills/」「利用者や契約で中身が変わる手順やサーバーの Tool と一緒に直したい手順は MCP」「単一リポジトリ専用の手順は .claude/skills/」という整理である。Team/Enterprise では 2027年1月21日に初期設定がオンになる予定で、ゼロデータ保持などの設定がある組織はオフのままとのこと。
+
+- **ソース**: [Zenn claude](https://zenn.dev/yamato_snow/articles/claude-code-skills-from-mcp-server)
+- **重要度**: 6/10
+- **タグ**: claude-code, mcp, 新機能
+
+---
+
+### MCPアプリを6本申請して分かった、差し戻しを減らす23のコツと提出前チェックリスト
+
+ProtoductAI株式会社が、MCPでつなぐアプリ6本をChatGPTのプラグイン一覧、Claudeのコネクタディレクトリ、公式MCP Registryに申請した経験から、差し戻しを減らす23のコツと提出前チェックリストをまとめた記事。指摘は道具の注釈（readOnlyHint等）、道具の説明や結果の書き方、掲載文に集中した。たとえば「読むだけ」の道具が初回に入れ物を自動作成していたため、書き込みとみなされて差し戻された例がある。ChatGPTの下書きの自動チェックは提出前に0件にでき、Lore 1.1.0は0件にして約半日で承認された。審査の待ち時間は1分以内から49日までばらついた。ChatGPTもClaudeも承認後に自分で公開操作が必要で、公式MCP Registryは人の審査がなく同日に6本が掲載された。Cursor・Grok向けは公開リポジトリで対応した。
+
+- **ソース**: [Qiita claude](https://qiita.com/unoshinichiro4/items/66999c875b8c33573bf7)
+- **重要度**: 6/10
+- **タグ**: mcp, claude-api, cursor
+
+---
+
+### Claude Code の Skill を MCP サーバーから配る｜正式提供で変わったことと、手元の Skill との使い分け
+
+Claude Code 2.1.353 で、MCP サーバーから Skill を配布する機能が正式提供になった。記事では Skill を1つ配るローカル MCP サーバーを Python SDK（2.4.0 以降）で作り、手元の Skill と同じ内容で比較している。分ける基準はリポジトリ数ではなく、使う人や契約で中身が変わる手順やサーバーの Tool と一緒に直したい手順は MCP 向き、自分用は ~/.claude/skills/、単一リポジトリ用は .claude/skills/ とする。Team/Enterprise では 2027年1月21日に初期設定がオンになる予定で、事前に使うか止めるかの判断が必要。SKILL.md の name とフォルダ名の不一致で起動しないなど、トラブル対処も紹介されている。
+
+- **ソース**: [Zenn mcp](https://zenn.dev/yamato_snow/articles/claude-code-skills-from-mcp-server)
+- **重要度**: 6/10
+- **タグ**: claude-code, mcp, 新機能
 
 ---
 

@@ -12,7 +12,7 @@ tags:
 - sonnet
 - 新機能
 date: '2026-04-18'
-updated: '2026-12-17'
+updated: '2026-12-29'
 sources:
 - url: https://www.reddit.com/r/ClaudeAI/comments/1sp1mzs/look_how_they_massacred_my_boy
   title: Look how they massacred my boy
@@ -48,6 +48,10 @@ sources:
 - url: https://jo3-l.dev/posts/chonky-sdk
   title: The Anthropic and OpenAI SDKs blew up my Go binary size by 75 MB
   date: '2026-12-17'
+- url: https://note.com/howdy39/n/n993b2da71f36
+  title: 新しい Claude Projects を触って、Slack と Notion の役割が変わりそうだなと思った話｜Tatsuya Nakano /
+    howdy39
+  date: '2026-12-29'
 ---
 
 
@@ -60,7 +64,20 @@ sources:
 
 
 
+
 # Community Feedback
+
+---
+
+## 2026-12-29
+
+### 新しい Claude Projects を触って、Slack と Notion の役割が変わりそうだなと思った話｜Tatsuya Nakano / howdy39
+
+Anthropic の Boris Cherny 氏が「仕事の95%を Projects でやっている」と投稿したことをきっかけに、筆者が新しい Claude Projects を数日使った感想をまとめた記事。リポジトリやフォルダ単位ではなく「プロジェクト」単位で作業をまとめられる点を自然な設計と評価している。現状は個人専用だが、チーム共有、メンバー間チャット、簡易タスク管理が加われば、Slack や Notion の役割が大きく変わるという個人的な未来予想を述べている。
+
+- **ソース**: [Hatena Bookmark Claude](https://note.com/howdy39/n/n993b2da71f36)
+- **重要度**: 4/10
+- **タグ**: 新機能, cowork
 
 ---
 

@@ -8,7 +8,7 @@ tags:
 - mcp
 - performance
 date: '2026-04-09'
-updated: '2026-12-28'
+updated: '2026-12-29'
 sources:
 - url: https://ai-heartland.com/ai/claude/rtk
   title: RTK（Rust Token Killer）完全ガイド：Claude Codeのトークン消費を80%削減するCLIプロキシ
@@ -22,12 +22,28 @@ sources:
 - url: https://ai-heartland.com/tool/lean-ctx
   title: lean-ctxでClaude Codeの料金は80%減る？作者の計測は12〜15%減
   date: '2026-12-28'
+- url: https://zenn.dev/specforge/articles/13ac64c651f58d
+  title: 公開MCPサーバー420件を実測して見えた「コンテキストToken爆発」とキャッシュ安全性の検証
+  date: '2026-12-29'
 ---
 
 
 
 
+
 # Token Optimization
+
+---
+
+## 2026-12-29
+
+### 公開MCPサーバー420件を実測して見えた「コンテキストToken爆発」とキャッシュ安全性の検証
+
+公開されている認証不要の Streamable HTTP MCP エンドポイント420件をプローブし、tools/list が正常に返った94件について、ツール定義のトークン消費量とプロンプトキャッシュ安全性を計測した記事。ツール定義トークンの中央値は約1,414 tokens（chars/4 の概算）で、100ターンあたりの未キャッシュ入力コストは中央値 $0.42。連続2回の tools/list がバイト単位で一致する Cache-Safe は94件すべてで、順序やスキーマの揺れはなかった。説明文や inputSchema が簡潔なサーバーは軽量だが、肥大化したサーバーは単一ツールで800 tokensを超えることがあった。著者の計測ツールやリーダーボード、Remote MCP Server の宣伝、Cloudflare Workers での Webhook HMAC 検証の補足も含まれる。
+
+- **ソース**: [Zenn mcp](https://zenn.dev/specforge/articles/13ac64c651f58d)
+- **重要度**: 5/10
+- **タグ**: mcp, performance, claude-code
 
 ---
 

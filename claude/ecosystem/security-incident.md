@@ -5,9 +5,11 @@ subcategory: security-incident
 tags:
 - bugfix
 - claude-code
+- mac
 - release
+- windows
 date: '2026-04-01'
-updated: '2026-10-29'
+updated: '2026-12-29'
 sources:
 - url: https://techcrunch.com/2026/04/01/anthropic-took-down-thousands-of-github-repos-trying-to-yank-its-leaked-source-code-a-move-the-company-says-was-an-accident
   title: Anthropic took down thousands of GitHub repos trying to yank its leaked source
@@ -21,11 +23,50 @@ sources:
   title: AI agents hacked Anthropic, maker of arguably the most capable AI models
     for cyberdefense
   date: '2026-10-29'
+- url: https://qiita.com/Pulsar-K/items/cd29c91922c68a9ef369
+  title: Claude デスクトップアプリの端末チェック（Umber Finch）の件を、公式の説明と報道と手元の版で整理する
+  date: '2026-12-29'
+- url: https://the-decoder.com/anthropic-faces-criticism-over-hidden-data-collection-in-claude-apps
+  title: Anthropic faces criticism over hidden data collection in Claude apps
+  date: '2026-12-29'
 ---
 
 
 
+
 # Security Incident
+
+---
+
+## 2026-12-29
+
+### Claude デスクトップアプリの端末チェック（Umber Finch）の件を、公式の説明と報道と手元の版で整理する
+
+Claude デスクトップアプリに含まれていた端末チェックのコード（通称 Umber Finch）について、海外報道2本、Anthropic 公式の説明、公式ドキュメントを突き合わせて整理した Qiita 記事。報道では端末構成（マシンID、TPM、ウイルス対策状態、待ち受けポートなど）を問い合わせる仕組みが確認されたが、ファイルやソースコードを送ったという記述はなく、チャットも読んでいないとされる。Anthropic は12月29日に公式説明を出し、テスト期間・対象割合・収集内容・データ削除を明示した。筆者は macOS 版（20.3155.2）で該当コードを含む版が入っていたことを確認したが、自分のアカウントが対象だったかは不明と述べている。CLI のみの利用者とデスクトップアプリ利用者で影響が異なる点も指摘している。
+
+- **ソース**: [Qiita claude](https://qiita.com/Pulsar-K/items/cd29c91922c68a9ef369)
+- **重要度**: 6/10
+- **タグ**: claude-code, mac, windows
+
+---
+
+### Anthropic faces criticism over hidden data collection in Claude apps
+
+Anthropic は Claude Desktop に組み込まれていたデバイス検証機能「Umber Finch」を無効化した。X ユーザーの WildVariable01 が Windows 版をオフライン環境でテストしたところ、この機能は 153 件のシステムクエリを実行し、136 フィールドのレポートを生成していた。収集対象にはデバイス識別子、ハードウェア・ネットワーク情報、キーボードやマウスの操作情報などが含まれるとされる。Claude Code も Git データなどを別途収集していると指摘された。Anthropic の Addy Osmani は、この機能は一部アカウントで有効化されていたもので、アカウントファームやアクセス権の無断転売を検知する目的であり、チャット内容は読み取っていないと説明した。今後同様の不正対策を行う場合は仕組みをより詳しく説明するとし、自身は変更に関与しておらず、発覚後に停止を働きかけたとも述べている。
+
+- **ソース**: [The Decoder Claude](https://the-decoder.com/anthropic-faces-criticism-over-hidden-data-collection-in-claude-apps)
+- **重要度**: 6/10
+- **タグ**: claude-code, windows
+
+---
+
+### Claude デスクトップアプリの端末チェック（Umber Finch）の件を、公式の説明と報道と手元の版で整理する
+
+Claude デスクトップアプリに含まれていた暗号化された端末チェックコード（報道名 Umber Finch）について、海外報道2本、Anthropic公式ヘルプセンターの説明、公式ドキュメント、手元のmacOS版（20.3155.2）を出典付きで整理した記事。報道によると問い合わせは端末構成（マシンID、TPM、Secure Boot、待ち受けポート等）が対象で、ファイルやソースコードを送った記述はなく、公式も不正アカウント量産・アクセス転売の検出目的のテストでチャットや文書は読んでいないと説明し、データ削除も明記している。CLIのみ利用の人とデスクトップアプリ利用者で状況が異なる点や、著者のアカウントが対象かは不明である点も指摘している。
+
+- **ソース**: [Qiita claudecode](https://qiita.com/Pulsar-K/items/cd29c91922c68a9ef369)
+- **重要度**: 6/10
+- **タグ**: claude-code, mac, windows
 
 ---
 

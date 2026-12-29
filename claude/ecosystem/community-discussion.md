@@ -17,7 +17,7 @@ tags:
 - sonnet
 - 新機能
 date: '2026-03-22'
-updated: '2026-11-05'
+updated: '2026-12-29'
 sources:
 - url: https://www.reddit.com/r/ClaudeAI/comments/1s08r1c/karpathy_says_he_hasnt_written_a_line_of_code
   title: Karpathy says he hasn't written a line of code since December and is in "perpetual
@@ -107,6 +107,9 @@ sources:
 - url: https://www.reddit.com/r/ClaudeAI/comments/1xnnqkg/show_me_claude_code_projects_that_dont_look
   title: Show me Claude Code projects that DON’T look vibecoded
   date: '2026-11-05'
+- url: https://qiita.com/xeje/items/d5841383a0f91b6ba90a
+  title: Claudeの「事前学習ブロック」と#DeClaude騒動｜Opus 5.6の破壊的変更と脱ロックイン設計
+  date: '2026-12-29'
 ---
 
 
@@ -135,7 +138,20 @@ sources:
 
 
 
+
 # Community Discussion
+
+---
+
+## 2026-12-29
+
+### Claudeの「事前学習ブロック」と#DeClaude騒動｜Opus 5.6の破壊的変更と脱ロックイン設計
+
+2026年12月18日にAnthropicが発表した「LLM事前学習研究の制限」（Opus 5.6以降でトークナイザやモデルアーキテクチャなど5領域をデフォルトでブロック）と、それを受けて登場した#DeClaude運動を時系列で整理した記事。ブロックの根拠は「compute multiplier（アルゴリズム改善による計算効率の向上）」の拡散を防ぐことで、モデルサイズを問わず対象となり、ブロック時は旧モデルへ自動フォールバックする。日常のコーディングやLLM以外の機械学習、既存モデルのファインチューニングは原則対象外。さらにOpus 5.6/Sonnet 5.6のAPI移行で400エラーになり得る破壊的変更（30日保持、thinking設定など）と、特定ベンダーに依存しない脱ロックイン設計の実践手順を扱う。ただし本文は途中で切れており、後半の詳細は確認できない。
+
+- **ソース**: [Qiita claude](https://qiita.com/xeje/items/d5841383a0f91b6ba90a)
+- **重要度**: 6/10
+- **タグ**: opus, claude-api, 新機能
 
 ---
 

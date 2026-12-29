@@ -12,7 +12,7 @@ tags:
 - sonnet
 - 新機能
 date: '2026-03-26'
-updated: '2026-12-25'
+updated: '2026-12-29'
 sources:
 - url: https://zenn.dev/nup/articles/20260326-9a43417f4ffb
   title: Claude Codeに長期記憶を持たせたら、開発壁打ちが激変した話
@@ -32,6 +32,9 @@ sources:
 - url: https://zenn.dev/nishi0001/articles/claude-code-memory-stale-paths
   title: Claude Codeのメモリに書いたパスは、17%がもう無かった。起動時のフックで警告すると、効き目は文の書き方で変わった
   date: '2026-12-25'
+- url: https://zenn.dev/kuma_reborn_dev/articles/17937b23096e23
+  title: CLAUDE.mdはいつ読まれるのか。親・直下・サブフォルダに合言葉を書いて確かめた
+  date: '2026-12-29'
 ---
 
 
@@ -39,7 +42,20 @@ sources:
 
 
 
+
 # Claude Code Memory
+
+---
+
+## 2026-12-29
+
+### CLAUDE.mdはいつ読まれるのか。親・直下・サブフォルダに合言葉を書いて確かめた
+
+Claude Codeで、親フォルダ・作業フォルダ直下・サブフォルダのCLAUDE.mdにそれぞれ別の合言葉を書き、どの時点で読み込まれるかを検証した記事。起動時に渡るのは作業フォルダとその上位（親）のCLAUDE.mdで、上書きではなく上から順に連結されて全部渡る。サブフォルダのCLAUDE.mdは、その中のファイルを読み書きした時点で渡ることが確認できた。著者は親のCLAUDE.mdに書いた「テストはまだ無い」という古い記述に22日間気づかなかった経験から、プロジェクト固有の内容を各プロジェクトのCLAUDE.mdへ移し、親には共通事項だけを残す整理方針を示している。
+
+- **ソース**: [Zenn claude](https://zenn.dev/kuma_reborn_dev/articles/17937b23096e23)
+- **重要度**: 5/10
+- **タグ**: claude-code, setup, prompt
 
 ---
 

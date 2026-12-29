@@ -15,7 +15,7 @@ tags:
 - sonnet
 - 新機能
 date: '2026-03-29'
-updated: '2026-12-28'
+updated: '2026-12-29'
 sources:
 - url: https://www.reddit.com/r/ClaudeAI/comments/1s6jouf/anthropic_shares_how_to_make_claude_code_better
   title: Anthropic shares how to make Claude code better with a harness
@@ -74,6 +74,9 @@ sources:
 - url: https://zenn.dev/hippo0913/articles/dual-agent-ssot-agents-md-skills-mcp-architecture
   title: 単一規約で両ツールを駆動：AGENTS.md・Skills・MCP 共通化アーキテクチャ
   date: '2026-12-28'
+- url: https://zenn.dev/tanashun/articles/ai-game-dev-agent-roles
+  title: ゲームを AI と作るなら、役割ごとにエージェントを分ける
+  date: '2026-12-29'
 ---
 
 
@@ -94,7 +97,20 @@ sources:
 
 
 
+
 # Multi Agent Workflow
+
+---
+
+## 2026-12-29
+
+### ゲームを AI と作るなら、役割ごとにエージェントを分ける
+
+個人開発の和風モンスター育成RPG「テイマーズライフ」をClaude Codeと共に作り、App Storeの有料RPGランキング24位に入った事例から、役割ごとにエージェントを分けるコツを紹介する記事。名付け担当・アートディレクター・サウンドディレクター・ライターなどをサブエージェントとして定義し、作る役と見る役を分けること、点検のタイミングを進行役への指示に明記することを推奨している。「あなたは優秀なエンジニアです」という一文は不要だが、すべきこと・判断基準・担当範囲を書く役割定義には今も価値があると主張し、~/.claude/agents/ にMarkdownで置く具体的な書き方も示している。
+
+- **ソース**: [Zenn claude](https://zenn.dev/tanashun/articles/ai-game-dev-agent-roles)
+- **重要度**: 6/10
+- **タグ**: claude-code, prompt, 新機能
 
 ---
 

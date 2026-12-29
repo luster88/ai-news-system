@@ -14,7 +14,7 @@ tags:
 - windows
 - 新機能
 date: '2026-03-23'
-updated: '2026-12-28'
+updated: '2026-12-29'
 sources:
 - url: https://qiita.com/pro-tein/items/49e5dbec705c3497dd51
   title: 【Claude Code】Hooks機能でデスクトップ通知を設定してみた
@@ -122,6 +122,12 @@ sources:
 - url: https://qiita.com/mukai3/items/98d8b4dcb137d07d3515
   title: Claude Codeの自作削除ガード、テスト107件合格でも対象の12体中8体が名前の判定から漏れていた
   date: '2026-12-28'
+- url: https://qiita.com/kanautech/items/5b367dc1972a4fc8cfbd
+  title: Claude Codeのhookでデプロイを「許可・確認・停止」に分ける。hookが無いと素通りする失敗も試した
+  date: '2026-12-29'
+- url: https://zenn.dev/devlog/articles/regex-guard-hook-bypass
+  title: Claude Codeのガードフックを正規表現で書いたら、2巡のレビューで7通りすり抜けた
+  date: '2026-12-29'
 ---
 
 
@@ -153,7 +159,30 @@ sources:
 
 
 
+
 # Claude Code Hooks
+
+---
+
+## 2026-12-29
+
+### Claude Codeのhookでデプロイを「許可・確認・停止」に分ける。hookが無いと素通りする失敗も試した
+
+Claude Codeの PreToolUse hook を使い、./deploy.sh の実行を環境ごとに「許可・確認・停止」へ振り分ける実装例を紹介する記事。実際に試した結果、hookのファイルが無い状態で onFailure を書かないと、止めるはずの production がそのまま実行されることが分かった。onFailure は Claude Code 2.1.295 以降で使え、"block" にすればフック障害時も操作を止められる。また disableAllHooks で個人側からhookを無効化できるため、本番の認証情報を環境に置かない、デプロイ先でも承認を求めるといった多層防御が必要だと結論づけている。
+
+- **ソース**: [Qiita claudecode](https://qiita.com/kanautech/items/5b367dc1972a4fc8cfbd)
+- **重要度**: 6/10
+- **タグ**: claude-code, setup, 新機能
+
+---
+
+### Claude Codeのガードフックを正規表現で書いたら、2巡のレビューで7通りすり抜けた
+
+Claude CodeのPreToolUseフックで、Bashコマンド文字列を正規表現で判定して保護ブランチへのgit pushを確認に落とす実装が、2巡のレビューで7通りすり抜けた事例の報告。sh -c 経由やスクリプト経由での実行などで素通りし、1巡目の修正が2巡目で新たな穴を生むこともあった。対策として、-Cやcdを解決して実対象リポジトリを判定する、トークン単位でオプションを構文解析する、参照名を正規化するなどを紹介している。結論として、文字列ベースのフックは「人が気づく確率を上げる二重化」止まりで、越えてはならない境界はコンテナ/VMでの隔離や、エージェントの手の届かない場所に置くことで守るべきだとしている。
+
+- **ソース**: [Zenn claudecode](https://zenn.dev/devlog/articles/regex-guard-hook-bypass)
+- **重要度**: 6/10
+- **タグ**: claude-code, bugfix, setup
 
 ---
 

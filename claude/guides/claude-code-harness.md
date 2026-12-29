@@ -13,7 +13,7 @@ tags:
 - windows
 - 新機能
 date: '2026-04-04'
-updated: '2026-12-12'
+updated: '2026-12-29'
 sources:
 - url: https://zenn.dev/kosk_t/articles/claude-code-harness-audit-skill
   title: Claude Codeの設定、何から手をつける？ ハーネスエンジニアリングを体系化するスキルを作った
@@ -36,6 +36,9 @@ sources:
 - url: https://qiita.com/shirochan/items/6d79349a479f70d7a5cb
   title: Claude Codeで理解する「ハーネス」入門から設計・実践まで
   date: '2026-12-12'
+- url: https://zenn.dev/satoh_y_0323/articles/ef51c85a8b44d4
+  title: Claude Code の無人運転ハーネス Okloom は、なぜこの構成なのか
+  date: '2026-12-29'
 ---
 
 
@@ -43,7 +46,20 @@ sources:
 
 
 
+
 # Claude Code Harness
+
+---
+
+## 2026-12-29
+
+### Claude Code の無人運転ハーネス Okloom は、なぜこの構成なのか
+
+Claude Code に Issue を渡して PR 作成まで任せる無人運転ハーネス Okloom（v0.4.4 まで）の設計思想を、構成図を使って解説した記事。実装を担う「作業役」と、編集不可で判定のみ行う「評価役」の2つに分け、型チェック・lint・テスト・E2E をコマンドの終了コードで先に検証し、AI にはコマンドで判定できない完了条件の確認だけを任せる。人に回す PR の条件はスクリプトで判定し、3回直しても不合格なら Issue を人に戻す。状態は Issue と PR のラベルで GitHub 上に残し、途中停止にも備える。
+
+- **ソース**: [Zenn claudecode](https://zenn.dev/satoh_y_0323/articles/ef51c85a8b44d4)
+- **重要度**: 5/10
+- **タグ**: claude-code, prompt, 新機能
 
 ---
 
