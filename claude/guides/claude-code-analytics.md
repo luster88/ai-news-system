@@ -6,10 +6,11 @@ tags:
 - claude-api
 - claude-code
 - cowork
+- opus
 - performance
 - setup
 date: '2026-07-15'
-updated: '2026-12-28'
+updated: '2026-12-30'
 sources:
 - url: https://zenn.dev/mskbhd/articles/lab-102-claude
   title: Claudeのプロジェクト履歴を解析して、自分の作業パターンを可視化してみた
@@ -23,12 +24,28 @@ sources:
 - url: https://zenn.dev/miyan/articles/claude-code-otel-cost-context-failures
   title: Claude CodeをOTelで観測する：コスト・文脈・失敗の見方と、記録しない設計
   date: '2026-12-28'
+- url: https://zenn.dev/xblacktea/articles/488d548ee56204
+  title: 「Opus 5.6 は断る」は本当か。ふつうの開発で6日間数えた
+  date: '2026-12-30'
 ---
 
 
 
 
+
 # Claude Code Analytics
+
+---
+
+## 2026-12-30
+
+### 「Opus 5.6 は断る」は本当か。ふつうの開発で6日間数えた
+
+Claude Code の会話記録（38,932応答、12/22〜12/28）を集計し、「Opus 5.6 は危なくない頼みまで断る」という噂を検証した個人検証記事。通常の開発（Webアプリ、ゲーム、自動化スクリプト、記事下書き）では断られた記録は見つからず、セキュリティ検証のような怪しく見える依頼も止まらなかったという。Opus 5.6 は危険と判定した依頼を他の Opus に引き継ぐか停止する仕組みで、判定は入力文だけでなく読み込んだファイルや CLAUDE.md、git の状態にも及ぶ。~/.claude/projects のログにある stop_reason=refusal、model_refusal 行、モデル名の3点から断りを数える Python スクリプトも公開している。
+
+- **ソース**: [Zenn claude](https://zenn.dev/xblacktea/articles/488d548ee56204)
+- **重要度**: 5/10
+- **タグ**: claude-code, opus, performance
 
 ---
 

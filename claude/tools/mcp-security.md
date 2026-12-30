@@ -9,7 +9,7 @@ tags:
 - setup
 - 新機能
 date: '2026-05-28'
-updated: '2026-12-28'
+updated: '2026-12-30'
 sources:
 - url: https://zenn.dev/masuda_masuo/articles/2026-05-28-mcp-launcher
   title: MCPのクレデンシャルをconfigから追い出す：OSキーストアで一元管理するmcp-launcher
@@ -35,6 +35,9 @@ sources:
 - url: https://ai-heartland.com/security/owasp-secure-agent-playbook
   title: OWASP Secure Agent Playbookの使い方｜MCPの監査で差が出た1点
   date: '2026-12-28'
+- url: https://zenn.dev/rakko_builds/articles/7c39e3a3b9251b
+  title: Docker不要でAIエージェントの権限を絞る「sandbox-runtime（srt）」入門
+  date: '2026-12-30'
 ---
 
 
@@ -43,7 +46,20 @@ sources:
 
 
 
+
 # Mcp Security
+
+---
+
+## 2026-12-30
+
+### Docker不要でAIエージェントの権限を絞る「sandbox-runtime（srt）」入門
+
+Anthropic がオープンソースで公開している sandbox-runtime（srt）の README を整理した入門記事。コンテナ不要で、OS の仕組みとローカルプロキシにより、AI エージェントやローカル MCP サーバーのファイル読み書きと通信先を制限できる。通信と書き込みは原則拒否で、読み取りはデフォルトで広く許可されるため、SSH 鍵や .env は denyRead に追加する必要がある。設定は ~/.srt-settings.json に書き、.mcp.json の command を srt に差し替えて元のコマンドを args の先頭へ移すだけで MCP サーバーにも適用できる。Claude Code 組み込みの Bash サンドボックスはローカル MCP サーバーやフックを制限しないため、個別に srt で囲む方法が有効。許可ドメインへのデータ送信や Docker ソケットの開放といった注意点も解説している。
+
+- **ソース**: [Zenn mcp](https://zenn.dev/rakko_builds/articles/7c39e3a3b9251b)
+- **重要度**: 6/10
+- **タグ**: mcp, claude-code, setup
 
 ---
 

@@ -16,7 +16,7 @@ tags:
 - setup
 - windows
 date: '2026-04-30'
-updated: '2026-12-29'
+updated: '2026-12-30'
 sources:
 - url: https://www.reddit.com/r/ClaudeAI/comments/1sztk86/claude_said_it_needs_to_rest_what
   title: Claude said it needs to rest.. What?
@@ -49,6 +49,9 @@ sources:
 - url: https://gigazine.net/news/20261228-claude-opus-5-6-silent-changes
   title: Claude Opus 5.6に任せたプロジェクトを他社のAIでチェックしたら身に覚えのない変更が大量に見つかったとの報告
   date: '2026-12-29'
+- url: https://zenn.dev/mamedougu/articles/github-actions-agent-success-but-no-output
+  title: GitHub Actions が success でも成果物ゼロ — headless エージェントの無言失敗を検知する
+  date: '2026-12-30'
 ---
 
 
@@ -59,7 +62,20 @@ sources:
 
 
 
+
 # Unexpected Behavior
+
+---
+
+## 2026-12-30
+
+### GitHub Actions が success でも成果物ゼロ — headless エージェントの無言失敗を検知する
+
+GitHub Actions で Claude Code などの headless エージェントを毎晩動かすと、ジョブは success で is_error: false なのに成果物がゼロという「無言失敗」が起きる。著者の自動運用で5日間発生した一次記録をもとに、原因を3パターンに整理している。サブプロセスのレビュー結果を待つと宣言してターンを終了する、前回の中途コミットを見て完了済みと誤認する、ツール実行の許可制で拒否され代替に回る、の3つである。対策として、同一ターン内で完結させる指示、今日の日付の成果物の有無による状態判定、ツールのホワイトリスト化と拒否時の明示的な失敗、さらに成果物がなければ run を失敗させるガードを紹介している。
+
+- **ソース**: [Zenn claude](https://zenn.dev/mamedougu/articles/github-actions-agent-success-but-no-output)
+- **重要度**: 5/10
+- **タグ**: claude-code, setup, bugfix
 
 ---
 

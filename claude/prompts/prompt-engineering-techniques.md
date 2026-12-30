@@ -10,7 +10,7 @@ tags:
 - prompt
 - 新機能
 date: '2026-03-27'
-updated: '2026-12-26'
+updated: '2026-12-30'
 sources:
 - url: https://www.reddit.com/r/ClaudeAI/comments/1s4zqeq/one_sentence_that_instantly_improves_any_claude
   title: One sentence that instantly improves any Claude conversation — borrowed from
@@ -41,6 +41,9 @@ sources:
 - url: https://ai-heartland.com/explain/claude-explainer-video
   title: Claude 解説動画に足す3文｜専門用語が減り、短くなるかを比べた
   date: '2026-12-26'
+- url: https://qiita.com/AiRaku/items/9d582698151e43ed9622
+  title: 同じプロンプトを顧客ごとに使い回すときの、CSV差し込みテンプレート(Python・日本語の列名対応)
+  date: '2026-12-30'
 ---
 
 
@@ -50,7 +53,20 @@ sources:
 
 
 
+
 # Prompt Engineering Techniques
+
+---
+
+## 2026-12-30
+
+### 同じプロンプトを顧客ごとに使い回すときの、CSV差し込みテンプレート(Python・日本語の列名対応)
+
+同じ依頼文を顧客ごとに変えてChatGPTやClaudeに送る際の、会社名の差し替え漏れや前の顧客名の残りを防ぐため、プロンプトのひな形とCSVから行ごとのプロンプトを一括生成するPythonスクリプトを紹介する記事。標準ライブラリのみ（Python 3.11以上、Template.get_identifiers()使用）で、ひな形の列名がCSVになければ最初に停止し、結果はprompts.jsonlに出力する。string.Templateはidpatternを上書きしたサブクラスで日本語の列名に対応させ、JSONの波かっこを含むプロンプトでも扱いやすい点から format ではなく $ 記法を採用している。空欄の行は出力せず要確認として扱う。
+
+- **ソース**: [Qiita claude](https://qiita.com/AiRaku/items/9d582698151e43ed9622)
+- **重要度**: 4/10
+- **タグ**: prompt, claude-api
 
 ---
 

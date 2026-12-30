@@ -20,7 +20,7 @@ tags:
 - windows
 - 新機能
 date: '2026-03-26'
-updated: '2026-12-27'
+updated: '2026-12-30'
 sources:
 - url: https://qiita.com/tatematsu-k/items/ac8a83b09b2aa17416c6
   title: claudecodeを使ってAIドリブン開発をする前に読みたかった
@@ -536,6 +536,12 @@ sources:
 - url: https://zenn.dev/karamage/articles/0ef44d8437e7b7
   title: さよならローカルCLI、Claude Projectsへようこそ
   date: '2026-12-27'
+- url: https://dev.classmethod.jp/articles/ai-driven-dev-cloud-repository
+  title: 【AI駆動開発の土台】 手元のPCをボトルネックにしない、AIがクラウドで動作確認までできるリポジトリの整え方
+  date: '2026-12-30'
+- url: https://zenn.dev/yamk/articles/ai-coding-2026-retrospective
+  title: 2026年の個人的なAIコーディング環境の振り返り
+  date: '2026-12-30'
 ---
 
 
@@ -666,7 +672,30 @@ sources:
 
 
 
+
 # Claude Code Workflow
+
+---
+
+## 2026-12-30
+
+### 【AI駆動開発の土台】 手元のPCをボトルネックにしない、AIがクラウドで動作確認までできるリポジトリの整え方
+
+手元のPCでClaude Codeを動かすと、PCを閉じると作業が止まる、並列作業で環境を取り合う、人の準備待ちが発生する、といったボトルネックが生じる。この記事はClaude Codeのクラウド環境へ移行する前の下準備として、クラウド上のAIが自分でアプリを起動して動作確認できるリポジトリの整え方を解説する。AWS依存部分はローカル用に置き換え、AWS認証情報をAIに渡さずに動く構成とする。環境変数STAGEでローカルとAWSを切り替え、秘密情報を含まない.env.localとサンプルデータをコミットしておく。起動手順はREADME.mdにまとめ、CLAUDE.mdには「起動時はREADME.mdを参照」とだけ書いてコンテキストを節約する。
+
+- **ソース**: [DevelopersIO claude-code](https://dev.classmethod.jp/articles/ai-driven-dev-cloud-repository)
+- **重要度**: 5/10
+- **タグ**: claude-code, setup, performance
+
+---
+
+### 2026年の個人的なAIコーディング環境の振り返り
+
+個人開発者が2026年の1年間でAIコーディング環境をどう変えてきたかを振り返った記事。年初は Claude Code が監督、Codex が実装を担当する自作オーケストレーション(dark-part-time-job)を運用したが、保守負荷が重くなり、3月下旬に Codex プラグインと feature-dev の登場を機に、Claude Code が仕様書と実装、Codex がレビューを担う分業へ移行した。Cursor は Ultra プランでも利用枠が足りず従量課金への不安から利用が激減した。5月には AI に任せる権限を棚卸しし、6月下旬以降はルール配布ツール ai-repo-ops を自作した。仕様書を先に作る運用と、自作の仕組みを大きくしすぎない教訓が中心である。
+
+- **ソース**: [Zenn claudecode](https://zenn.dev/yamk/articles/ai-coding-2026-retrospective)
+- **重要度**: 5/10
+- **タグ**: claude-code, cursor, prompt
 
 ---
 

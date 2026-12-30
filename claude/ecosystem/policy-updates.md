@@ -7,11 +7,12 @@ tags:
 - claude-code
 - claude-console
 - cowork
+- mcp
 - opus
 - pricing
 - 新機能
 date: '2026-06-16'
-updated: '2026-12-12'
+updated: '2026-12-30'
 sources:
 - url: https://www.reddit.com/r/ClaudeAI/comments/1u7hoxg/policy_updates
   title: Policy Updates
@@ -31,13 +32,29 @@ sources:
 - url: https://www.itmedia.co.jp/news/article/2612/09/2000003849
   title: Anthropic、「Claude」での暗号解読を禁止
   date: '2026-12-12'
+- url: https://dev.classmethod.jp/articles/google-workspace-ai-agent-mcp-terms-gws-migration
+  title: AIエージェントからのGoogle Workspace操作は原則MCP経由に、gwsの移行先となるコネクタとgwscliを試してみた
+  date: '2026-12-30'
 ---
 
 
 
 
 
+
 # Policy Updates
+
+---
+
+## 2026-12-30
+
+### AIエージェントからのGoogle Workspace操作は原則MCP経由に、gwsの移行先となるコネクタとgwscliを試してみた
+
+Googleが2026年11月24日に「Workspace AI Tools Addendum」を公開し、2027年2月1日の発効以降、社内利用の例外を除きAIエージェントはGoogleのMCPサーバー経由でWorkspaceデータを扱う必要があると定めた。同日にWorkspace MCPサーバーと公式CLI「gwscli」がGAとなり、REST APIを直接呼ぶ従来のgwsはClaude Codeから使うと原則規約違反となり、割り当ても無料のStandard Tierに制限される。ClaudeのGoogle ドキュメント・スプレッドシート・スライド向けコネクタとgwscliはどちらも同じGoogleのMCPサーバーに接続するため、著者は同一プロンプトでClaude Codeの動作を比較している。社内利用の例外は特権管理者がプロジェクト単位で申告して有効化でき、その場合はREST API・MCP・gwscliを選べる。
+
+- **ソース**: [DevelopersIO claude-code](https://dev.classmethod.jp/articles/google-workspace-ai-agent-mcp-terms-gws-migration)
+- **重要度**: 7/10
+- **タグ**: claude-code, mcp, 新機能
 
 ---
 

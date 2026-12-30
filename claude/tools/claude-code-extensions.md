@@ -6,10 +6,11 @@ tags:
 - claude-code
 - cursor
 - mcp
+- setup
 - vscode
 - 新機能
 date: '2026-07-22'
-updated: '2026-12-28'
+updated: '2026-12-30'
 sources:
 - url: https://ai-heartland.com/explain/hallmark-anti-ai-slop-design-skill
   title: Hallmark デザインスキル解説｜AI slopを拒みClaude Code・Cursorで使う
@@ -23,12 +24,28 @@ sources:
 - url: https://zenn.dev/k_saiki/articles/9416484d8545c1
   title: Claude Code をいくつも並べると誰が自分を待っているか分からなくなるので、Claude Desktop の中に管制塔を作った
   date: '2026-12-28'
+- url: https://qiita.com/manina_ai/items/90bbaca802615eebf869
+  title: Claude Codeに本物のスマホを渡す：Manina CLI / MCPとlocate・act API
+  date: '2026-12-30'
 ---
 
 
 
 
+
 # Claude Code Extensions
+
+---
+
+## 2026-12-30
+
+### Claude Codeに本物のスマホを渡す：Manina CLI / MCPとlocate・act API
+
+Manina CLI を導入すると、Claude Code が Mac/Windows PC に接続した実機の iPhone（脱獄不要、iPhone 側へのインストール不要）や Android（adb 接続、root 不要）を見て、タップ・入力・スワイプできるようになる。Claude Code からの利用方法は2通り（スキル導入とプラグイン導入）で、両方入れるとスキルが二重に見える点に注意が必要。送信・投稿・支払い・削除などの操作前には確認で止まるモード（ask/auto/always）がある。自作エージェント向けに HTTP API の /v1/locate（タップ位置の特定）と /v1/act（次の操作と座標の返却）も提供され、料金は1回 $0.0003、処理時間は100〜300msとされる。
+
+- **ソース**: [Qiita claudecode](https://qiita.com/manina_ai/items/90bbaca802615eebf869)
+- **重要度**: 5/10
+- **タグ**: claude-code, mcp, setup
 
 ---
 

@@ -15,7 +15,7 @@ tags:
 - sonnet
 - 新機能
 date: '2026-03-24'
-updated: '2026-12-27'
+updated: '2026-12-30'
 sources:
 - url: https://qiita.com/AI-SKILL-LAB/items/78136cc0ca7a98b624d1
   title: AIコーディングモデルの「正解なき時代」到来 — 2026年3月ベンチマークが教える賢い選び方とマルチモデルルーティング戦略
@@ -117,6 +117,9 @@ sources:
 - url: https://zenn.dev/matt_cheegyuu/articles/721aac1d31b0d0
   title: Sonnet 5.6のhighは、Opus 5.6が40回見逃したバグを5回とも見つけた：仕込んだ8個のバグで再計測
   date: '2026-12-27'
+- url: https://zenn.dev/petittomato/articles/ai-model-sonnet56
+  title: Claude Sonnet 5.6の性能評価：テレビのリモコン操作ツールを作らせて、Sonnet 5.5・DeepSeekと比べる
+  date: '2026-12-30'
 ---
 
 
@@ -149,7 +152,20 @@ sources:
 
 
 
+
 # Model Comparison
+
+---
+
+## 2026-12-30
+
+### Claude Sonnet 5.6の性能評価：テレビのリモコン操作ツールを作らせて、Sonnet 5.5・DeepSeekと比べる
+
+筆者は、テレビのリモコン操作ツールをAIに設計から実装まで任せ、37件のテストで採点する実験を行い、Claude Sonnet 5.6を先代のSonnet 5.5およびDeepSeek V4.1 Flash 1214と比較した。公開ベンチマークではSonnet 5.6が先代より上だが、この想定タスクでは逆の結果になった。Sonnet 5.6は3回とも最大音量のテストで不合格となった。「音量の上限が効く」という曖昧な要件を、絶対音量の上限ではなく「1回あたりの変化量の制限」と解釈したためで、60秒待てば音量が上がり続ける設計だった。一方Sonnet 5.5は3回とも現在の音量を読み取って上限を設ける実装にしていた。試行回数が少なく、小さな差は目安であるとも断られている。
+
+- **ソース**: [Zenn claude](https://zenn.dev/petittomato/articles/ai-model-sonnet56)
+- **重要度**: 4/10
+- **タグ**: sonnet, claude-code, performance
 
 ---
 

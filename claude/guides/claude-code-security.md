@@ -14,7 +14,7 @@ tags:
 - setup
 - 新機能
 date: '2026-05-01'
-updated: '2026-12-28'
+updated: '2026-12-30'
 sources:
 - url: https://zenn.dev/yuzzzn/articles/45626e1ab08e3c
   title: AIコーディングエージェントをセキュアに使うためのハーネス設計
@@ -86,6 +86,9 @@ sources:
 - url: https://zenn.dev/asamado/articles/bdf8221a553b2b
   title: Claude Agent SDKのBash権限は「禁止リスト」で守れない。許可リストで絞る
   date: '2026-12-28'
+- url: https://zenn.dev/tomoki33/articles/ai-dev-verification
+  title: 動作確認を安全に自動化したかった話
+  date: '2026-12-30'
 ---
 
 
@@ -109,7 +112,20 @@ sources:
 
 
 
+
 # Claude Code Security
+
+---
+
+## 2026-12-30
+
+### 動作確認を安全に自動化したかった話
+
+AIが書いたコードのPR動作確認を、Playwright MCPで自動化する試みとそのセキュリティ検証の記事。コードを渡して確認項目を生成し、別のAIにブラウザ操作で検証させる流れで、保存内容と一覧表示の不整合のような不具合も検出でき、精度は問題なさそうだったという。一方、パスワードを渡さなくてもCookieで管理者権限の操作やデータ削除が通ること、標準で入っている browser_run_code_unsafe によりCookieの値を読めて外部サイトも開けるため、プロンプトインジェクションで情報が持ち出される恐れがあることを指摘している。対策として、権限の低いテスト用アカウントの利用、対象アプリのCookieのみ付与、コード作成AIと確認AIの分離、危険なツールを Claude Code など agent 側の設定で除外することを挙げ、実運用には懐疑的な見方も示している。
+
+- **ソース**: [Zenn mcp](https://zenn.dev/tomoki33/articles/ai-dev-verification)
+- **重要度**: 5/10
+- **タグ**: mcp, claude-code, setup
 
 ---
 

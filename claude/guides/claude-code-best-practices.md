@@ -18,7 +18,7 @@ tags:
 - vscode
 - 新機能
 date: '2026-04-11'
-updated: '2026-12-28'
+updated: '2026-12-30'
 sources:
 - url: https://ai-heartland.com/explain/claude-code-best-practice-guide-2026
   title: Claude Codeベストプラクティス完全ガイド2026年版｜使い方・Tips・効率化テクニック集
@@ -138,6 +138,12 @@ sources:
 - url: https://zenn.dev/koizumiiiii/articles/bd51dff1b7d069
   title: 個人開発でClaude CodeとCodexをどう使っているか
   date: '2026-12-28'
+- url: https://qiita.com/itlicense/items/50790f17205396c78d95
+  title: Claude Codeに「作る前に質問して」と1文足すと、36回とも質問してから止まった【288回検証】
+  date: '2026-12-30'
+- url: https://zenn.dev/evertonresende/articles/03630bab88341d
+  title: 防御的プロンプトから決定論的ハーネスへ：Claude Code・Stripe・OpenAIに共通する設計原則
+  date: '2026-12-30'
 ---
 
 
@@ -171,7 +177,40 @@ sources:
 
 
 
+
 # Claude Code Best Practices
+
+---
+
+## 2026-12-30
+
+### Claude Codeに「作る前に質問して」と1文足すと、36回とも質問してから止まった【288回検証】
+
+決め事をわざと抜いた依頼をClaude Code 2.1.319の自動実行（claude -p）で出し、Sonnet 5.6とOpus 5.6を半々にして頼み方ごとに36回ずつ、計288回検証した記事。依頼に「作る前に質問して」と1文足すと、抜けのある依頼では36回とも質問してから止まった。何も足さない場合は先に作って決め方を返答で知らせる動きが多く、細かい点は書かれないこともある。CLAUDE.mdに1行書く方法でも同様に質問した。ただし自動実行での結果で、1回目の返答までしか見ておらず、対話画面や多数のルールがある場合の効き目は未確認。
+
+- **ソース**: [Qiita claude](https://qiita.com/itlicense/items/50790f17205396c78d95)
+- **重要度**: 5/10
+- **タグ**: claude-code, prompt, sonnet
+
+---
+
+### 防御的プロンプトから決定論的ハーネスへ：Claude Code・Stripe・OpenAIに共通する設計原則
+
+長時間・無人・並列で動くエージェントでは、CLAUDE.md の IMPORTANT や NEVER といった防御的プロンプトだけでは不変条件を守れないと論じる記事。Anthropic のガイド「Rethinking Claude Code best practices」を引き、制御の重心をプロンプトからリポジトリ設定・ハーネス・実行環境へ移す方針を解説している。許可プロンプトを危険なコマンドにすり替えたテストでは、人間のクリック承認が検知できたのは約14%で、Auto Mode は89%をブロックした。Stripe の Minions、OpenAI の Harness engineering、Thoughtworks の整理も紹介し、CPU で検証できる制約はプロンプトの外に置き、LLM は曖昧さの解消・設計・意味的レビューに集中させる設計原則を示している。
+
+- **ソース**: [Zenn claudecode](https://zenn.dev/evertonresende/articles/03630bab88341d)
+- **重要度**: 6/10
+- **タグ**: claude-code, prompt, mcp
+
+---
+
+### Claude Codeに「作る前に質問して」と1文足すと、36回とも質問してから止まった【288回検証】
+
+決め事をわざと抜いた依頼をClaude Code（2.1.319、自動実行 claude -p、Sonnet 5.6とOpus 5.6を半々）に出し、頼み方ごとに36回ずつ計288回、質問するか作るかを検証した記事。何も足さなくても、肝心な点の決め方は36回とも返答に書かれていた（先に作って後で知らせる動き）。「作る前に質問して」と1文足すと抜けのある依頼では36回とも質問して止まり、CLAUDE.mdに1行書く方法でも同様の結果だった。一方、仕様を全部書いた依頼に同じ1文を足すと36回中35回はそのまま作った。自動実行かつ1回目の返答のみの検証で、通常の対話画面や多数のルールと併用した場合の効果は未確認である。
+
+- **ソース**: [Qiita claudecode](https://qiita.com/itlicense/items/50790f17205396c78d95)
+- **重要度**: 5/10
+- **タグ**: claude-code, prompt, setup
 
 ---
 

@@ -10,7 +10,7 @@ tags:
 - setup
 - 新機能
 date: '2026-04-07'
-updated: '2026-12-28'
+updated: '2026-12-30'
 sources:
 - url: https://ai-heartland.com/explain/mcp-server-build-guide
   title: MCPサーバーの作り方2026年完全ガイド：TypeScript・Python両対応チュートリアル
@@ -51,6 +51,9 @@ sources:
 - url: https://zenn.dev/masayan1126/articles/skills-over-mcp-tool-skill-roles
   title: MCPのツールは単純な関数、手順はスキル。Skills over MCPの役割分担と最小実装
   date: '2026-12-28'
+- url: https://zenn.dev/suna/articles/1273a6794094db
+  title: 個人開発のMCPサーバーに対するセキュリティ自己評価 ― 4つの基準・180項目の評価と改善の記録
+  date: '2026-12-30'
 ---
 
 
@@ -63,7 +66,20 @@ sources:
 
 
 
+
 # Mcp Server Development
+
+---
+
+## 2026-12-30
+
+### 個人開発のMCPサーバーに対するセキュリティ自己評価 ― 4つの基準・180項目の評価と改善の記録
+
+個人開発の防災備蓄サービス「おすそぐら」のMCPサーバーを、OWASP ASVS等では扱えないMCP固有の要件も含む4つの基準・180項目で自己評価した記録。判定は適合・不適合・未確認・対象外の4種で、コード確認(12月27日)から本番・AIアプリでの検証(27〜29日)までを実施した。コード上は適合でも本番確認で判定が変わった項目があり、不適合と未確認37件を12の対策のロードマップにまとめている。Origin検証では、ChatGPTやClaudeがOriginを付けない実態を本番ログで確認し、「付いていなければ通し、許可リスト外の値とnullは拒否する」方針を採った。
+
+- **ソース**: [Zenn mcp](https://zenn.dev/suna/articles/1273a6794094db)
+- **重要度**: 5/10
+- **タグ**: mcp, claude-api, setup
 
 ---
 

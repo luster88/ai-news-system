@@ -14,7 +14,7 @@ tags:
 - windows
 - 新機能
 date: '2026-03-23'
-updated: '2026-12-29'
+updated: '2026-12-30'
 sources:
 - url: https://qiita.com/pro-tein/items/49e5dbec705c3497dd51
   title: 【Claude Code】Hooks機能でデスクトップ通知を設定してみた
@@ -128,6 +128,9 @@ sources:
 - url: https://zenn.dev/devlog/articles/regex-guard-hook-bypass
   title: Claude Codeのガードフックを正規表現で書いたら、2巡のレビューで7通りすり抜けた
   date: '2026-12-29'
+- url: https://zenn.dev/aiworkcanvas/articles/broken-hook-says-no-error
+  title: AI の見張りをわざと壊したら「エラーは出ていません」と返ってきた。足りなかったのは設定の1行
+  date: '2026-12-30'
 ---
 
 
@@ -160,7 +163,20 @@ sources:
 
 
 
+
 # Claude Code Hooks
+
+---
+
+## 2026-12-30
+
+### AI の見張りをわざと壊したら「エラーは出ていません」と返ってきた。足りなかったのは設定の1行
+
+Claude Code のフック（コマンド実行前の見張り）が壊れると、デフォルトではコマンドが素通しになり、アプリ上ではエラーも表示されないことを実験で確認した記事。対策として .claude/settings.json のフック設定に "onFailure": "block"（2.1.295 以降）を追加すると、見張りの失敗時にコマンドが止まり、AI にも理由が伝わる。あわせて timeout の指定（未指定だと600秒）や、止まった後の直し方、見張り自身がエラーを握りつぶして 0 で終了する場合は onFailure が効かない点も解説している。検証は Mac のデスクトップアプリ（2.1.358）のみで、Windows やターミナルでの挙動は未確認。
+
+- **ソース**: [Zenn claudecode](https://zenn.dev/aiworkcanvas/articles/broken-hook-says-no-error)
+- **重要度**: 6/10
+- **タグ**: claude-code, setup, mac
 
 ---
 

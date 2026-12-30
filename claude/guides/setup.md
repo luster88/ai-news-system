@@ -4,12 +4,13 @@ category: guides
 subcategory: setup
 tags:
 - claude-code
+- claude-console
 - installation
 - setup
 - vscode
 - windows
 date: 2026-03-23
-updated: '2026-12-09'
+updated: '2026-12-30'
 sources:
 - url: https://code.claude.com/docs/en/setup
   title: Claude Code Advanced Setup
@@ -20,7 +21,11 @@ sources:
 - url: https://zenn.dev/aicoding_guide/articles/acg-claude-code-vscode-setup
   title: Claude Code VS Code 拡張のインストールと初期設定【最初に見直したい 5 項目】
   date: '2026-12-09'
+- url: https://dev.classmethod.jp/articles/claude-desktop-bedrock-to-claudeai
+  title: Claude Desktop の接続先を Amazon Bedrock から Anthropic の契約に切り替えるにはどう設定変更したらいいのか確認してみた
+  date: '2026-12-30'
 ---
+
 
 
 # Claude Code セットアップガイド
@@ -143,6 +148,18 @@ pip install -r requirements.txt
 
 - [Claude Code アップデート履歴](../releases/claude-code-updates.md)
 - [ツール比較](../tools/comparison.md)
+
+---
+
+## 2026-12-30
+
+### Claude Desktop の接続先を Amazon Bedrock から Anthropic の契約に切り替えるにはどう設定変更したらいいのか確認してみた
+
+Claude Desktop を Amazon Bedrock 接続から Anthropic の通常契約（Team プラン）に切り替える手順を検証した記事。設定変更は不要で、ログアウトして Claude.ai でサインインし直すだけで切り替わる。作業フォルダを手動で選び直せば CLAUDE.md やフォルダ内スキルはそのまま使える。一方、Bedrock 時代の会話履歴は Desktop の一覧に表示されないが、ターミナルで claude --resume を使えば確認できる。Bedrock 設定を削除する場合は configLibrary/ のみを削除し、親の Claude-3p/ は消さないよう注意が必要。
+
+- **ソース**: [DevelopersIO claude-code](https://dev.classmethod.jp/articles/claude-desktop-bedrock-to-claudeai)
+- **重要度**: 5/10
+- **タグ**: claude-code, setup, claude-console
 
 ---
 

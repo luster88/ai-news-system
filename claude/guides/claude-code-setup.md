@@ -12,7 +12,7 @@ tags:
 - windows
 - 新機能
 date: '2026-04-04'
-updated: '2026-12-17'
+updated: '2026-12-30'
 sources:
 - url: https://qiita.com/taiki_i/items/2d75a882e0f3187f6bb8
   title: あなたの CLAUDE.md、ちゃんと機能してますか？作り方から公式プラグインで採点するまでの道のり
@@ -95,6 +95,9 @@ sources:
 - url: https://qiita.com/y-odagaki/items/660dc08693264112714d
   title: 愉快なdevcontainerのコンテナに乗るclaudeたちの会話記録をホスト側にまとめる
   date: '2026-12-17'
+- url: https://zenn.dev/aew2sbee/articles/claude-code-init
+  title: Claude Code] CLAUDE.mdは/initで作る？手書きで作る？違いと使い分け
+  date: '2026-12-30'
 ---
 
 
@@ -119,7 +122,20 @@ sources:
 
 
 
+
 # Claude Code Setup
+
+---
+
+## 2026-12-30
+
+### Claude Code] CLAUDE.mdは/initで作る？手書きで作る？違いと使い分け
+
+Claude Code の CLAUDE.md を /init コマンドで生成する方法と手書きで作る方法の違い、使い分けを解説した Zenn 記事。/init はコードを分析してビルドやテスト手順を書き出し、既存の CLAUDE.md があっても上書きせず改善案を提示する。環境変数 CLAUDE_CODE_NEW_INIT=1 で対話形式になる。コードがあるなら /init で作って手で直し、200行未満を目安に不要な行を削る（/doctor で削減提案も可能）。AGENTS.md は CLAUDE.md がない場合のみ直接読まれるため、併用時は @AGENTS.md で取り込む点や、確実に実行したい処理はフックに設定する点も補足している。
+
+- **ソース**: [Zenn claude](https://zenn.dev/aew2sbee/articles/claude-code-init)
+- **重要度**: 5/10
+- **タグ**: claude-code, setup, 新機能
 
 ---
 

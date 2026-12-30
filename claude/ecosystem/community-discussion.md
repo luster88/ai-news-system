@@ -17,7 +17,7 @@ tags:
 - sonnet
 - 新機能
 date: '2026-03-22'
-updated: '2026-12-29'
+updated: '2026-12-30'
 sources:
 - url: https://www.reddit.com/r/ClaudeAI/comments/1s08r1c/karpathy_says_he_hasnt_written_a_line_of_code
   title: Karpathy says he hasn't written a line of code since December and is in "perpetual
@@ -110,6 +110,13 @@ sources:
 - url: https://qiita.com/xeje/items/d5841383a0f91b6ba90a
   title: Claudeの「事前学習ブロック」と#DeClaude騒動｜Opus 5.6の破壊的変更と脱ロックイン設計
   date: '2026-12-29'
+- url: https://qiita.com/xeje/items/b1a7cf51de0597da19e3
+  title: Claudeに「弁護士同席」が必要な時代？510万閲覧の過剰拒否騒動と実務での回避術
+  date: '2026-12-30'
+- url: https://the-decoder.com/someone-may-have-proved-part-of-the-grand-unified-theory-of-mathematics-with-ai
+  title: Someone may have proved part of the "grand unified theory of mathematics"
+    with AI
+  date: '2026-12-30'
 ---
 
 
@@ -139,7 +146,30 @@ sources:
 
 
 
+
 # Community Discussion
+
+---
+
+## 2026-12-30
+
+### Claudeに「弁護士同席」が必要な時代？510万閲覧の過剰拒否騒動と実務での回避術
+
+開発者Dennis Ivy氏が自分のYouTube動画の字幕処理をClaudeに著作権を理由に断られ、「弁護士の同席が必要な気分だ」とする投稿がXで510万回以上閲覧された騒動を解説したQiita記事。LLMの過剰拒否（Over-refusal）や、一度拒否した後のコンテキスト汚染ループ、AI企業の法的リスク回避といった背景を整理している。対処法として、説得せずに会話を巻き戻す（Rewind）手法など、実務で使える5つの回避策とローカル処理コマンドを紹介する。なお記事内の日付や数値は本文の記載に基づく。
+
+- **ソース**: [Qiita claude](https://qiita.com/xeje/items/b1a7cf51de0597da19e3)
+- **重要度**: 4/10
+- **タグ**: prompt, claude-console
+
+---
+
+### Someone may have proved part of the "grand unified theory of mathematics" with AI
+
+匿名の著者が、数学の「大統一理論」と呼ばれるラングランズ・プログラムの一部をAIの支援で証明したとする提案をGitHubで公開した。リポジトリには1,800万行のコードと約100GBのデータが含まれる。MITのAndrew Sutherland氏がAIを使って独立検証を進めており、現時点で誤りは見つかっていないが、検証は継続中である。Leanの証明コメントに「Alpöge–Anonymous–Claude」との記載があり、AnthropicのLevent Alpöge氏が関与しているのではないかとSNSで推測されているが、著者の特定には至っていない。
+
+- **ソース**: [The Decoder Claude](https://the-decoder.com/someone-may-have-proved-part-of-the-grand-unified-theory-of-mathematics-with-ai)
+- **重要度**: 4/10
+- **タグ**: claude-api, opus
 
 ---
 
