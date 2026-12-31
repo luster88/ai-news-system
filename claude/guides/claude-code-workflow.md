@@ -20,7 +20,7 @@ tags:
 - windows
 - 新機能
 date: '2026-03-26'
-updated: '2026-12-30'
+updated: '2026-12-31'
 sources:
 - url: https://qiita.com/tatematsu-k/items/ac8a83b09b2aa17416c6
   title: claudecodeを使ってAIドリブン開発をする前に読みたかった
@@ -542,6 +542,9 @@ sources:
 - url: https://zenn.dev/yamk/articles/ai-coding-2026-retrospective
   title: 2026年の個人的なAIコーディング環境の振り返り
   date: '2026-12-30'
+- url: https://qiita.com/itlicense/items/a80447a4833e1c6fa012
+  title: Claude Codeのサブエージェントで調べ漏れは減る？90回試したら、減ったのは会話の長さだった
+  date: '2026-12-31'
 ---
 
 
@@ -673,7 +676,20 @@ sources:
 
 
 
+
 # Claude Code Workflow
+
+---
+
+## 2026-12-31
+
+### Claude Codeのサブエージェントで調べ漏れは減る？90回試したら、減ったのは会話の長さだった
+
+Claude Codeのサブエージェントで調査の漏れが減るかを、5通りの頼み方×18回、計90回で検証した記事。サブエージェントなしでも全項目が見つかったため漏れの減少は確認できなかった一方、調査量が多い場合は元の会話に溜まるトークンが約11万4千から約4万4千（3分担時）に減り、会話の肥大化を抑える効果があった。指示しなければサブエージェントは一度も使われず、使いたい場合は依頼文で明示する必要がある。大量に読んだ後に同じ会話で修正まで続けるなら使用量が増えても分担の価値があり、1回調べて終わりなら不要という結論。検証は自動実行（claude -p）での結果で、より大規模で複雑なコードでは差が出る可能性がある。
+
+- **ソース**: [Qiita claude](https://qiita.com/itlicense/items/a80447a4833e1c6fa012)
+- **重要度**: 5/10
+- **タグ**: claude-code, performance, sonnet
 
 ---
 

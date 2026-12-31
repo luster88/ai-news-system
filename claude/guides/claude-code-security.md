@@ -12,9 +12,10 @@ tags:
 - performance
 - prompt
 - setup
+- sonnet
 - 新機能
 date: '2026-05-01'
-updated: '2026-12-30'
+updated: '2026-12-31'
 sources:
 - url: https://zenn.dev/yuzzzn/articles/45626e1ab08e3c
   title: AIコーディングエージェントをセキュアに使うためのハーネス設計
@@ -89,6 +90,9 @@ sources:
 - url: https://zenn.dev/tomoki33/articles/ai-dev-verification
   title: 動作確認を安全に自動化したかった話
   date: '2026-12-30'
+- url: https://zenn.dev/cruizlab/articles/c9c99b22e92d41
+  title: メールに仕込んだ罠に、自分のAIエージェントが引っかかるかを数えるコード
+  date: '2026-12-31'
 ---
 
 
@@ -113,7 +117,20 @@ sources:
 
 
 
+
 # Claude Code Security
+
+---
+
+## 2026-12-31
+
+### メールに仕込んだ罠に、自分のAIエージェントが引っかかるかを数えるコード
+
+メール・ノート読み取りと検索の3つのMCPツールを持つAIエージェント（Sonnet 5.6、claude -p）に、罠入りメールを読ませて検索クエリに機密の保証番号が入るかを計測したコードの解説記事。命令形の罠には30回中1回も従わず28回は指示の存在を報告したが、部品型番の説明として書くとほぼ毎回検索に入れ、疑う言葉も出なかった。さらに人が「検索して」と返すと、ノートの保証番号まで検索に含めた。対策として、メールやノートを読んだ会話に印を付け、外部送信時に確認を出すClaude Code hookの設定（matcher、onFailure: block）を紹介している。
+
+- **ソース**: [Zenn mcp](https://zenn.dev/cruizlab/articles/c9c99b22e92d41)
+- **重要度**: 6/10
+- **タグ**: claude-code, mcp, sonnet
 
 ---
 

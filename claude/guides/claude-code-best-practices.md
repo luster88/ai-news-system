@@ -18,7 +18,7 @@ tags:
 - vscode
 - 新機能
 date: '2026-04-11'
-updated: '2026-12-30'
+updated: '2026-12-31'
 sources:
 - url: https://ai-heartland.com/explain/claude-code-best-practice-guide-2026
   title: Claude Codeベストプラクティス完全ガイド2026年版｜使い方・Tips・効率化テクニック集
@@ -144,6 +144,9 @@ sources:
 - url: https://zenn.dev/evertonresende/articles/03630bab88341d
   title: 防御的プロンプトから決定論的ハーネスへ：Claude Code・Stripe・OpenAIに共通する設計原則
   date: '2026-12-30'
+- url: https://qiita.com/NekoByte/items/8aa12be5a4ca4f977b20
+  title: CLAUDE.md に書いておいて良かったこと 10 選
+  date: '2026-12-31'
 ---
 
 
@@ -178,7 +181,20 @@ sources:
 
 
 
+
 # Claude Code Best Practices
+
+---
+
+## 2026-12-31
+
+### CLAUDE.md に書いておいて良かったこと 10 選
+
+Qiita 記事。Claude Code が参照する CLAUDE.md にプロジェクト固有の情報を書き溜めて役立った項目を10個紹介している。起動コマンドや環境変数の設定、コミットメッセージ規約、特定テストの実行方法、ブランチ命名規則、過去に遭遇したエラーの解決策、npm のバージョン管理、API エンドポイントと認証方式、デプロイとロールバック手順などを挙げる。迷いやすい点を CLAUDE.md に集約すると、検索や質問の手間が減り開発効率が上がるという実体験ベースのガイド。本文は途中で終わっており、10項目すべては確認できない。
+
+- **ソース**: [Qiita claude](https://qiita.com/NekoByte/items/8aa12be5a4ca4f977b20)
+- **重要度**: 5/10
+- **タグ**: claude-code, setup, prompt
 
 ---
 

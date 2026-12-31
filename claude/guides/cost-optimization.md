@@ -6,7 +6,9 @@ tags:
 - claude-api
 - claude-code
 - cowork
+- cursor
 - haiku
+- mcp
 - opus
 - performance
 - pricing
@@ -14,7 +16,7 @@ tags:
 - setup
 - sonnet
 date: '2026-04-03'
-updated: '2026-12-26'
+updated: '2026-12-31'
 sources:
 - url: https://zenn.dev/heki1224/articles/b849cc85a330aa
   title: Claude Codeで”トークン破産”しないためのコスト最適化とコンテキスト防衛術
@@ -84,6 +86,9 @@ sources:
 - url: https://qiita.com/hasegawa--2025/items/77f1d5d234259ed4c706
   title: Amazon Bedrock の Claude を Web サービスに組み込んで、費用の上限を「1 回・利用者・組織・環境・アカウント」の 5 段で掛けた
   date: '2026-12-26'
+- url: https://zenn.dev/cnych/articles/de69c6e202fa82
+  title: Claude Code・CursorのMCPエージェントがAI動画API予算を溶かすのを防ぐ実践ガイド【上限ガードレール設計】
+  date: '2026-12-31'
 ---
 
 
@@ -106,7 +111,20 @@ sources:
 
 
 
+
 # Cost Optimization
+
+---
+
+## 2026-12-31
+
+### Claude Code・CursorのMCPエージェントがAI動画API予算を溶かすのを防ぐ実践ガイド【上限ガードレール設計】
+
+Claude Code・Cursor・Claude Desktop などのMCPエージェントがAI動画生成APIの予算を使い切らないよう、多層防御で上限を設ける実践ガイド。第1層はRemote MCP（APIPod）の estimate_cost と get_balance による事前見積もり、第2層は apipod CLI の --max-cost で上限を機械的に強制する方式。見積もりが $1.50 を超えるか、非対話環境で --max-cost が未指定なら、課金前に終了コード6で中断する。CLAUDE.md や .cursor/rules に貼る6行のガードレール例も紹介している。プロンプト規律だけに頼らず、クライアント側の実行前承認も組み合わせる設計思想を示している。
+
+- **ソース**: [Zenn mcp](https://zenn.dev/cnych/articles/de69c6e202fa82)
+- **重要度**: 5/10
+- **タグ**: claude-code, mcp, cursor
 
 ---
 

@@ -11,7 +11,7 @@ tags:
 - setup
 - 新機能
 date: '2026-05-07'
-updated: '2026-12-27'
+updated: '2026-12-31'
 sources:
 - url: https://qiita.com/arahata0907/items/6e0f7bf1629cc52bfa53
   title: 【日本語解説付き試験問題集】Claude Certified Architect Foundations (CCA-F)
@@ -40,6 +40,9 @@ sources:
 - url: https://qiita.com/Jnhk_8075/items/8ea6f7b5c723fdfa9f4b
   title: 【不合格体験記】Claude歴1週間のSEがCCAO-Fを受けたら594点だった
   date: '2026-12-27'
+- url: https://zenn.dev/eric_walker/articles/2bf4bd534c7e34
+  title: Claude 認定試験（CCAR-F v1.2 / CCDV-F v1.1）日本語ガイド公開後に確認した変更点と出題範囲外の落とし穴
+  date: '2026-12-31'
 ---
 
 
@@ -49,7 +52,20 @@ sources:
 
 
 
+
 # Certification Exam
+
+---
+
+## 2026-12-31
+
+### Claude 認定試験（CCAR-F v1.2 / CCDV-F v1.1）日本語ガイド公開後に確認した変更点と出題範囲外の落とし穴
+
+2026年12月25日に Anthropic Partner Academy が Claude 認定試験全5トラックの日本語版公式 Exam Guide PDF を公開しました。著者が英語版と日本語版を突き合わせて差分を確認したところ、バージョン・配点・問題数・出題目標はすべて一致しています。旧版（CCAR-F v1.1 や旧4試験体制）の情報がネットに多く残っている点も指摘されています。CCAR-F v1.2 では Domain 3（Claude Code の設定とワークフロー）と Domain 5（コンテキスト管理と信頼性）が実運用寄りに強化されました。具体的には REVIEW.md への分離、claude -p の --max-turns と --max-budget-usd、--append-system-prompt、PreToolUse Hook の使い分けなどが出題対象です。合格ラインは全トラック共通で 720/1,000 です。
+
+- **ソース**: [Zenn claudecode](https://zenn.dev/eric_walker/articles/2bf4bd534c7e34)
+- **重要度**: 5/10
+- **タグ**: claude-code, setup, 新機能
 
 ---
 

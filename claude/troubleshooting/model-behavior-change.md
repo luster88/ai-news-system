@@ -10,7 +10,7 @@ tags:
 - prompt
 - sonnet
 date: '2026-04-22'
-updated: '2026-12-25'
+updated: '2026-12-31'
 sources:
 - url: https://www.reddit.com/r/ClaudeAI/comments/1ss8h1x/an_open_letter_to_anthropic
   title: An open letter to Anthropic
@@ -25,12 +25,41 @@ sources:
 - url: https://gigazine.net/news/20261224-claude-generate-lyrics
   title: 無能なふりをして「？？？」などと煽りまくるとClaudeが著作権保護の制限を突破してエルヴィス・プレスリーの歌詞を出力することが判明
   date: '2026-12-25'
+- url: https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now
+  title: Claude is refusing to do a ton of math now
+  date: '2026-12-31'
+- url: https://imgur.com/a/3YQon9a
+  title: Claude 5.6 now bans genealogical research?
+  date: '2026-12-31'
 ---
 
 
 
 
+
 # Model Behavior Change
+
+---
+
+## 2026-12-31
+
+### Claude is refusing to do a ton of math now
+
+The Vergeによると、Anthropicが月曜日にリリースしたClaude Opus 5.6とSonnet 5.6には、新AIモデルの事前学習への協力をブロックする制限や、生物学・数学などリスクのある分野への「保守的」なセーフガードが導入された。数学は現代暗号の基盤であり、AIが暗号を破る数学的発見をするのではという業界の懸念が背景にある。一方、数学者らは安全対策自体は妥当としつつ、Anthropicの措置は行き過ぎで、Opus 5.6が多くの数学研究でほぼ使えなくなったと訴えている。モデルの能力向上と安全対策による利用制限のトレードオフを示す事例で、数学・研究用途でClaudeを使うユーザーは影響を受ける可能性がある。
+
+- **ソース**: [Hacker News Claude](https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now)
+- **重要度**: 7/10
+- **タグ**: opus, sonnet, performance
+
+---
+
+### Claude 5.6 now bans genealogical research?
+
+Hacker Newsの投稿で、ユーザーが「Claude 5.6」の新しい安全対策（safeguards）により、系譜調査（先祖や親の系統、健康上の特徴の調査）が拒否されるようになったと報告している。AIエージェントによる系譜研究は有望な用途だったとして、不満から Claude の利用をやめると表明している。本文は短く、詳細な再現手順や公式の説明はなく、証拠は画像リンクのみである。ただし113ポイント・87コメントと反響は大きく、過剰拒否に対するコミュニティの不満がうかがえる。バージョン名や挙動の変更は未確認の情報として扱う必要がある。
+
+- **ソース**: [Hacker News Claude](https://imgur.com/a/3YQon9a)
+- **重要度**: 4/10
+- **タグ**: claude-api, performance
 
 ---
 

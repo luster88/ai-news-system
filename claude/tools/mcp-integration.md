@@ -5,6 +5,7 @@ subcategory: mcp-integration
 tags:
 - claude-api
 - claude-code
+- claude-console
 - cowork
 - cursor
 - mac
@@ -12,7 +13,7 @@ tags:
 - setup
 - 新機能
 date: '2026-04-02'
-updated: '2026-12-27'
+updated: '2026-12-31'
 sources:
 - url: https://ai-heartland.com/news/cursor-firecrawl-mcp-aiagent
   title: Cursor × Firecrawl MCPで任意ウェブサイト複製が可能に。AIAgent強化
@@ -51,6 +52,9 @@ sources:
 - url: https://zenn.dev/cnych/articles/73a4eeb5275b45
   title: Claude Code・Codex・Gemini CLIに2分で画像・動画生成機能を追加する方法【Nano Banana 3 & Seeda
   date: '2026-12-27'
+- url: https://zenn.dev/seiuchi3939/articles/claude-skills-over-mcp-azure-4b7d
+  title: Claude Skills over MCPを試してみた：Azureに置いたスキルをclaude.aiから使う
+  date: '2026-12-31'
 ---
 
 
@@ -64,7 +68,20 @@ sources:
 
 
 
+
 # Mcp Integration
+
+---
+
+## 2026-12-31
+
+### Claude Skills over MCPを試してみた：Azureに置いたスキルをclaude.aiから使う
+
+MCPサーバからClaudeのスキル（作業手順書）を配信できる「Skills over MCP」（SEP-2640、拡張機能としてはベータ段階）を、Azure Container AppsとCloudflare Quick Tunnelを使って検証した記事。claude.aiのカスタムコネクタ経由で、スキル名を伝えなくてもClaudeが自動で適切なスキルを選び、SKILL.md本文と参照ファイルを必要になった時点でサーバから読み込めることを確認している。TypeScript SDKのスキル用機能で一覧作成やハッシュ計算が自動化され、従来の自作ツールで手順書を読ませる方式が標準化されたと整理している。MCP tunnelsはEnterprise限定やリサーチプレビューのため個人検証には使えず、APIキー認証と組み合わせたQuick Tunnelを採用した。
+
+- **ソース**: [Zenn claude](https://zenn.dev/seiuchi3939/articles/claude-skills-over-mcp-azure-4b7d)
+- **重要度**: 6/10
+- **タグ**: mcp, claude-console, 新機能
 
 ---
 

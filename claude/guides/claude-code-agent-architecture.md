@@ -3,6 +3,7 @@ title: Claude Code Agent Architecture
 category: guides
 subcategory: claude-code-agent-architecture
 tags:
+- bugfix
 - claude-api
 - claude-code
 - cowork
@@ -12,7 +13,7 @@ tags:
 - setup
 - 新機能
 date: '2026-04-15'
-updated: '2026-12-16'
+updated: '2026-12-31'
 sources:
 - url: https://zenn.dev/chiakidayo/articles/agent-teams-subagent-comparison
   title: 【Claude Code】Agent teamsとSubagent並列実行比較メモ
@@ -44,6 +45,9 @@ sources:
 - url: https://zenn.dev/cvl/articles/feea85c89b17b1
   title: Claude Code のサブエージェントは自動で呼ばれるのか ― 構成レビュー役で確かめる
   date: '2026-12-16'
+- url: https://zenn.dev/aijitsuyolab/articles/02c3168b8204e7
+  title: 廃止した決まりが1行残った確認役は、試験で12回中12回まちがえた｜サブエージェントの指示の点検
+  date: '2026-12-31'
 ---
 
 
@@ -53,7 +57,20 @@ sources:
 
 
 
+
 # Claude Code Agent Architecture
+
+---
+
+## 2026-12-31
+
+### 廃止した決まりが1行残った確認役は、試験で12回中12回まちがえた｜サブエージェントの指示の点検
+
+Claude Code のサブエージェント（読み取り専用の確認役）の指示に、廃止済みの「1個あたり利益B円以上」という基準が1行残っていたため、架空報告を使った試験で、合格のはずの品を12回中12回「基準未達」と誤指摘した。資料に新基準だけを書いても6回中6回誤り、「書かれていなければ今の線を使う」という指示に沿って古い基準が補完されたことが原因だった。本物のまちがい検出力は変わらず、もっともらしい誤指摘が混ざるだけなので気づきにくい。対策として、廃止した決まりが残る指示を探すスクリプトと、廃止事実も明記する書き方が紹介されている。
+
+- **ソース**: [Zenn claudecode](https://zenn.dev/aijitsuyolab/articles/02c3168b8204e7)
+- **重要度**: 4/10
+- **タグ**: claude-code, prompt, bugfix
 
 ---
 

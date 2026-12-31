@@ -11,7 +11,7 @@ tags:
 - setup
 - 新機能
 date: '2026-07-19'
-updated: '2026-12-24'
+updated: '2026-12-31'
 sources:
 - url: https://qiita.com/peka2/items/9ce150b3b480516fc16e
   title: Claude Code に iOSアプリの E2Eテスト までやらせるようにした（iOSシミュレータ + AXe）
@@ -46,6 +46,9 @@ sources:
 - url: https://qiita.com/solo-ai-team/items/ab11d1bc9b5528e3e13b
   title: テストが通らないとき、AI はテストの方を直していませんか？ Claude Code に頼み方 4 通り×10 回で数えた
   date: '2026-12-24'
+- url: https://zenn.dev/shacikku3/articles/ai-game-tests-passed-but-not-a-game
+  title: Claude Codeで作ったゲーム、自動テストで最後まで動くのに「適当に全員採用してもクリアできる」穴があった
+  date: '2026-12-31'
 ---
 
 
@@ -58,7 +61,20 @@ sources:
 
 
 
+
 # Claude Code Testing
+
+---
+
+## 2026-12-31
+
+### Claude Codeで作ったゲーム、自動テストで最後まで動くのに「適当に全員採用してもクリアできる」穴があった
+
+Claude Codeで作らせたブラウザ文章ゲーム『魔王城、面接室。』は、45本の自動テストが全て通り最後まで進行できたが、実際に遊ぶと「適当に全員採用してもクリアできる」問題があり、95%以上の章で城を守れていないのに完走できることが判明した。原因は、失敗しても文章が変わるだけで次章へ進める設計で、テストが「動くか」しか見ていなかった点にある。対策として、城が落ちる条件の追加、夜の見回りの回数制限、金貨・備えの調整を行い、さらに全員採用・誰も採らない・7割見抜くなど28通りの自動プレイヤーを本番ルールで通す検査を追加した。AIにゲームを作らせる際は「適当に遊ぶとどうなるか」を自動で検証し、ルール変更後は通し計算し直し、人の感想を最優先にすべきという教訓をまとめている。
+
+- **ソース**: [Zenn claudecode](https://zenn.dev/shacikku3/articles/ai-game-tests-passed-but-not-a-game)
+- **重要度**: 5/10
+- **タグ**: claude-code, prompt
 
 ---
 

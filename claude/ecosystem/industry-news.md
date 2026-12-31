@@ -15,7 +15,7 @@ tags:
 - sonnet
 - 新機能
 date: '2026-04-18'
-updated: '2026-11-27'
+updated: '2026-12-31'
 sources:
 - url: https://the-decoder.com/anthropic-ceo-amodei-declares-there-is-no-end-to-the-rainbow-for-ai-scaling
   title: Anthropic CEO Amodei declares "there is no end to the rainbow" for AI scaling
@@ -80,6 +80,9 @@ sources:
   title: After OpenAI and Anthropic shut the door on their data, a Chinese AI developer
     is turning to Google and Meta instead
   date: '2026-11-27'
+- url: https://www.nytimes.com/2026/12/30/technology/ai-elon-musk-spacex-anthropic-openai.html
+  title: SpaceX used Anthropic AI to train Grok
+  date: '2026-12-31'
 ---
 
 
@@ -98,7 +101,20 @@ sources:
 
 
 
+
 # Industry News
+
+---
+
+## 2026-12-31
+
+### SpaceX used Anthropic AI to train Grok
+
+ニューヨーク・タイムズ（およびロイター）の報道によると、SpaceX（xAI の Grok 関連）が Anthropic の AI を密かに利用して Grok を訓練していたとされる。記事本文は取得できておらず、アーカイブやロイター記事へのリンクと Hacker News のスレッド情報（453ポイント、388コメント）のみが確認できるため、詳細な手口や規約違反の有無は不明。Claude の出力を競合モデルの訓練に使う行為は利用規約や蒸留をめぐる論争に関わり、コミュニティの関心が非常に高い話題である。
+
+- **ソース**: [Hacker News Claude](https://www.nytimes.com/2026/12/30/technology/ai-elon-musk-spacex-anthropic-openai.html)
+- **重要度**: 5/10
+- **タグ**: claude-api
 
 ---
 

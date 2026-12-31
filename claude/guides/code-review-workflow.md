@@ -13,7 +13,7 @@ tags:
 - sonnet
 - 新機能
 date: '2026-03-31'
-updated: '2026-12-27'
+updated: '2026-12-31'
 sources:
 - url: https://zenn.dev/whipea/articles/e63135d29f8e1f
   title: Claude Codeに課金してみたので、無料プランのAIで作った日記アプリのコードを本気レビューしてもらった
@@ -51,6 +51,12 @@ sources:
 - url: https://zenn.dev/localai_lab/articles/ai-review-chain-browser-game
   title: AIどうしのレビューで不具合はどこまで減るか：ブラウザゲーム7条件の比較で17件→2件
   date: '2026-12-27'
+- url: https://qiita.com/istb16/items/e116228a6f2bf195b59c
+  title: AI コードレビューを 2 回流すなら、どのモデルの組み合わせがよいか実測で比較
+  date: '2026-12-31'
+- url: https://qiita.com/steiley4106/items/fba45deb489ba9c4898f
+  title: Claude Codeが書いたコードを、どこまでレビューするか — Rails開発での線引き
+  date: '2026-12-31'
 ---
 
 
@@ -63,7 +69,30 @@ sources:
 
 
 
+
 # Code Review Workflow
+
+---
+
+## 2026-12-31
+
+### AI コードレビューを 2 回流すなら、どのモデルの組み合わせがよいか実測で比較
+
+過去の PR 5 本（Python、既知の不具合 12 件）を使い、AI コードレビューを 2 回流す場合のモデルの組み合わせを実測で比較した記事。Claude Opus 5.6 を 2 回流すと 7.0 件、Opus と GPT-6.2-Sol high の組み合わせでは 9.25 件を検出し、PR 1 本あたりの費用も $1.42 と $0.96 で組み合わせのほうが安かった。Sol high は単独 2 回でも 9.0 件と差は誤差の範囲だが、ささいな指摘・誤りが 22.0 件に増え、読む手間がかかる。Sonnet は余計な指摘が最少だが検出は 3.5 件にとどまった。1 リポジトリ・2 巡のみで、採点も Claude が行ったため Claude に有利な偏りが残る可能性がある。
+
+- **ソース**: [Qiita claudecode](https://qiita.com/istb16/items/e116228a6f2bf195b59c)
+- **重要度**: 5/10
+- **タグ**: claude-code, opus, sonnet
+
+---
+
+### Claude Codeが書いたコードを、どこまでレビューするか — Rails開発での線引き
+
+Claude Codeなどが生成したRailsコードを、どこまで・どの密度でレビューするかの線引きを整理した記事。文言修正など低リスクな変更は全体を流し読みし、認可・課金・削除・外部API連携は1行ずつ読むなど、影響範囲でレビュー密度を変える方針を示す。確認ポイントとして、認可チェックの漏れ、N+1や過剰なeager loading、マイグレーションのデプロイ順序の安全性、存在しないgemメソッドの幻覚、実装をなぞっただけのテストを挙げる。正常系より異常系や境界値のテストが含まれているかを重視する。
+
+- **ソース**: [Qiita claudecode](https://qiita.com/steiley4106/items/fba45deb489ba9c4898f)
+- **重要度**: 5/10
+- **タグ**: claude-code, prompt
 
 ---
 

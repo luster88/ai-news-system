@@ -15,7 +15,7 @@ tags:
 - vscode
 - 新機能
 date: '2026-03-29'
-updated: '2026-11-09'
+updated: '2026-12-31'
 sources:
 - url: https://www.reddit.com/r/ClaudeAI/comments/1s6of32/i_am_fully_addicted_to_building_dumb_little_ai
   title: I am fully addicted to building dumb little AI web apps. I love it.
@@ -89,6 +89,9 @@ sources:
   title: Andrej Karpathy built a curated video platform in a weekend using Claude
     and 20 years of Hacker News
   date: '2026-11-09'
+- url: https://qiita.com/Sidejob/items/793da037deaadc382519
+  title: Claude Conjectures：AIエージェントが公開ゲノムデータで仮説を自律生成——企業AI担当者が知っておく3つのポイント（2026年12月速報）
+  date: '2026-12-31'
 ---
 
 
@@ -108,7 +111,20 @@ sources:
 
 
 
+
 # Community Showcase
+
+---
+
+## 2026-12-31
+
+### Claude Conjectures：AIエージェントが公開ゲノムデータで仮説を自律生成——企業AI担当者が知っておく3つのポイント（2026年12月速報）
+
+Anthropicが2026年12月17日に公開したデモプロジェクト「Claude Conjectures」を紹介する記事です。Claudeエージェントが公開ゲノムデータを自律的に分析し、数百件の生物学的仮説を生成しました。従来の「指示された作業をこなすAI」から「調査すべき問いを自ら立てるAI」へ踏み込んだ事例です。企業での活用では、社内データへの適用に追加のセキュリティ設計が必要で、ナレッジベースなど限定範囲から始めるのが推奨されています。自律型エージェントでは目的関数の設計とハルシネーション対策を先に固めることが導入の前提条件とされています。なお記事末尾にはココナラでの自動化サービスの宣伝が含まれており、一次情報ではなく二次的な解説記事です。
+
+- **ソース**: [Qiita claude](https://qiita.com/Sidejob/items/793da037deaadc382519)
+- **重要度**: 5/10
+- **タグ**: claude-api, 新機能
 
 ---
 

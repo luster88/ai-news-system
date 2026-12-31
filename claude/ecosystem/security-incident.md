@@ -9,7 +9,7 @@ tags:
 - release
 - windows
 date: '2026-04-01'
-updated: '2026-12-29'
+updated: '2026-12-31'
 sources:
 - url: https://techcrunch.com/2026/04/01/anthropic-took-down-thousands-of-github-repos-trying-to-yank-its-leaked-source-code-a-move-the-company-says-was-an-accident
   title: Anthropic took down thousands of GitHub repos trying to yank its leaked source
@@ -29,12 +29,54 @@ sources:
 - url: https://the-decoder.com/anthropic-faces-criticism-over-hidden-data-collection-in-claude-apps
   title: Anthropic faces criticism over hidden data collection in Claude apps
   date: '2026-12-29'
+- url: https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude
+  title: Removing a fraud prevention test from Claude | Claude Help Center
+  date: '2026-12-31'
+- url: https://forbesjapan.com/articles/detail/110249
+  title: アンソロピック、Claudeの「隠しユーザー追跡機能」を停止 サブスク解約が相次ぐ事態 | Forbes JAPAN 公式サイト（フォーブス ジャパン）
+  date: '2026-12-31'
+- url: https://www.itmedia.co.jp/news/article/2612/29/2000004472
+  title: 「Claude」アプリに未公表の端末情報収集モジュール Anthropicが削除・経緯説明
+  date: '2026-12-31'
 ---
 
 
 
 
+
 # Security Incident
+
+---
+
+## 2026-12-31
+
+### Removing a fraud prevention test from Claude | Claude Help Center
+
+Anthropic は Claude Desktop で実施していた不正対策テストを全ユーザー分で終了し、収集済みデータを削除すると発表した。このテストは 12月15日〜27日に、Free・Pro・Max・Ultra の個人アカウントの10%未満で実施され、Team／Enterprise／API／ターミナルの Claude Code は対象外だった。チャット、ドキュメント、入力内容は読み取っていないとされる。ただし、テスト用コードが必要以上に広範で、収集していないデータにもアクセスし得た点が混乱を招いたと認めている。非アクティブなコードを除去するため、最新版への更新が推奨されている（Linux の apt 利用者や組織管理の環境では手動更新が必要）。
+
+- **ソース**: [Hatena Bookmark Claude](https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude)
+- **重要度**: 6/10
+- **タグ**: claude-code, bugfix
+
+---
+
+### アンソロピック、Claudeの「隠しユーザー追跡機能」を停止 サブスク解約が相次ぐ事態 | Forbes JAPAN 公式サイト（フォーブス ジャパン）
+
+AnthropicはClaudeデスクトップアプリから、端末をスキャンする「Umber Finch」というバイナリーを削除した。独立系開発者の検証で、画面ロックやディスク暗号化、Windowsのウイルス対策などのセキュリティ設定を、アプリ更新なしで遠隔から調べられると判明し、オプトアウトもできなかった。Anthropic側はアカウントファームやアクセス権転売の検出を目的としたテストだったと説明し、チャット内容は読み取っていないとしている。対象は無料・Pro・Max・Ultraの各プランのデスクトップアプリ利用アカウントのうち10%未満で、期間は12月15日〜27日だった。収集データは法的保存義務のあるものを除いて削除を進めており、iOS/Android版の同種コードも今後のアップデートで除去する方針である。
+
+- **ソース**: [Hatena Bookmark Claude](https://forbesjapan.com/articles/detail/110249)
+- **重要度**: 6/10
+- **タグ**: windows, mac
+
+---
+
+### 「Claude」アプリに未公表の端末情報収集モジュール Anthropicが削除・経緯説明
+
+AnthropicはClaudeデスクトップアプリで行っていた不正利用防止テストを終了し、関連コードを削除した。外部開発者の解析で、ユーザーへの事前説明なしに広範な端末情報を収集できる「Umber Finch」モジュールが組み込まれていたことが判明し、批判が広がっていた。同社の公式説明によると、テスト期間は12月15日〜27日で、対象はFree/Pro/Max/Ultraプランのアカウントの10%未満。収集したのは端末識別子（ハッシュ化）やハードウェア構成、OSバージョン、VPN利用状況などで、チャットや入力テキストは収集していない。一方で、コードはテストに必要な範囲を超えており、実際に収集しなかったデータにもアクセスできた可能性を認めた。削除版はClaude Desktop 20.3155.2で、収集データも法的保存義務がある場合を除き削除される。
+
+- **ソース**: [Hatena Bookmark Claude](https://www.itmedia.co.jp/news/article/2612/29/2000004472)
+- **重要度**: 6/10
+- **タグ**: claude-code, windows, bugfix
 
 ---
 

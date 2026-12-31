@@ -4,6 +4,7 @@ category: ecosystem
 subcategory: ai-safety-policy
 tags:
 - claude-api
+- claude-code
 - cowork
 - opus
 - performance
@@ -11,7 +12,7 @@ tags:
 - release
 - 新機能
 date: '2026-04-08'
-updated: '2026-12-22'
+updated: '2026-12-31'
 sources:
 - url: https://the-decoder.com/from-gpt-2-to-claude-mythos-the-return-of-ai-models-deemed-too-dangerous-to-release
   title: 'From GPT-2 to Claude Mythos: The return of AI models deemed ''too dangerous
@@ -44,6 +45,9 @@ sources:
 - url: https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html
   title: Anthropic to block Claude from being used to pretrain new AI models
   date: '2026-12-22'
+- url: https://the-decoder.com/anthropic-limits-zero-data-retention-for-businesses-using-claude-opus-5-6
+  title: Anthropic limits Zero Data Retention for businesses using Claude Opus 5.6
+  date: '2026-12-31'
 ---
 
 
@@ -53,7 +57,20 @@ sources:
 
 
 
+
 # Ai Safety Policy
+
+---
+
+## 2026-12-31
+
+### Anthropic limits Zero Data Retention for businesses using Claude Opus 5.6
+
+Anthropic は、デフォルトの30日間データ保持ポリシーを Claude Opus 5.6 にも拡大した。これまでは最上位モデルの Fable と Mythos のみが対象で、Opus 5.5 は対象外のままである。Zero Data Retention (ZDR) 契約を結ぶ企業も、API、Claude Code、AWS Bedrock、Google Cloud、Microsoft Foundry のいずれ経由でも適用対象となるが、Claude アプリを使う個人ユーザーには影響しない。理由は、Best-of-N ジェイルブレイクや国家支援のスパイ活動など、複数リクエストをまたいで初めて見える攻撃を検知するためである。データは30日後に自動削除され、モデルの学習には使わないとされる。Opus 5.6 を社内利用する場合やユーザー入力を直接受け付けないアプリでは例外申請が可能で、Opus 5.5 への切り替えや Enterprise Frontier Safeguards（ベータ）の利用も選択肢となる。
+
+- **ソース**: [The Decoder Claude](https://the-decoder.com/anthropic-limits-zero-data-retention-for-businesses-using-claude-opus-5-6)
+- **重要度**: 7/10
+- **タグ**: opus, claude-api, claude-code
 
 ---
 

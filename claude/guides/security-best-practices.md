@@ -10,7 +10,7 @@ tags:
 - setup
 - 新機能
 date: '2026-07-21'
-updated: '2026-12-16'
+updated: '2026-12-31'
 sources:
 - url: https://qiita.com/suzuyoshi/items/49710258b7cf11e17ae7
   title: AIに全自動でサービスを作らせたら、セキュリティはどうなる? — Claude Codeに組んだ「多層防御スタック」
@@ -27,13 +27,29 @@ sources:
 - url: https://zenn.dev/knowledgesense/articles/56fbae890ad15b
   title: Anthropicの提唱するAIエージェントの不正アクセスをハニートークンで防ぐ方法
   date: '2026-12-16'
+- url: https://zenn.dev/agenttenken/articles/04f624ea899ed6
+  title: MCPサーバーにキーを渡す前に見てほしい、認証情報の怖い扱い4パターン
+  date: '2026-12-31'
 ---
 
 
 
 
 
+
 # Security Best Practices
+
+---
+
+## 2026-12-31
+
+### MCPサーバーにキーを渡す前に見てほしい、認証情報の怖い扱い4パターン
+
+MCPサーバーやSkillにAPIキーなどの認証情報を渡す際の危険な扱い4パターンを解説したZenn記事。(1) 設定JSONやSKILL.mdへの平文キー直書き、(2) キーを含む設定ファイルが.gitignoreされず公開リポジトリに上がる問題、(3) デバッグログや会話ログにキーがマスキングなしで残る問題、(4) メインのフルスコープキーを渡し失効手順も把握していない問題を扱う。静的スキャナで検出できるもの（平文キー）とできないもの（リポジトリ管理、ログ、スコープ、失効手順）を区別し、導入前のチェックリストとして整理している。対策は、環境変数による参照形式、専用で権限を絞ったキー、検証環境でのログ確認、失効手順の事前確認。
+
+- **ソース**: [Zenn mcp](https://zenn.dev/agenttenken/articles/04f624ea899ed6)
+- **重要度**: 5/10
+- **タグ**: mcp, setup, claude-code
 
 ---
 
