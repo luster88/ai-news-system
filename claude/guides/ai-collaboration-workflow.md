@@ -6,10 +6,11 @@ tags:
 - claude-code
 - cowork
 - prompt
+- setup
 - sonnet
 - 新機能
 date: '2026-04-30'
-updated: '2026-12-24'
+updated: '2027-01-01'
 sources:
 - url: https://qiita.com/shii__zuk2/items/5136f104d6184e8852a3
   title: 田舎の学習塾のWebサイトをAI 3強（Claude/Gemini/Codex）でフルリニューアルを試みた！
@@ -23,12 +24,28 @@ sources:
 - url: https://zenn.dev/litalico/articles/524f0c5ddee605
   title: デザイナーとの相談の場を、Claude のアーティファクトにしたら捗った話
   date: '2026-12-24'
+- url: https://zenn.dev/haluyuki/articles/dots-duet-slack-20261231
+  title: AIの伝言係を降りたい。ChatGPT Dots × Claude Duet で反対意見を引き出す【Slack編】
+  date: '2027-01-01'
 ---
 
 
 
 
+
 # Ai Collaboration Workflow
+
+---
+
+## 2027-01-01
+
+### AIの伝言係を降りたい。ChatGPT Dots × Claude Duet で反対意見を引き出す【Slack編】
+
+ChatGPT Dots（提案役）とClaude Duet（反対役）にSlackの同じスレッドを読ませ、反対意見を引き出す運用を紹介した記事。会話全文ではなく「案・見送り条件・調べてほしいこと」の短いメモだけを共有するのがコツとされる。事例では、GitHub Projectsの30件取得上限を検出するツールの販売を検討したが、Duetが公式CLIの --limit オプションで解決できると指摘し、開発を見送った。SlackとDots・Duetの接続手順や、Duetがスレッドを読めるかの確認方法、読めない場合に手動でメモを渡す運用も解説している。
+
+- **ソース**: [Zenn claude](https://zenn.dev/haluyuki/articles/dots-duet-slack-20261231)
+- **重要度**: 5/10
+- **タグ**: setup, prompt, 新機能
 
 ---
 

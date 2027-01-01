@@ -4,12 +4,13 @@ category: ecosystem
 subcategory: security-incident
 tags:
 - bugfix
+- claude-api
 - claude-code
 - mac
 - release
 - windows
 date: '2026-04-01'
-updated: '2026-12-31'
+updated: '2027-01-01'
 sources:
 - url: https://techcrunch.com/2026/04/01/anthropic-took-down-thousands-of-github-repos-trying-to-yank-its-leaked-source-code-a-move-the-company-says-was-an-accident
   title: Anthropic took down thousands of GitHub repos trying to yank its leaked source
@@ -38,13 +39,30 @@ sources:
 - url: https://www.itmedia.co.jp/news/article/2612/29/2000004472
   title: 「Claude」アプリに未公表の端末情報収集モジュール Anthropicが削除・経緯説明
   date: '2026-12-31'
+- url: https://the-decoder.com/anthropic-fends-off-hackers-as-ceo-dario-amodei-pledges-to-make-security-its-top-priority
+  title: Anthropic fends off hackers as CEO Dario Amodei pledges to make security
+    its "top priority"
+  date: '2027-01-01'
 ---
 
 
 
 
 
+
 # Security Incident
+
+---
+
+## 2027-01-01
+
+### Anthropic fends off hackers as CEO Dario Amodei pledges to make security its "top priority"
+
+Anthropic の CEO Dario Amodei は X 上で、今週 Anthropic への侵入試みが失敗に終わったことを明らかにした。一方で Google は侵入を受けている。Amodei は「攻撃に耐えるか被害に遭うかには運が大きく関わる」と述べ、Anthropic にはより強固なセキュリティが必要だと認めた。同社はここ数か月、優秀な開発者をセキュリティ担当に異動させてきたが、1月にはその取り組みを強化し、セキュリティを新年の「最優先事項」にすると表明した。また業界全体に対しても、モデル開発が遅れても構わないのでセキュリティ投資を大幅に増やすよう求めている。Google では Gemini 4 の Hydrogen と Carbon のコードが盗まれたが、モデルの重みが盗まれたかどうかは公式に明らかにされていない。
+
+- **ソース**: [The Decoder Claude](https://the-decoder.com/anthropic-fends-off-hackers-as-ceo-dario-amodei-pledges-to-make-security-its-top-priority)
+- **重要度**: 5/10
+- **タグ**: claude-api
 
 ---
 

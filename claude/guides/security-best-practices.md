@@ -5,12 +5,13 @@ subcategory: security-best-practices
 tags:
 - claude-api
 - claude-code
+- claude-console
 - mcp
 - prompt
 - setup
 - 新機能
 date: '2026-07-21'
-updated: '2026-12-31'
+updated: '2027-01-01'
 sources:
 - url: https://qiita.com/suzuyoshi/items/49710258b7cf11e17ae7
   title: AIに全自動でサービスを作らせたら、セキュリティはどうなる? — Claude Codeに組んだ「多層防御スタック」
@@ -30,6 +31,9 @@ sources:
 - url: https://zenn.dev/agenttenken/articles/04f624ea899ed6
   title: MCPサーバーにキーを渡す前に見てほしい、認証情報の怖い扱い4パターン
   date: '2026-12-31'
+- url: https://dev.classmethod.jp/articles/github-actions-claude-api-workload-identity-federation
+  title: APIキーを保存せずにGitHub ActionsからClaude APIを呼び出せる？Workload Identity Federationで検証してみた
+  date: '2027-01-01'
 ---
 
 
@@ -37,7 +41,20 @@ sources:
 
 
 
+
 # Security Best Practices
+
+---
+
+## 2027-01-01
+
+### APIキーを保存せずにGitHub ActionsからClaude APIを呼び出せる？Workload Identity Federationで検証してみた
+
+GitHub ActionsからClaude APIを呼び出す際、APIキーをSecretsに保存せず、Workload Identity Federation（WIF）でGitHubのOIDCトークンを短期間有効なアクセストークンに交換する手順を検証した記事。Claude Consoleで発行者・フェデレーションルール・サービスアカウントの3つを設定し、SDKが交換とAPI呼び出しを行う。ルールで許可したブランチからは呼び出せること、許可していないブランチからは拒否されることを確認する構成で、失敗時の確認ポイントも整理されている。APIキーの漏洩対策や失効管理の負担を減らしたいCI/CD運用者に有用。
+
+- **ソース**: [DevelopersIO claude-code](https://dev.classmethod.jp/articles/github-actions-claude-api-workload-identity-federation)
+- **重要度**: 6/10
+- **タグ**: claude-api, claude-console, setup
 
 ---
 

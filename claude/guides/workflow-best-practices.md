@@ -14,7 +14,7 @@ tags:
 - sonnet
 - 新機能
 date: '2026-05-24'
-updated: '2026-12-28'
+updated: '2027-01-01'
 sources:
 - url: https://qiita.com/y_tsubasa/items/a0213eaad3402d00ed0a
   title: AI と毎日開発していて定着した、地味だけど効く工夫の棚卸し
@@ -49,6 +49,9 @@ sources:
 - url: https://zenn.dev/temairazu/articles/114bb6cd91414f
   title: 何日も続く仕事をAIに任せるとき、plan.mdに書いている5つのこと
   date: '2026-12-28'
+- url: https://qiita.com/AiRaku/items/9179a73554f2b654dbcb
+  title: 業務でChatGPT・Claudeを使うなら残しておきたい、AI呼び出しのログを1行で付けるPythonデコレータ
+  date: '2027-01-01'
 ---
 
 
@@ -61,7 +64,20 @@ sources:
 
 
 
+
 # Workflow Best Practices
+
+---
+
+## 2027-01-01
+
+### 業務でChatGPT・Claudeを使うなら残しておきたい、AI呼び出しのログを1行で付けるPythonデコレータ
+
+業務でChatGPTやClaudeなどのAIを呼び出す際に、Pythonデコレータを1行付けるだけで呼び出しログをJSONLに記録する仕組みを紹介した記事。時刻・用途・プロンプト版（ひな形のハッシュ）・結果・所要時間を、成功・失敗を問わず finally で必ず1行記録する。個人情報保護のため入力は文字数のみ記録し、出力に個人情報が含まれる場合はマスキングするか文字数のみにする。改行コードの違いによるハッシュ変動への対策や、月ごとのファイル分割といった運用上の注意点も解説している。
+
+- **ソース**: [Qiita claude](https://qiita.com/AiRaku/items/9179a73554f2b654dbcb)
+- **重要度**: 4/10
+- **タグ**: claude-api, prompt, setup
 
 ---
 

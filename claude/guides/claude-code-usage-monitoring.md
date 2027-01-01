@@ -11,7 +11,7 @@ tags:
 - sonnet
 - windows
 date: '2026-08-23'
-updated: '2026-12-21'
+updated: '2027-01-01'
 sources:
 - url: https://zenn.dev/kazuhito/articles/97ef1df8ad4321
   title: メモ：Claude CodeのStatus Lineに5時間・週間制限の状況を常に表示する（Windows）
@@ -28,13 +28,29 @@ sources:
 - url: https://qiita.com/A-nkt/items/26450d68aaa3d742484f
   title: Claude Code の使用量を自分で見張る：ステータスライン・hook・ガードで上限の手前で止める
   date: '2026-12-21'
+- url: https://zenn.dev/xblacktea/articles/24784d376b67d6
+  title: Claude Code Max の週間制限1%で、返事は約190回。Opus 5.6 では約110回だった
+  date: '2027-01-01'
 ---
 
 
 
 
 
+
 # Claude Code Usage Monitoring
+
+---
+
+## 2027-01-01
+
+### Claude Code Max の週間制限1%で、返事は約190回。Opus 5.6 では約110回だった
+
+Claude Code の Max プランで、週間制限1%あたりにAIが何回返事できるかを、ローカルの会話記録（.jsonl）から集計した実測記事。Opus 5.5 ではほぼ約192〜206回、Opus 5.6 では約110回（年末の使用量半減特典を補正した仮の数値）だった。日ごとの範囲は164〜215回で、残り%×約190が目安になる。自分の記録から同じ数を出す Python の手順も紹介しているが、Pro は未測定で、Opus 5.6 の数値も4日足らずの暫定値である。
+
+- **ソース**: [Zenn claude](https://zenn.dev/xblacktea/articles/24784d376b67d6)
+- **重要度**: 5/10
+- **タグ**: claude-code, opus, performance
 
 ---
 

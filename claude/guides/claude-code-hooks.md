@@ -14,7 +14,7 @@ tags:
 - windows
 - 新機能
 date: '2026-03-23'
-updated: '2026-12-30'
+updated: '2027-01-01'
 sources:
 - url: https://qiita.com/pro-tein/items/49e5dbec705c3497dd51
   title: 【Claude Code】Hooks機能でデスクトップ通知を設定してみた
@@ -131,6 +131,9 @@ sources:
 - url: https://zenn.dev/aiworkcanvas/articles/broken-hook-says-no-error
   title: AI の見張りをわざと壊したら「エラーは出ていません」と返ってきた。足りなかったのは設定の1行
   date: '2026-12-30'
+- url: https://zenn.dev/yukichi1995/articles/hook-false-positives
+  title: Claude Code の hook が関係ないところで止まる。緩める前に、過去の2万コマンドを流し直す
+  date: '2027-01-01'
 ---
 
 
@@ -164,7 +167,20 @@ sources:
 
 
 
+
 # Claude Code Hooks
+
+---
+
+## 2027-01-01
+
+### Claude Code の hook が関係ないところで止まる。緩める前に、過去の2万コマンドを流し直す
+
+自作した Claude Code の hook が無関係なコマンド（コンテナ外の git など）まで止める誤検知を、条件を緩める前に検証する手法の解説記事。約4か月分の会話ログから取り出した25,144種類のコマンドを変更前後の判定に流し、判定が変わった46件だけを読んで、止めるべきものが混ざっていないか確認する。変更後も止まる2件のうち本当に止めるべきものは1件だけで、ログに出ない形の見逃しは検出できないという限界も示す。Stop hook の誤検知率は、別々の Claude に分類させることで9〜14%の幅で把握する方法も紹介し、スクリプト全文を付録に掲載している。
+
+- **ソース**: [Zenn claudecode](https://zenn.dev/yukichi1995/articles/hook-false-positives)
+- **重要度**: 5/10
+- **タグ**: claude-code, bugfix, setup
 
 ---
 

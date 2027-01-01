@@ -4,6 +4,7 @@ category: guides
 subcategory: claude-api
 tags:
 - claude-api
+- claude-code
 - cowork
 - haiku
 - opus
@@ -15,7 +16,7 @@ tags:
 - sonnet
 - 新機能
 date: '2026-03-25'
-updated: '2026-12-28'
+updated: '2027-01-01'
 sources:
 - url: https://zenn.dev/qinritukou/articles/git-ai-commit
   title: 「fix」とか「update」しか書かないそこのあなたへ。Claudeにコミットメッセージを丸投げする最強エイリアス
@@ -97,6 +98,9 @@ sources:
 - url: https://qiita.com/sakutto-panda/items/7abefeef822752c6c9d6
   title: Claude Opus 5.6・Sonnet 5.6への移行で壊れる箇所——content[0].text・過去ターン編集・nullable
   date: '2026-12-28'
+- url: https://qiita.com/mukai3/items/07f79b14156921dbced0
+  title: 議事録の期限をJSONで抜くと、未定が希望日や0000-00-00になる。防ぐスキーマと指示（Claude 3モデルで実測）
+  date: '2027-01-01'
 ---
 
 
@@ -123,7 +127,20 @@ sources:
 
 
 
+
 # Claude Api
+
+---
+
+## 2027-01-01
+
+### 議事録の期限をJSONで抜くと、未定が希望日や0000-00-00になる。防ぐスキーマと指示（Claude 3モデルで実測）
+
+議事録から担当者と期限をJSONで抽出させた場合、決まっていない期限に何が入るかを、Claude Opus 5.6・Sonnet 5.6・Haiku 5.5の3モデルに架空会議を216回読ませて検証した記事。期限を「必須の日付」にすると、未定欄に希望日、空文字、0000-00-00、9999-12-31が入った。nullを許し、何を「決まった」とみなすかを指示に書くと、未定の期限が確定扱いになったのは3モデルとも0件だった。対策は、期限と担当でnullを許してキーは必須のままにすること、「決定・希望・未定」の状態を別欄で返させること、日付のpatternを使うならnullと組にすることの3点。検証スクリプトはClaude Codeの`claude -p`で動き、Windows 11のclaude.exe環境でのみ確認されている。
+
+- **ソース**: [Qiita claude](https://qiita.com/mukai3/items/07f79b14156921dbced0)
+- **重要度**: 6/10
+- **タグ**: claude-api, claude-code, prompt
 
 ---
 

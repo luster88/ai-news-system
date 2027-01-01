@@ -10,7 +10,7 @@ tags:
 - setup
 - 新機能
 date: '2026-04-07'
-updated: '2026-12-30'
+updated: '2027-01-01'
 sources:
 - url: https://ai-heartland.com/explain/mcp-server-build-guide
   title: MCPサーバーの作り方2026年完全ガイド：TypeScript・Python両対応チュートリアル
@@ -54,6 +54,12 @@ sources:
 - url: https://zenn.dev/suna/articles/1273a6794094db
   title: 個人開発のMCPサーバーに対するセキュリティ自己評価 ― 4つの基準・180項目の評価と改善の記録
   date: '2026-12-30'
+- url: https://dev.classmethod.jp/articles/k3s-remote-mcp-server-oauth-openiddict
+  title: スマホのClaudeでレシートを撮って家計簿に登録したいので、自宅k3sのMCPサーバーをOAuthに対応させた
+  date: '2027-01-01'
+- url: https://zenn.dev/hideokamoto/books/build-your-own-mcp-server
+  title: WordPressの記事をClaudeから管理する、MCPサーバーの作り方
+  date: '2027-01-01'
 ---
 
 
@@ -67,7 +73,30 @@ sources:
 
 
 
+
 # Mcp Server Development
+
+---
+
+## 2027-01-01
+
+### スマホのClaudeでレシートを撮って家計簿に登録したいので、自宅k3sのMCPサーバーをOAuthに対応させた
+
+自宅のRaspberry Pi 5上のk3sクラスタで動く家計簿アプリのMCPサーバーを、stdio方式のローカルコンテナからクラスタ常駐のリモートMCPサーバーへ移行し、OAuth 2.1に対応させた事例。claude.aiやスマホのClaudeアプリ、Claude Codeの全クライアントから同じ公開URLで利用できるようになった。認可サーバーの配置は3案を比較し、バックエンド側にOpenIddictで認可サーバーを実装する案を採用した。MCP認可仕様の「トークン転送禁止」と「宛先検証」を満たすため、Claudeが持つトークンとAPI呼び出し用トークンを分けるトークン交換方式にし、MCPサーバーは薄く保っている。
+
+- **ソース**: [DevelopersIO claude-code](https://dev.classmethod.jp/articles/k3s-remote-mcp-server-oauth-openiddict)
+- **重要度**: 5/10
+- **タグ**: mcp, claude-code, setup
+
+---
+
+### WordPressの記事をClaudeから管理する、MCPサーバーの作り方
+
+Zennの書籍「WordPressの記事をClaudeから管理する、MCPサーバーの作り方」に関する記事で、ClaudeからWordPressの記事を管理するための独自MCPサーバーの構築方法を扱っている。提供された本文は著者プロフィールと章の副題（ツールを使えない場合の調査、Claude以外のAIからの接続）のみで、詳細な手順は確認できない。ツールが利用できない場合の原因調査や、Claude以外のAIクライアントからMCPサーバーへ接続する方法もカバーしていると推測される。著者は元Stripe Developer Advocateで、Alexa Champion / AWS Samurai 2017の経歴を持つ。
+
+- **ソース**: [Zenn claude](https://zenn.dev/hideokamoto/books/build-your-own-mcp-server)
+- **重要度**: 5/10
+- **タグ**: mcp, claude-code, setup
 
 ---
 

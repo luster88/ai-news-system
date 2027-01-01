@@ -5,6 +5,7 @@ subcategory: claude-code-automation
 tags:
 - claude-code
 - cowork
+- haiku
 - mac
 - mcp
 - opus
@@ -13,7 +14,7 @@ tags:
 - setup
 - 新機能
 date: '2026-03-28'
-updated: '2026-12-26'
+updated: '2027-01-01'
 sources:
 - url: https://qiita.com/kenji_harada/items/58b8dbb395199bbe9f1e
   title: Claude Codeで「AI同士の会話」によるブログ自動生成システムを作ってみた
@@ -176,6 +177,9 @@ sources:
 - url: https://qiita.com/NOAH_412/items/4d6972e67d6ab3e90cf3
   title: Claude Code を「キャラと話せるデスクトップアプリ」にする part5 ― Discord から依頼して、許可ボタンで承認する
   date: '2026-12-26'
+- url: https://qiita.com/kishimin/items/07b7a6752670d672b440
+  title: ATDD × Claude Codeの定期実行で、QiitaとZennの記事をワードクラウドにする「ブログモ」を作ってみた
+  date: '2027-01-01'
 ---
 
 
@@ -224,7 +228,20 @@ sources:
 
 
 
+
 # Claude Code Automation
+
+---
+
+## 2027-01-01
+
+### ATDD × Claude Codeの定期実行で、QiitaとZennの記事をワードクラウドにする「ブログモ」を作ってみた
+
+Qiita・Zennに投稿した自分の記事を形態素解析（Sudachi）してワードクラウド化するアプリ「ブログモ」の開発事例。ATDD（受け入れテスト駆動開発）でテストを先に固定し、Claude Codeの定期タスクがIssueの実装からマージまでを繰り返すループを構築した。実装に関与しない検証役サブエージェントをmodel: haikuで指定し、録画のDiscord送信やCodexレビュー3周（Hookで4周目を拒否）も組み込んでいる。ATが厳しすぎてPRが止まる問題があり、CI検査関連のテストをATから外すなどの見直しを行った。
+
+- **ソース**: [Qiita claudecode](https://qiita.com/kishimin/items/07b7a6752670d672b440)
+- **重要度**: 5/10
+- **タグ**: claude-code, haiku, 新機能
 
 ---
 

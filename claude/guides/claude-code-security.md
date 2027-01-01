@@ -13,9 +13,10 @@ tags:
 - prompt
 - setup
 - sonnet
+- vscode
 - 新機能
 date: '2026-05-01'
-updated: '2026-12-31'
+updated: '2027-01-01'
 sources:
 - url: https://zenn.dev/yuzzzn/articles/45626e1ab08e3c
   title: AIコーディングエージェントをセキュアに使うためのハーネス設計
@@ -93,6 +94,9 @@ sources:
 - url: https://zenn.dev/cruizlab/articles/c9c99b22e92d41
   title: メールに仕込んだ罠に、自分のAIエージェントが引っかかるかを数えるコード
   date: '2026-12-31'
+- url: https://zenn.dev/hc1231/articles/ai-agent-settings-trust-294
+  title: ネットで拾ったコードをAIで開くとき、「信頼しますか？」に「はい」を押す前に見る3つの場所
+  date: '2027-01-01'
 ---
 
 
@@ -118,7 +122,20 @@ sources:
 
 
 
+
 # Claude Code Security
+
+---
+
+## 2027-01-01
+
+### ネットで拾ったコードをAIで開くとき、「信頼しますか？」に「はい」を押す前に見る3つの場所
+
+ネットで入手したコードをClaude Codeなどで開く際の「このフォルダを信頼しますか？」に「はい」を押す前に確認すべき点を解説した記事。GitHub上の294個のリポジトリを調査し、AIが確認なしで実行できる範囲が広すぎる設定（node等の丸ごと許可、MCPの@latest指定、同梱MCPサーバーの一括許可）が多いことを報告している。確認すべき3箇所は .claude フォルダ（settings.json/settings.local.json/skills）、.mcp.json、.vscode のタスク定義（folderOpen）。偽採用面接の手口、CVE-2025-59536、Nxサプライチェーン攻撃などの事例も紹介し、すでに「はい」を押した場合の対処（認証情報の無効化・再発行）も示している。
+
+- **ソース**: [Zenn claudecode](https://zenn.dev/hc1231/articles/ai-agent-settings-trust-294)
+- **重要度**: 6/10
+- **タグ**: claude-code, mcp, vscode
 
 ---
 

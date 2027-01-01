@@ -3,13 +3,15 @@ title: Industry Trends
 category: ecosystem
 subcategory: industry-trends
 tags:
+- claude-code
 - cowork
+- mcp
 - performance
 - pricing
 - prompt
 - 新機能
 date: '2026-05-12'
-updated: '2026-12-21'
+updated: '2027-01-01'
 sources:
 - url: https://the-decoder.com/tokenmaxxing-spreads-at-amazon-as-employees-game-internal-ai-leaderboards
   title: '"Tokenmaxxing" spreads at Amazon as employees game internal AI leaderboards'
@@ -34,6 +36,9 @@ sources:
 - url: https://the-decoder.com/openai-shows-the-ai-self-optimization-potential-anthropic-warned-about
   title: OpenAI shows the AI self-optimization potential Anthropic warned about
   date: '2026-12-21'
+- url: https://zenn.dev/ncdc/articles/07dd2eed07538a
+  title: 2026、AIエージェントに関する話。
+  date: '2027-01-01'
 ---
 
 
@@ -42,7 +47,20 @@ sources:
 
 
 
+
 # Industry Trends
+
+---
+
+## 2027-01-01
+
+### 2026、AIエージェントに関する話。
+
+2026年を振り返り、MCPサーバーやAIエージェントアプリの開発経験から、アプリとエージェントの関係の今後を考察した記事。MCP Appsでチャット内に独自画面を出せ、10月のハッカソン製地図アプリはLLMを内蔵せず推論をClaudeに任せる構成だった。11月にはapp tools（プレビュー）とSkills over MCP（ベータ）が使えるようになり、業務アプリの実用性が高まったと述べる。今後は多くのアプリがClaudeやChatGPTのような汎用エージェント内でツールとして動くようになると予想している。
+
+- **ソース**: [Zenn mcp](https://zenn.dev/ncdc/articles/07dd2eed07538a)
+- **重要度**: 4/10
+- **タグ**: mcp, claude-code, 新機能
 
 ---
 

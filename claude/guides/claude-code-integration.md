@@ -12,7 +12,7 @@ tags:
 - setup
 - 新機能
 date: '2026-04-02'
-updated: '2026-12-10'
+updated: '2027-01-01'
 sources:
 - url: https://zenn.dev/caphtech/articles/feed-curator-ai-rss-with-claude-code
   title: Claude CodeでAI RSSリーダーを作ったら、その日にInoreaderを解約した
@@ -38,6 +38,12 @@ sources:
 - url: https://zenn.dev/zundamon_tools/articles/a2ui-claude-app-components
   title: A2UI で Claude にアプリの部品で画面を組ませる：押した値で予約まで進み、テーマ変更にもついてくる
   date: '2026-12-10'
+- url: https://dev.classmethod.jp/articles/claude-code-cloud-azure-devops
+  title: Claude Code のクラウド環境から Azure DevOps のリポジトリを使えるようにする
+  date: '2027-01-01'
+- url: https://zenn.dev/rakko_builds/articles/c505983f855b19
+  title: Expo Observeでエラーとクラッシュを集めて、Claude Code・Codexに渡す
+  date: '2027-01-01'
 ---
 
 
@@ -47,7 +53,30 @@ sources:
 
 
 
+
 # Claude Code Integration
+
+---
+
+## 2027-01-01
+
+### Claude Code のクラウド環境から Azure DevOps のリポジトリを使えるようにする
+
+Claude Code のクラウド環境は標準では GitHub のリポジトリしか clone できないため、Azure DevOps のリポジトリを使うための設定手順を紹介する記事。Azure DevOps で Work Items と Code の「Read & write」権限を付けた PAT を作成し、クラウド環境の「ネットワークシークレット」にユーザー名とパスワード形式で dev.azure.com 向けに登録する。登録後は Claude が dev.azure.com と通信する際に PAT が自動付与され、git コマンドと Azure DevOps の REST API で clone、push、PR 作成、作業項目の更新を行える。GitHub の承認機能や SSO は非公開リポジトリだと Enterprise プランが必要になり、Azure DevOps の方が費用を抑えられるという背景も解説している。
+
+- **ソース**: [DevelopersIO claude-code](https://dev.classmethod.jp/articles/claude-code-cloud-azure-devops)
+- **重要度**: 5/10
+- **タグ**: claude-code, setup, 新機能
+
+---
+
+### Expo Observeでエラーとクラッシュを集めて、Claude Code・Codexに渡す
+
+2026年12月10日に Expo Observe のエラー・クラッシュ記録が正式提供（GA）となった。JavaScript エラーとネイティブクラッシュを、起動時間などのパフォーマンスデータと同じダッシュボードで確認できる。ダッシュボードの「Hand off to AI」から Claude Code や Codex に集めたエラーを渡せる。記事では導入手順として、ObserveRoot や ObserveErrorBoundary の設定、Observe.reportError() による処理済みエラーの送信、eas.json でのソースマップとデバッグシンボルのアップロード設定を解説している。個人情報をエラーメッセージに含めない注意点や、eas build --local ではアップロードされない点にも触れている。
+
+- **ソース**: [Zenn claudecode](https://zenn.dev/rakko_builds/articles/c505983f855b19)
+- **重要度**: 5/10
+- **タグ**: claude-code, setup, 新機能
 
 ---
 

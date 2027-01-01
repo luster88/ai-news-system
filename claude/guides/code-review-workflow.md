@@ -13,7 +13,7 @@ tags:
 - sonnet
 - 新機能
 date: '2026-03-31'
-updated: '2026-12-31'
+updated: '2027-01-01'
 sources:
 - url: https://zenn.dev/whipea/articles/e63135d29f8e1f
   title: Claude Codeに課金してみたので、無料プランのAIで作った日記アプリのコードを本気レビューしてもらった
@@ -57,6 +57,9 @@ sources:
 - url: https://qiita.com/steiley4106/items/fba45deb489ba9c4898f
   title: Claude Codeが書いたコードを、どこまでレビューするか — Rails開発での線引き
   date: '2026-12-31'
+- url: https://zenn.dev/sk8jp/articles/baea906ebb8f50
+  title: AI がレビューしているからバグは無い、と思っていた。コード全体から不具合を探す Claude Code のスキルを作った
+  date: '2027-01-01'
 ---
 
 
@@ -70,7 +73,20 @@ sources:
 
 
 
+
 # Code Review Workflow
+
+---
+
+## 2027-01-01
+
+### AI がレビューしているからバグは無い、と思っていた。コード全体から不具合を探す Claude Code のスキルを作った
+
+Claude Code と CodeRabbit によるレビューを通していてもバグが残っていた経験から、コード全体を診断して不具合や機能の不備を探す Claude Code のスキルを作成した事例。リポを区画に分け、観点別の探索エージェント（Opus）が候補を出し、別モデル（Fable）が探索側の自信度を渡されずに疑い直す構成とした。2つのリポで70件を一覧化し、重大なものは0件、49件を修正対象とした。同じ範囲でも1回では全件を拾えず、差分レビューと全体診断では見えるものが違うという知見が得られた。
+
+- **ソース**: [Zenn claude](https://zenn.dev/sk8jp/articles/baea906ebb8f50)
+- **重要度**: 5/10
+- **タグ**: claude-code, opus, prompt
 
 ---
 
