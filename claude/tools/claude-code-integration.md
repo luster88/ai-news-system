@@ -5,10 +5,12 @@ subcategory: claude-code-integration
 tags:
 - claude-code
 - cowork
+- mac
+- setup
 - vscode
 - 新機能
 date: '2026-04-07'
-updated: '2026-10-13'
+updated: '2027-01-02'
 sources:
 - url: https://www.reddit.com/r/ClaudeAI/comments/1sf2m3p/i_made_a_usbclaude_who_gets_my_attention_when
   title: I made a USB-Claude who gets my attention when Claude Code finishes a response
@@ -19,11 +21,27 @@ sources:
 - url: https://www.reddit.com/r/ClaudeAI/comments/1x3olix/i_made_a_free_minecraft_mod_where_claude_builds
   title: I made a free Minecraft mod where Claude builds whatever you describe
   date: '2026-10-13'
+- url: https://qiita.com/devEric_ai/items/a205b238f805e99778de
+  title: スマホから Claude Code を使う：Antigravity をスマホで遠隔操作する TaroBird
+  date: '2027-01-02'
 ---
 
 
 
+
 # Claude Code Integration
+
+---
+
+## 2027-01-02
+
+### スマホから Claude Code を使う：Antigravity をスマホで遠隔操作する TaroBird
+
+スマホから Claude Code を操作するため、オープンソースのセルフホスト型 ADE「TaroBird」を紹介する記事。Claude Code、Codex、Antigravity を Bot として登録でき、ペアリングした iPhone、iPad、Android から同じ会話を開いて返答の確認、権限の承認、追加指示ができる。TaroBird 1.16.4 では、自分の Linux サーバーにコマンドを1行実行するだけで中継サーバーを用意でき、VPN なしで外出先からパソコンに接続できる。接続方法はローカルネットワーク、自分の中継サーバー、Tailscale、Cloudflare Tunnel から選べる。
+
+- **ソース**: [Qiita claudecode](https://qiita.com/devEric_ai/items/a205b238f805e99778de)
+- **重要度**: 4/10
+- **タグ**: claude-code, setup, mac
 
 ---
 

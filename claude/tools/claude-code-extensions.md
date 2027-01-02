@@ -10,7 +10,7 @@ tags:
 - vscode
 - 新機能
 date: '2026-07-22'
-updated: '2026-12-30'
+updated: '2027-01-02'
 sources:
 - url: https://ai-heartland.com/explain/hallmark-anti-ai-slop-design-skill
   title: Hallmark デザインスキル解説｜AI slopを拒みClaude Code・Cursorで使う
@@ -27,13 +27,29 @@ sources:
 - url: https://qiita.com/manina_ai/items/90bbaca802615eebf869
   title: Claude Codeに本物のスマホを渡す：Manina CLI / MCPとlocate・act API
   date: '2026-12-30'
+- url: https://www.docker.com/ja-jp/blog/best-tools-claude-code
+  title: Claude Codeと組み合わせるおすすめツール6選 | Docker
+  date: '2027-01-02'
 ---
 
 
 
 
 
+
 # Claude Code Extensions
+
+---
+
+## 2027-01-02
+
+### Claude Codeと組み合わせるおすすめツール6選 | Docker
+
+Docker Captainによる、Claude Codeと組み合わせるおすすめツール6選の紹介記事。分離環境のDocker Sandboxes、最新ライブラリドキュメントを取得するContext7、型エラーを検出する公式言語サーバープラグイン、ブラウザー確認用のPlaywright MCP、PR作成用のGitHub CLI、コスト管理用のccusageを挙げている。特にDocker SandboxesはmicroVM内でClaude Codeを実行するため、権限確認プロンプトを無効にしても安全に任せられる点を強調している。Sandboxは~/.claudeを読み取らないため設定をプロジェクト内で管理し、MCPサーバーはホスト側でsbx mcp addにより登録する、といった実用的な注意点も記載されている。
+
+- **ソース**: [Hatena Bookmark Claude](https://www.docker.com/ja-jp/blog/best-tools-claude-code)
+- **重要度**: 6/10
+- **タグ**: claude-code, mcp, setup
 
 ---
 

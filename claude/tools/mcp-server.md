@@ -16,7 +16,7 @@ tags:
 - windows
 - 新機能
 date: '2026-03-25'
-updated: '2026-12-28'
+updated: '2027-01-02'
 sources:
 - url: https://zenn.dev/rimon/articles/11a680c4b530ab
   title: 【Claude Codeから画像生成】画像生成MCPを作ってnpmに公開した — Gemini / OpenAI / FLUX対応
@@ -245,6 +245,9 @@ sources:
 - url: https://ai-heartland.com/mcp/cve-mcp-server
   title: CVE MCP Serverの使い方｜脆弱性の優先度と「低リスク」判定の落とし穴
   date: '2026-12-28'
+- url: https://ai-heartland.com/agent/lightpanda
+  title: Lightpandaの使い方：Chromeとの速度差と本文が欠ける時の対処
+  date: '2027-01-02'
 ---
 
 
@@ -310,7 +313,20 @@ sources:
 
 
 
+
 # Mcp Server
+
+---
+
+## 2027-01-02
+
+### Lightpandaの使い方：Chromeとの速度差と本文が欠ける時の対処
+
+Lightpandaは、AIエージェント向けにZigで一から作られたヘッドレスブラウザで、JavaScript実行にはV8を使う。最新の1.0.11では、デモサイト940ページを25並列で2.7秒・153MBで処理し、Chromeの18.0秒・1,210MBより高速だった。一方、初期設定では実サイト13ページ中3ページで本文が5〜9割欠け、--wait-until networkidle を付けると2ページは改善した。pipでの導入、41ツールを持つMCPサーバーとしてのClaude Code登録、CDP経由のPlaywright接続の手順も紹介している。利用状況の送信は初期設定でオンで、robots.txt確認やアクセス間隔もオフなので、クローリング前に自分で設定する必要がある。
+
+- **ソース**: [AI Heartland](https://ai-heartland.com/agent/lightpanda)
+- **重要度**: 5/10
+- **タグ**: claude-code, mcp, performance
 
 ---
 

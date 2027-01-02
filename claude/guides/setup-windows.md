@@ -8,7 +8,7 @@ tags:
 - setup
 - windows
 date: '2026-06-20'
-updated: '2026-12-15'
+updated: '2027-01-02'
 sources:
 - url: https://qiita.com/soldierboy/items/beb47801a1c81c5b4e35
   title: Claudeにyosysとopenroad環境構築をお願いした
@@ -25,13 +25,29 @@ sources:
 - url: https://qiita.com/whitemarshall/items/9dddcd88fea47314ab31
   title: 最新版Claude CodeをWindowsで設定する：外部APIへの接続をログで検証する
   date: '2026-12-15'
+- url: https://qiita.com/STUDIO_NINKA/items/e82b6a6e74b2f7933013
+  title: Claude Code を終了しても長い計算を止めない方法：Windows で Win32_Process.Create と順番待ちファイルを使う
+  date: '2027-01-02'
 ---
 
 
 
 
 
+
 # Setup Windows
+
+---
+
+## 2027-01-02
+
+### Claude Code を終了しても長い計算を止めない方法：Windows で Win32_Process.Create と順番待ちファイルを使う
+
+Claude Code は終了時にバックグラウンドタスクを自動的に片付けるため、11時間かかるような長時間計算が中断される問題への対処法を紹介する記事。Windows で Win32_Process.Create を使うと、ジョブオブジェクトの組に入らず親が WmiPrvSE になるため、Claude Code を閉じても計算が残ることを再現実験で確認している。さらに、切り離すのは「順番待ちファイルを監視する worker.py」1つだけにして、キューに行を足すだけで次の計算が自動的に始まる運用を提案している。ShowWindow=0 の付け忘れ、環境変数の非継承、UTF-8 保存、パスの / 表記などの注意点も載っている。なお、Claude Code 自身の Windows での片付け方法までは検証していない。
+
+- **ソース**: [Qiita claudecode](https://qiita.com/STUDIO_NINKA/items/e82b6a6e74b2f7933013)
+- **重要度**: 5/10
+- **タグ**: claude-code, windows, setup
 
 ---
 

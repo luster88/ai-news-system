@@ -6,11 +6,12 @@ tags:
 - claude-code
 - mcp
 - performance
+- prompt
 - setup
 - vscode
 - 新機能
 date: '2026-03-28'
-updated: '2026-12-23'
+updated: '2027-01-02'
 sources:
 - url: https://zenn.dev/okamyuji/articles/engram-claude-code-local-memory
   title: Engram - Claude Codeの会話を自動記録し、過去の記憶を検索・注入するローカル長期記憶システム
@@ -24,12 +25,42 @@ sources:
 - url: https://zenn.dev/iroha_labs/articles/ed0ec9dd83103b
   title: 断った案を AI エージェントがまた出すので、理由ごと覚えさせた
   date: '2026-12-23'
+- url: https://ai-heartland.com/agent/brainmaxxing
+  title: Brainmaxxingとは？Claude Codeへの導入方法と使い方｜2つの修正点
+  date: '2027-01-02'
+- url: https://github.com/poteto/brainmaxxing
+  title: 'GitHub - poteto/brainmaxxing: stupid simple persistent memory and skill
+    improvement'
+  date: '2027-01-02'
 ---
 
 
 
 
+
 # Claude Code Memory
+
+---
+
+## 2027-01-02
+
+### Brainmaxxingとは？Claude Codeへの導入方法と使い方｜2つの修正点
+
+Brainmaxxingは、Claude Codeが会話で学んだ内容をプロジェクトの brain/ フォルダにMarkdownで保存し、Gitの差分で見直せるようにするOSS（MIT、スキル6つ・フック2つ・開発原則16個）。中心となるのは会話の終わりに使う /reflect で、セッション開始時にフックが目次の brain/index.md を渡す仕組みである。Claude Code 2.1.358では、配布ファイルのままだとスキルが認識されず目次の自動更新も動かないため、スキルを .claude/skills/ にリンクし、フックのmatcherを Write|Edit に変更する2つの修正が必要と報告している。/meditate はメモの削除まで行い、/ruminate は貼り付けた秘密情報も平文で書き出すため注意が必要で、モデルが書くメモの質は未検証とされている。
+
+- **ソース**: [AI Heartland](https://ai-heartland.com/agent/brainmaxxing)
+- **重要度**: 5/10
+- **タグ**: claude-code, setup, mcp
+
+---
+
+### GitHub - poteto/brainmaxxing: stupid simple persistent memory and skill improvement
+
+brainmaxxingは、Claude Code向けのシンプルな永続メモリを実現するオープンソースのMarkdownボールトです。エージェントはセッション開始時にボールトを読み込み、学習した内容を書き込みます。Obsidianボールトとしても使えるため、ユーザーがエージェントの記憶を直接閲覧できます。初期コンテンツとして16のエンジニアリング原則と6つのスキルが付属します。学習ループを担う /reflect・/meditate・/ruminate と、作業支援の /plan・/review があり、/reflect だけでも大半の価値が得られるとされています。
+
+- **ソース**: [Hatena Bookmark Claude](https://github.com/poteto/brainmaxxing)
+- **重要度**: 5/10
+- **タグ**: claude-code, prompt, 新機能
 
 ---
 

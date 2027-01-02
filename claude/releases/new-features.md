@@ -16,7 +16,7 @@ tags:
 - windows
 - 新機能
 date: '2026-07-21'
-updated: '2026-12-20'
+updated: '2027-01-02'
 sources:
 - url: https://www.reddit.com/r/ClaudeAI/comments/1v2qdct/new_teach_claude_a_skill
   title: 'New: Teach Claude a skill'
@@ -71,6 +71,9 @@ sources:
   title: Anthropic to block Claude users from AI pretraining research while exempting
     its own labs
   date: '2026-12-20'
+- url: https://qiita.com/Sidejob/items/816468d69a7d58b5eba1
+  title: Claude 3D Builds企業活用ガイド——テキストから3Dオブジェクトを生成する新機能（2026年12月）
+  date: '2027-01-02'
 ---
 
 
@@ -83,7 +86,20 @@ sources:
 
 
 
+
 # New Features
+
+---
+
+## 2027-01-02
+
+### Claude 3D Builds企業活用ガイド——テキストから3Dオブジェクトを生成する新機能（2026年12月）
+
+Anthropicが2026年12月21日にClaude Desktopへ追加した「Claude 3D Builds」機能を、企業での活用視点から解説した記事。文章で形状を指示するとSTLなどの3Dオブジェクトを生成でき、「もう少し高くして」といった指示でその場で修正もできる。活用例は製品の初期コンセプト検討、研修資料・マニュアルの3D図解、提案資料のビジュアル化の3つ。注意点として、データが社外サーバーを経由するため情報セキュリティポリシーの確認が必要なこと、精度はコンセプト検討用で最終仕様には使えないこと、Proプラン以上が対象であることが挙げられている。
+
+- **ソース**: [Qiita claude](https://qiita.com/Sidejob/items/816468d69a7d58b5eba1)
+- **重要度**: 6/10
+- **タグ**: claude-code, 新機能, pricing
 
 ---
 

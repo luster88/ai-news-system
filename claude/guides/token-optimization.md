@@ -13,7 +13,7 @@ tags:
 - prompt
 - vscode
 date: '2026-03-22'
-updated: '2026-12-27'
+updated: '2027-01-02'
 sources:
 - url: https://qiita.com/shockpan-web/items/852e962e14bdd2b98e70
   title: バイブコーディングでトークンを溶かさないための2つの工夫
@@ -72,6 +72,9 @@ sources:
 - url: https://zenn.dev/warifu_dev/articles/4c36006be851c7
   title: Claude Code / Antigravity ですぐ利用上限に達する 3 つの原因と、コンテキストを長持ちさせる実践対策
   date: '2026-12-27'
+- url: https://zenn.dev/semjin/articles/d545ef8e1360de
+  title: MCPの出力全文をLLMに読ませない：固定手順JSON＋要約返却のシーケンスランナーを作った
+  date: '2027-01-02'
 ---
 
 
@@ -91,7 +94,20 @@ sources:
 
 
 
+
 # Token Optimization
+
+---
+
+## 2027-01-02
+
+### MCPの出力全文をLLMに読ませない：固定手順JSON＋要約返却のシーケンスランナーを作った
+
+MCP経由でブラウザ等を操作する際、LLMが毎回スナップショット全文を読むことがコストの本質だと指摘し、固定手順をJSON化して非LLMのランナー（mcp-seq-runner）で直列実行し、要約のみを返す方式を紹介している。旧版の同一8ステップ比較では呼び出し側への返却量が68,428バイトから8,639バイト（約1/8）に減少したが、これは当時の記録値で現行版の再測定ではなく、トークン数や請求額でもない。極小ページでは要約JSONの固定費が本文を上回り逆転する点や、要約は実行前の権限制限にならない点、終了コード0は目的達成の証拠にならない点など、限界と監査結果も率直に記載されている。
+
+- **ソース**: [Zenn mcp](https://zenn.dev/semjin/articles/d545ef8e1360de)
+- **重要度**: 5/10
+- **タグ**: mcp, performance, claude-api
 
 ---
 

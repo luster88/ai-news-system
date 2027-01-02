@@ -18,7 +18,7 @@ tags:
 - vscode
 - 新機能
 date: '2026-04-11'
-updated: '2026-12-31'
+updated: '2027-01-02'
 sources:
 - url: https://ai-heartland.com/explain/claude-code-best-practice-guide-2026
   title: Claude Codeベストプラクティス完全ガイド2026年版｜使い方・Tips・効率化テクニック集
@@ -147,6 +147,9 @@ sources:
 - url: https://qiita.com/NekoByte/items/8aa12be5a4ca4f977b20
   title: CLAUDE.md に書いておいて良かったこと 10 選
   date: '2026-12-31'
+- url: https://zenn.dev/wireharbor/articles/ai-agent-rule-budget-architecture
+  title: CLAUDE.md が 500 行を超えて AI が守らなくなった話 — ルール分割とコンテキスト予算の設計
+  date: '2027-01-02'
 ---
 
 
@@ -182,7 +185,20 @@ sources:
 
 
 
+
 # Claude Code Best Practices
+
+---
+
+## 2027-01-02
+
+### CLAUDE.md が 500 行を超えて AI が守らなくなった話 — ルール分割とコンテキスト予算の設計
+
+CLAUDE.md や AGENTS.md に追記を重ねて 500 行・40KB を超えると、AI がルールを守らなくなる原因を解説した記事。原因はモデルの性能ではなく、常時ロードするルールがコンテキスト予算の上限を超え、末尾から無言で切り捨てられることや、重要度が希釈されることにあるとする。対策として、ルールを「常時コア」「トリガー索引」「遅延ロード Playbook」の3層に分割し、一部は pre-commit フックなどの機械検証へ移管する。さらに、単一正本（SSOT）から各ツール用設定を自動生成し、CI のサイズ上限ガードで設定ドリフトを防ぐ設計も紹介している。
+
+- **ソース**: [Zenn claudecode](https://zenn.dev/wireharbor/articles/ai-agent-rule-budget-architecture)
+- **重要度**: 6/10
+- **タグ**: claude-code, setup, performance
 
 ---
 

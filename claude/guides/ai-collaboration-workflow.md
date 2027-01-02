@@ -3,6 +3,7 @@ title: Ai Collaboration Workflow
 category: guides
 subcategory: ai-collaboration-workflow
 tags:
+- claude-api
 - claude-code
 - cowork
 - prompt
@@ -10,7 +11,7 @@ tags:
 - sonnet
 - 新機能
 date: '2026-04-30'
-updated: '2027-01-01'
+updated: '2027-01-02'
 sources:
 - url: https://qiita.com/shii__zuk2/items/5136f104d6184e8852a3
   title: 田舎の学習塾のWebサイトをAI 3強（Claude/Gemini/Codex）でフルリニューアルを試みた！
@@ -27,13 +28,29 @@ sources:
 - url: https://zenn.dev/haluyuki/articles/dots-duet-slack-20261231
   title: AIの伝言係を降りたい。ChatGPT Dots × Claude Duet で反対意見を引き出す【Slack編】
   date: '2027-01-01'
+- url: https://zenn.dev/13063dada/articles/1395f2b0a9534d
+  title: Claudeに書かせ、別のClaudeに添削させ、人間が採否を決める。論文の英語化が2日で終わった
+  date: '2027-01-02'
 ---
 
 
 
 
 
+
 # Ai Collaboration Workflow
+
+---
+
+## 2027-01-02
+
+### Claudeに書かせ、別のClaudeに添削させ、人間が採否を決める。論文の英語化が2日で終わった
+
+惑星科学の英語論文1本を、Claudeのチャット（プロジェクト機能）とNotionを連携させて執筆した事例の報告。日本語原稿の執筆に約1か月、英語TeX化から最終チェックまでが2日だった。人間がNotionで日本語原稿を書いてClaudeにコメントで指摘させ、英語TeXは「執筆用」と「添削用」のチャットを分けて作る。テンプレート、用語・表記表、handoff_summary.md という引き継ぎ資料を共通化し、修正案は人間が採否を判断する。英語版への指摘138件のうち不採用は8件で、全部任せず人間が決める運用が要点。最初にClaudeへ丸ごと書かせて失敗した経験も共有している。
+
+- **ソース**: [Zenn claude](https://zenn.dev/13063dada/articles/1395f2b0a9534d)
+- **重要度**: 5/10
+- **タグ**: claude-api, setup, prompt
 
 ---
 

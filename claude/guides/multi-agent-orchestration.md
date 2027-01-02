@@ -8,11 +8,13 @@ tags:
 - haiku
 - mcp
 - opus
+- performance
 - prompt
+- setup
 - sonnet
 - 新機能
 date: '2026-04-12'
-updated: '2026-12-25'
+updated: '2027-01-02'
 sources:
 - url: https://qiita.com/saitoko/items/648124fec66afe2cd8df
   title: Claude Codeで8体AIエージェント組織を作った6日間 — 人間とAIはどんな対話をしたか
@@ -34,6 +36,9 @@ sources:
 - url: https://techblog.whitehealthcare.co.jp/entry/2026/12/24/234802
   title: Claude Code のハーネスは、作り込んでも固執しない：自作から公式の Projects に寄せた話 - ホワイトヘルスケア - テックブログ
   date: '2026-12-25'
+- url: https://zenn.dev/mtk0/articles/claude-code-pm-multi-session
+  title: Claude CodeやCodexなどの大量のセッションをまとめて管理するPMエージェントを置いてみた
+  date: '2027-01-02'
 ---
 
 
@@ -41,7 +46,20 @@ sources:
 
 
 
+
 # Multi Agent Orchestration
+
+---
+
+## 2027-01-02
+
+### Claude CodeやCodexなどの大量のセッションをまとめて管理するPMエージェントを置いてみた
+
+Claude CodeやCodex、ローカルLLMツールで多数のセッションを並列運用する際の巡回負担を減らすため、1つのセッションを「PM」に指名する運用の紹介記事。PMはタスクの配分・調整、進捗と障害の管理、簡易な品質チェック、GPUやトークンなどのリソース管理を担い、タスクの実行は担当のタスカーセッションが行う。ツールをまたぐ場合は各ツール側にもPMを置き、共有ファイルで状況を共有して1画面で一覧できるようにする。PMの会話が長くなるとトークンを消費するため、報告を絞る工夫も解説している。承認は人間の発言のみとするなど、安全面の設計にも触れている。約2か月の運用メモ。
+
+- **ソース**: [Zenn claudecode](https://zenn.dev/mtk0/articles/claude-code-pm-multi-session)
+- **重要度**: 5/10
+- **タグ**: claude-code, performance, setup
 
 ---
 

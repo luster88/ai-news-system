@@ -20,7 +20,7 @@ tags:
 - windows
 - 新機能
 date: '2026-03-26'
-updated: '2026-12-31'
+updated: '2027-01-02'
 sources:
 - url: https://qiita.com/tatematsu-k/items/ac8a83b09b2aa17416c6
   title: claudecodeを使ってAIドリブン開発をする前に読みたかった
@@ -545,6 +545,9 @@ sources:
 - url: https://qiita.com/itlicense/items/a80447a4833e1c6fa012
   title: Claude Codeのサブエージェントで調べ漏れは減る？90回試したら、減ったのは会話の長さだった
   date: '2026-12-31'
+- url: https://qiita.com/enomoso_pm/items/0f37c517b2979b07bc6d
+  title: Claude Codeって結局なに？ 使い方の基本から、ゲームを作るところまで図解する
+  date: '2027-01-02'
 ---
 
 
@@ -677,7 +680,20 @@ sources:
 
 
 
+
 # Claude Code Workflow
+
+---
+
+## 2027-01-02
+
+### Claude Codeって結局なに？ 使い方の基本から、ゲームを作るところまで図解する
+
+Claude Codeを「自分のフォルダの中で働いてくれるClaude」と位置づけ、非エンジニア向けに図解で基本の使い方を解説した記事。完了条件の明示、会話の分割、「取り消せるか」による任せ方の線引きという3つの習慣や、CLAUDE.md（200行以内）・ルール・スキルの役割分担、サブエージェント、MCP、hookを紹介している。後半は、ベータ版の「プロジェクト」機能で複数のClaudeを並行稼働させ、206体のモンスターが登場するiPhone/iPad向けRPGを制作する実例を示す。担当ごとにファイルの編集権限を1人に限る運用や、クラウド上の担当ではhookが未対応といった注意点にも触れている。
+
+- **ソース**: [Qiita claude](https://qiita.com/enomoso_pm/items/0f37c517b2979b07bc6d)
+- **重要度**: 5/10
+- **タグ**: claude-code, setup, 新機能
 
 ---
 

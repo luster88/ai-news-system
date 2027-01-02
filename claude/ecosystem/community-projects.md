@@ -14,7 +14,7 @@ tags:
 - prompt
 - 新機能
 date: '2026-04-25'
-updated: '2026-11-20'
+updated: '2027-01-02'
 sources:
 - url: https://www.reddit.com/r/ClaudeAI/comments/1sv7fvc/im_a_nursing_student_who_built_a_660kpage
   title: I’m a nursing student who built a 660K-page pharmaceutical database using
@@ -67,6 +67,9 @@ sources:
 - url: https://qiita.com/yusuke0511/items/932cad17220301167e62
   title: AIと「神」になって、仮想世界の住人を1万年見守るゲームを作った【Claude】
   date: '2026-11-20'
+- url: https://zenn.dev/kei013144/articles/648fc54547c955
+  title: Anthropicの新言語Rattleが気になったのでZip解凍ツールを作ったら、テスト3,000回でも見えない1行があった
+  date: '2027-01-02'
 ---
 
 
@@ -83,7 +86,20 @@ sources:
 
 
 
+
 # Community Projects
+
+---
+
+## 2027-01-02
+
+### Anthropicの新言語Rattleが気になったのでZip解凍ツールを作ったら、テスト3,000回でも見えない1行があった
+
+Anthropicが2026年12月に公開したとされる証明付き言語「Rattle」でZip解凍ツール rzip を実装した個人開発者の体験記。ファジング3,000回でもクラッシュしなかったが、名前が空のときに name.len() - 1 が0を下回る潜在的な1行が残っており、テストは一度もその前提を試していなかったと分析している。Rattleは requires / ensures によるcontractと proof checker で前提をビルド時に検証する言語であり、「名前は空でない」という前提が機械可読な形で書かれていなかった点が見落としの本質だと説明する。後半ではRattleの目的や方向性を公式資料や開発者の発言からまとめている。
+
+- **ソース**: [Zenn claude](https://zenn.dev/kei013144/articles/648fc54547c955)
+- **重要度**: 4/10
+- **タグ**: claude-code, 新機能
 
 ---
 

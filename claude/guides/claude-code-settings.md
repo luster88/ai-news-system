@@ -12,7 +12,7 @@ tags:
 - vscode
 - 新機能
 date: '2026-03-31'
-updated: '2026-12-29'
+updated: '2027-01-02'
 sources:
 - url: https://qiita.com/makoto-ogata@github/items/641a26f0d5d40aa1c0c4
   title: Claude Codeのsettings.jsonの設定をしよう
@@ -47,6 +47,9 @@ sources:
 - url: https://forest.watch.impress.co.jp/docs/serial/aistream/2167855.html
   title: マニアックな「Claude」の使いこなし！ 定額契約はそのままに“秘書役”をAPIで運用する【生成AIストリーム】
   date: '2026-12-29'
+- url: https://zenn.dev/ryo_papa_eng/articles/6b90c0d56b7f06
+  title: Claude Codeの権限モードを作業の種類で選ぶ：確認が残る操作の比較表
+  date: '2027-01-02'
 ---
 
 
@@ -58,7 +61,20 @@ sources:
 
 
 
+
 # Claude Code Settings
+
+---
+
+## 2027-01-02
+
+### Claude Codeの権限モードを作業の種類で選ぶ：確認が残る操作の比較表
+
+Claude Codeの権限モード（Manual・acceptEdits・auto・plan・dontAsk・bypassPermissions）ごとに、どの操作で確認が残るかを公式ドキュメント（2026年12月時点）に基づいて比較し、作業内容に合うモードの選び方を解説した記事。v2.1.283以降は対話型ターミナルとVS Codeの新規セッションがautoで始まること、Shift+Tabでの切り替え順、planで調査してから承認時に後続モードを選ぶ流れを説明している。また、planモードでも分類器が許可したシェルコマンドでファイルが変わり得ること、rm/rmdirによる重要パスの削除や.git・.claude・.vscodeなど保護パスへの書き込みの扱いがモードごとに異なること、denyルールはbypassPermissionsでも効くがallowルールは効かないことにも触れている。
+
+- **ソース**: [Zenn claude](https://zenn.dev/ryo_papa_eng/articles/6b90c0d56b7f06)
+- **重要度**: 6/10
+- **タグ**: claude-code, setup, vscode
 
 ---
 

@@ -14,7 +14,7 @@ tags:
 - windows
 - 新機能
 date: '2026-03-23'
-updated: '2027-01-01'
+updated: '2027-01-02'
 sources:
 - url: https://qiita.com/pro-tein/items/49e5dbec705c3497dd51
   title: 【Claude Code】Hooks機能でデスクトップ通知を設定してみた
@@ -134,6 +134,9 @@ sources:
 - url: https://zenn.dev/yukichi1995/articles/hook-false-positives
   title: Claude Code の hook が関係ないところで止まる。緩める前に、過去の2万コマンドを流し直す
   date: '2027-01-01'
+- url: https://zenn.dev/bytekiln/articles/e1ee74c1923306
+  title: Claude Code の作業を途中から再開する：tasks.md と2つの hook
+  date: '2027-01-02'
 ---
 
 
@@ -168,7 +171,20 @@ sources:
 
 
 
+
 # Claude Code Hooks
+
+---
+
+## 2027-01-02
+
+### Claude Code の作業を途中から再開する：tasks.md と2つの hook
+
+Claude Code で数日にわたる作業を続ける際、利用量の上限による中断や会話の要約のたびに状況を説明し直す手間を減らす方法を紹介する記事。現在地を会話ではなく docs/tasks.md に置き、完了項目は docs/history.md に移して読み込み量を抑える。SessionStart hook で「現在地」の節だけを文脈に読み込み、Stop hook では tasks.md の更新漏れを一度だけ通知する。stop_hook_active の確認や2分の余裕など、繰り返し停止を避ける設計上の注意点も解説している。個人の記録に基づく非公式の記事で、末尾には有料本の宣伝が含まれる。
+
+- **ソース**: [Zenn claudecode](https://zenn.dev/bytekiln/articles/e1ee74c1923306)
+- **重要度**: 5/10
+- **タグ**: claude-code, setup, 新機能
 
 ---
 

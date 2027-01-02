@@ -10,10 +10,11 @@ tags:
 - cursor
 - mac
 - mcp
+- opus
 - setup
 - 新機能
 date: '2026-04-02'
-updated: '2026-12-31'
+updated: '2027-01-02'
 sources:
 - url: https://ai-heartland.com/news/cursor-firecrawl-mcp-aiagent
   title: Cursor × Firecrawl MCPで任意ウェブサイト複製が可能に。AIAgent強化
@@ -55,6 +56,9 @@ sources:
 - url: https://zenn.dev/seiuchi3939/articles/claude-skills-over-mcp-azure-4b7d
   title: Claude Skills over MCPを試してみた：Azureに置いたスキルをclaude.aiから使う
   date: '2026-12-31'
+- url: https://zenn.dev/job/articles/webmcp-shop-admin
+  title: AIに「冬物を全部20%引きにして」と話すと、管理画面がそのまま変わる。WebMCPを試した
+  date: '2027-01-02'
 ---
 
 
@@ -69,7 +73,20 @@ sources:
 
 
 
+
 # Mcp Integration
+
+---
+
+## 2027-01-02
+
+### AIに「冬物を全部20%引きにして」と話すと、管理画面がそのまま変わる。WebMCPを試した
+
+Chrome が試験的に対応する提案段階の Web 標準「WebMCP」を、自作の橋渡しを通じて Claude Code から試した事例記事。ページが list_products と draft_changes の2つの操作を登録しておくと、AI は画面のボタンを押さず、変更の一覧を渡すだけで管理画面の値段を一括変更できる。120個の商品では、WebMCP が13〜14秒、文字で読む方法が31〜34秒、写真で見る方法が70〜79秒と差が出た。確定操作はあえて登録せず AI が変えられるのは下書きに限定し、エラーは文字で具体的に返す、といった設計上のコツも紹介している。
+
+- **ソース**: [Zenn mcp](https://zenn.dev/job/articles/webmcp-shop-admin)
+- **重要度**: 5/10
+- **タグ**: mcp, claude-code, opus
 
 ---
 

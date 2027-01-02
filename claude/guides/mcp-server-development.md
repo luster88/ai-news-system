@@ -7,10 +7,11 @@ tags:
 - claude-code
 - mcp
 - performance
+- prompt
 - setup
 - 新機能
 date: '2026-04-07'
-updated: '2027-01-01'
+updated: '2027-01-02'
 sources:
 - url: https://ai-heartland.com/explain/mcp-server-build-guide
   title: MCPサーバーの作り方2026年完全ガイド：TypeScript・Python両対応チュートリアル
@@ -60,6 +61,12 @@ sources:
 - url: https://zenn.dev/hideokamoto/books/build-your-own-mcp-server
   title: WordPressの記事をClaudeから管理する、MCPサーバーの作り方
   date: '2027-01-01'
+- url: https://zenn.dev/4geru/books/mcp-server-typescript-handson
+  title: 自作MCPサーバーの作り方 - TypeScriptで作って公開、Claudeにつなぐ
+  date: '2027-01-02'
+- url: https://zenn.dev/zhao_xinyou/articles/1cf96d2127ff2d
+  title: 人間向けAPIとMCPの設計は何が違うのか？｜AIエージェント時代のインターフェース設計指針
+  date: '2027-01-02'
 ---
 
 
@@ -74,7 +81,30 @@ sources:
 
 
 
+
 # Mcp Server Development
+
+---
+
+## 2027-01-02
+
+### 自作MCPサーバーの作り方 - TypeScriptで作って公開、Claudeにつなぐ
+
+TypeScriptでMCPサーバーを自作し、Claudeから自作関数を呼び出せるようにするハンズオン本。手元での動作確認後、Supabaseに公開して認証をかけ、スマホのClaudeからも利用できるようにする。後半では会話内に画面を表示するMCP Appsと、回答方法を配布するMCP Skillsも実装し、1つのサーバーに統合する。題材は誕生日までの日数を答えるtool、ゆで卵タイマー、単語メモSkillで、MCP初心者のTypeScript開発者向け。
+
+- **ソース**: [Zenn claude](https://zenn.dev/4geru/books/mcp-server-typescript-handson)
+- **重要度**: 5/10
+- **タグ**: mcp, claude-api, setup
+
+---
+
+### 人間向けAPIとMCPの設計は何が違うのか？｜AIエージェント時代のインターフェース設計指針
+
+既存のREST APIをOpenAPIから自動変換してMCPサーバー化する際、そのままAIエージェントに公開するのではなく、ツール定義・入力スキーマ・出力・エラー応答・安全性を再設計すべきだと解説する記事。注文管理を例に、業務目的が明確なツール粒度（check_order_cancellation、preview_order_status_updateなど）、structuredContentとoutputSchemaによる出力の絞り込み、isError: trueを使った業務エラーと、プロトコルエラーの区別を具体的に示している。あわせて冪等性、後方互換性、最小権限と監査といった基盤API側の課題はMCP化では解決しない点も指摘している。
+
+- **ソース**: [Zenn mcp](https://zenn.dev/zhao_xinyou/articles/1cf96d2127ff2d)
+- **重要度**: 6/10
+- **タグ**: mcp, claude-api, prompt
 
 ---
 
